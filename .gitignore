@@ -1,0 +1,60 @@
+# ------------------------- Python -------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.idea/
+.vscode/
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ------------------------- Rust ---------------------------
+rust_biblia/target/
+**/target/
+Cargo.lock
+
+# --------------------- Modelos y embeddings ----------------
+*.npy
+*.npz
+*.onnx
+*.pt
+*.bin
+.cache/
+.cache/modelos/
+models/
+**/huggingface/
+**/sentence_transformers/
+data/embeddings/
+
+# ------------------- Base de datos local -------------------
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/biblia.db
+
+# ------------------------- Entorno -------------------------
+.env
+.env.*
+!.env.example
+
+# --------------------- Sistema operativo -------------------
+.DS_Store
+Thumbs.db
+desktop.ini

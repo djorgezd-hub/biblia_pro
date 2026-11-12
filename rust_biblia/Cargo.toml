@@ -1,0 +1,13 @@
+[package]
+name = "biblia_rust"
+version = "0.1.0"
+edition = "2021"
+description = "Búsqueda vectorial opcional para BibliaPro"
+license = "MIT"
+
+[lib]
+name = "biblia_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.23", features = ["extension-module"] }
