@@ -58,7 +58,7 @@ biblia_pro/
 | # | Fase | Estado |
 | --- | --- | --- |
 | 0 | Estructura del proyecto, configuración y repositorio Git | [x] |
-| 1 | Capa de datos: esquema SQLite, FTS5 e importación de la RV1909 | [ ] |
+| 1 | Capa de datos: esquema SQLite, FTS5 e importación de la RV1909 | [x] |
 | 2 | Interfaz base: ventana principal, tema y navegación entre paneles | [ ] |
 | 3 | Lectura bíblica: libros, capítulos, versículos y favoritos | [ ] |
 | 4 | Búsqueda: FTS5, sinónimos y concordancia | [ ] |
