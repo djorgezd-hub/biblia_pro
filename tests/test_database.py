@@ -179,3 +179,18 @@ def test_fts_sincronizado_con_versiculos(base_importada: Database) -> None:
         "WHERE libro_id = 1 AND capitulo = 50 AND numero = 1"
     )
     assert base_importada.buscar("corregido") == []
+
+
+def test_historial_de_lectura(base_importada: Database) -> None:
+    """La última lectura registrada debe recuperarse con datos del libro."""
+    assert base_importada.obtener_ultima_lectura() is None
+
+    base_importada.registrar_lectura(1, 1)
+    base_importada.registrar_lectura(43, 3)
+    ultima = base_importada.obtener_ultima_lectura()
+
+    assert ultima is not None
+    assert int(ultima["libro_id"]) == 43
+    assert int(ultima["capitulo"]) == 3
+    assert ultima["libro"] == "Juan"
+

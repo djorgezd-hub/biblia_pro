@@ -118,12 +118,20 @@ class Database:
             base.obtener_libros()
     """
 
-    def __init__(self, ruta: str | Path = RUTA_BASE_DATOS) -> None:
+    def __init__(
+        self,
+        ruta: str | Path = RUTA_BASE_DATOS,
+        *,
+        inicializar: bool = True,
+    ) -> None:
         """Abre la base de datos y asegura la existencia del esquema.
 
         Args:
             ruta: Ruta del archivo SQLite o ``":memory:"`` para una base en
                 memoria. Por defecto usa la ruta definida en ``config.py``.
+            inicializar: Si es ``True``, crea el esquema cuando falte. Las
+                conexiones de solo lectura en segundo plano pueden usar
+                ``False`` para evitar escrituras de esquema.
         """
         self.ruta: str = str(ruta)
         if self.ruta != ":memory:":
@@ -136,7 +144,8 @@ class Database:
             self._conexion.row_factory = sqlite3.Row
             self._conexion.execute("PRAGMA foreign_keys = ON")
             self._conexion.execute("PRAGMA journal_mode = WAL")
-            self.inicializar_esquema()
+            if inicializar:
+                self.inicializar_esquema()
         except sqlite3.Error as exc:
             logger.exception("No se pudo abrir la base de datos en %s", self.ruta)
             raise ErrorBaseDatos(
@@ -218,6 +227,31 @@ class Database:
         """Devuelve la cantidad total de versículos almacenados."""
         fila = self.consultar_uno("SELECT COUNT(*) AS total FROM versiculos")
         return int(fila["total"]) if fila is not None else 0
+
+    def obtener_ultima_lectura(self) -> sqlite3.Row | None:
+        """Devuelve la última lectura registrada en el historial.
+
+        Returns:
+            Una fila con ``libro_id``, ``capitulo``, ``libro`` y ``fecha``, o
+            ``None`` si todavía no hay historial.
+        """
+        return self.consultar_uno(
+            """
+            SELECT h.id, h.libro_id, h.capitulo, h.fecha,
+                   l.nombre AS libro, l.abreviatura
+            FROM historial_lectura AS h
+            JOIN libros AS l ON l.id = h.libro_id
+            ORDER BY h.fecha DESC, h.id DESC
+            LIMIT 1
+            """
+        )
+
+    def registrar_lectura(self, libro_id: int, capitulo: int) -> None:
+        """Guarda un capítulo en el historial de lectura."""
+        self.ejecutar(
+            "INSERT INTO historial_lectura (libro_id, capitulo) VALUES (?, ?)",
+            (libro_id, capitulo),
+        )
 
     def obtener_versiculo(
         self, libro: str | int, capitulo: int, numero: int

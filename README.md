@@ -5,8 +5,9 @@ Aplicación de escritorio de estudio bíblico basada en la Reina-Valera 1909
 
 ## Estado
 
-Proyecto en fase de estructura. La lógica se incorporará en las siguientes fases
-descritas en [PROYECTO.md](PROYECTO.md).
+Fases 0 a 2 completadas: estructura, base de datos con FTS5, importación de
+textos y ventana principal de lectura. El avance detallado está en
+[PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -26,6 +27,9 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
+
+Si la base de datos está vacía, la primera ejecución importa automáticamente
+`data/biblia_ejemplo.txt` para que la ventana tenga contenido de prueba.
 
 ## Configuración
 
