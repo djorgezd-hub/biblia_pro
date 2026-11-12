@@ -17,6 +17,8 @@ from config import (
 )
 from core import navegacion
 from core.database import Database
+from core.preferencias import Preferencias
+from core.versiculo_diario import ErrorVersiculoDiario, ServicioVersiculoDiario
 from data.importador import ImportadorBiblia
 from ui.tema import aplicar_tema
 from ui.ventana_principal import VentanaPrincipal
@@ -40,7 +42,8 @@ def configurar_logging() -> None:
 
 
 def _preparar_datos(base_datos: Database) -> None:
-    """Importa el texto de ejemplo si la base de datos está vacía."""
+    """Registra los libros e importa el texto de ejemplo si falta."""
+    ImportadorBiblia(base_datos).registrar_libros()
     if base_datos.contar_versiculos() > 0:
         return
 
@@ -81,6 +84,17 @@ def main() -> None:
         base_datos = Database()
         _preparar_datos(base_datos)
 
+        preferencias = Preferencias()
+        servicio_diario: ServicioVersiculoDiario | None = None
+        try:
+            servicio_diario = ServicioVersiculoDiario(base_datos)
+            servicio_diario.sembrar()
+            versiculo_hoy = servicio_diario.registrar_dia()
+            logger.info("Versículo del día: %s", versiculo_hoy.referencia)
+        except ErrorVersiculoDiario:
+            logger.exception("No se pudo preparar el versículo diario")
+            servicio_diario = None
+
         ultima = base_datos.obtener_ultima_lectura()
         if ultima is not None:
             referencia = navegacion.limitar_referencia(
@@ -98,6 +112,8 @@ def main() -> None:
             base_datos,
             libro_inicial=referencia.libro_id,
             capitulo_inicial=referencia.capitulo,
+            servicio_diario=servicio_diario,
+            preferencias=preferencias,
         )
         logger.info(
             "Ventana principal abierta en %s %s",

@@ -5,9 +5,9 @@ Aplicación de escritorio de estudio bíblico basada en la Reina-Valera 1909
 
 ## Estado
 
-Fases 0 a 2 completadas: estructura, base de datos con FTS5, importación de
-textos y ventana principal de lectura. El avance detallado está en
-[PROYECTO.md](PROYECTO.md).
+Fases 0 a 3 completadas: estructura, base de datos con FTS5, importación de
+textos, ventana principal de lectura y versículo diario. El avance detallado
+está en [PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -30,6 +30,21 @@ python main.py
 
 Si la base de datos está vacía, la primera ejecución importa automáticamente
 `data/biblia_ejemplo.txt` para que la ventana tenga contenido de prueba.
+
+## Versículo del día
+
+Al iniciar, BibliaPro muestra una tarjeta con el versículo diario, su
+referencia y la fecha en español. Desde la tarjeta se puede leer el pasaje en
+contexto, guardar el versículo como marcador o copiarlo al portapapeles.
+
+La selección es determinista: la misma fecha devuelve siempre el mismo
+versículo y, al agotarse las 365 lecturas de
+`data/versiculos_diarios.json`, la lista vuelve a comenzar. Cada día se guarda
+el registro correspondiente en la tabla `versiculo_diario`.
+
+La tarjeta se puede desactivar al iniciar desde **Configuración** en la barra
+lateral. La preferencia se conserva en `data/preferencias.json`. El botón
+**Versículo del día** permite abrirla en cualquier momento.
 
 ## Configuración
 

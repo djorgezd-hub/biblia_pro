@@ -48,6 +48,7 @@ data/embeddings/
 *.sqlite
 *.sqlite3
 data/biblia.db
+data/preferencias.json
 
 # ------------------------- Entorno -------------------------
 .env

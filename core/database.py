@@ -253,6 +253,60 @@ class Database:
             (libro_id, capitulo),
         )
 
+    def registrar_versiculo_diario(self, fecha: str, versiculo_id: int) -> None:
+        """Guarda o reemplaza el versículo asignado a una fecha.
+
+        Args:
+            fecha: Fecha en formato ISO ``YYYY-MM-DD``.
+            versiculo_id: Identificador del versículo en la tabla ``versiculos``.
+        """
+        self.ejecutar(
+            """
+            INSERT INTO versiculo_diario (fecha, versiculo_id)
+            VALUES (?, ?)
+            ON CONFLICT (fecha) DO UPDATE SET versiculo_id = excluded.versiculo_id
+            """,
+            (fecha, versiculo_id),
+        )
+
+    def obtener_versiculo_diario(self, fecha: str) -> sqlite3.Row | None:
+        """Devuelve el registro diario de una fecha con datos del versículo.
+
+        Args:
+            fecha: Fecha en formato ISO ``YYYY-MM-DD``.
+
+        Returns:
+            Una fila con ``fecha``, ``versiculo_id``, ``libro_id``, ``libro``,
+            ``capitulo``, ``numero`` y ``texto``, o ``None`` si no existe.
+        """
+        return self.consultar_uno(
+            """
+            SELECT d.fecha, d.versiculo_id, v.libro_id, v.capitulo, v.numero,
+                   v.texto, l.nombre AS libro, l.abreviatura
+            FROM versiculo_diario AS d
+            JOIN versiculos AS v ON v.id = d.versiculo_id
+            JOIN libros AS l ON l.id = v.libro_id
+            WHERE d.fecha = ?
+            """,
+            (fecha,),
+        )
+
+    def crear_marcador(self, versiculo_id: int, color: str = "#D4AF37") -> int:
+        """Crea un marcador para un versículo.
+
+        Args:
+            versiculo_id: Identificador del versículo que se desea marcar.
+            color: Color asociado al marcador.
+
+        Returns:
+            El identificador del marcador creado.
+        """
+        cursor = self.ejecutar(
+            "INSERT INTO marcadores (versiculo_id, color) VALUES (?, ?)",
+            (versiculo_id, color),
+        )
+        return int(cursor.lastrowid)
+
     def obtener_versiculo(
         self, libro: str | int, capitulo: int, numero: int
     ) -> sqlite3.Row | None:

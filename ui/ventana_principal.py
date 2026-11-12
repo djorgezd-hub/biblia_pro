@@ -9,6 +9,7 @@ import tkinter as tk
 import tkinter.font as tkfont
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import date
 from typing import Any, Final
 
 import customtkinter as ctk
@@ -21,7 +22,15 @@ from config import (
 )
 from core import navegacion
 from core.database import Database, ErrorBaseDatos
+from core.preferencias import Preferencias
+from core.versiculo_diario import (
+    ErrorVersiculoDiario,
+    ServicioVersiculoDiario,
+    VersiculoDiario,
+)
 from ui.componentes import BotonSecundario
+from ui.configuracion import VentanaConfiguracion
+from ui.tarjeta_diaria import TarjetaDiaria
 from ui.tema import TEMA, aplicar_tema
 
 logger = logging.getLogger(__name__)
@@ -48,6 +57,9 @@ class VentanaPrincipal(ctk.CTk):
         base_datos: Database,
         libro_inicial: int | None = None,
         capitulo_inicial: int | None = None,
+        *,
+        servicio_diario: ServicioVersiculoDiario | None = None,
+        preferencias: Preferencias | None = None,
     ) -> None:
         """Construye la ventana y carga el capítulo inicial.
 
@@ -56,6 +68,10 @@ class VentanaPrincipal(ctk.CTk):
             libro_inicial: Libro que se mostrará al abrir. Por defecto, el
                 primer libro disponible.
             capitulo_inicial: Capítulo inicial. Por defecto, el primero.
+            servicio_diario: Servicio del versículo diario. Si se omite, la
+                tarjeta y el botón correspondiente quedan desactivados.
+            preferencias: Preferencias de usuario. Si se omite, no se abre la
+                tarjeta automáticamente al iniciar.
         """
         aplicar_tema()
         super().__init__()
@@ -72,6 +88,13 @@ class VentanaPrincipal(ctk.CTk):
         referencia = self._referencia_inicial(libro_inicial, capitulo_inicial)
         self._libro_actual: int = referencia.libro_id
         self._capitulo_actual: int = referencia.capitulo
+
+        self._servicio_diario = servicio_diario
+        self._preferencias = preferencias
+        self._tarjeta_diaria: TarjetaDiaria | None = None
+        self._ventana_configuracion: VentanaConfiguracion | None = None
+        self._versiculo_pendiente: int | None = None
+        self._id_aviso: str | None = None
 
         self._versiculos_actuales: list[sqlite3.Row] = []
         self._tamano_letra: int = TEMA.tamano_lectura_inicial
@@ -91,6 +114,13 @@ class VentanaPrincipal(ctk.CTk):
         self._actualizar_controles()
         self._cargar_capitulo_actual()
         self._id_sondeo = self.after(INTERVALO_COLA_MS, self._procesar_resultados)
+
+        if (
+            self._servicio_diario is not None
+            and self._preferencias is not None
+            and self._preferencias.mostrar_tarjeta_diaria
+        ):
+            self.after(400, self._mostrar_tarjeta_diaria)
 
     # ------------------------------------------------------------------
     # Construcción de la interfaz
@@ -202,6 +232,24 @@ class VentanaPrincipal(ctk.CTk):
                 )
                 boton.pack(fill="x", padx=8, pady=1)
                 self._botones_libros[libro_id] = boton
+
+        pie = ctk.CTkFrame(lateral, fg_color="transparent")
+        pie.grid(row=2, column=0, sticky="ew", padx=12, pady=(8, 14))
+        pie.grid_columnconfigure(0, weight=1)
+
+        BotonSecundario(
+            pie,
+            text="✦  Versículo del día",
+            height=34,
+            command=lambda: self._mostrar_tarjeta_diaria(forzar=True),
+        ).grid(row=0, column=0, sticky="ew", pady=(0, 6))
+
+        BotonSecundario(
+            pie,
+            text="⚙  Configuración",
+            height=34,
+            command=self._abrir_configuracion,
+        ).grid(row=1, column=0, sticky="ew")
 
     def _construir_barra_superior(self) -> None:
         """Crea el selector de capítulo, la navegación y la búsqueda."""
@@ -392,6 +440,7 @@ class VentanaPrincipal(ctk.CTk):
         )
         barra.grid(row=2, column=1, sticky="ew")
         barra.grid_columnconfigure(1, weight=1)
+        barra.grid_columnconfigure(2, weight=1)
 
         self._etiqueta_libro_estado = ctk.CTkLabel(
             barra,
@@ -412,6 +461,14 @@ class VentanaPrincipal(ctk.CTk):
         )
         self._etiqueta_capitulo_estado.grid(row=0, column=1, pady=8)
 
+        self._etiqueta_aviso = ctk.CTkLabel(
+            barra,
+            text="",
+            font=(TEMA.fuente_cuerpo, 11),
+            text_color=TEMA.exito,
+        )
+        self._etiqueta_aviso.grid(row=0, column=2, pady=8)
+
         self._etiqueta_versiculos = ctk.CTkLabel(
             barra,
             text="",
@@ -420,7 +477,7 @@ class VentanaPrincipal(ctk.CTk):
             anchor="e",
         )
         self._etiqueta_versiculos.grid(
-            row=0, column=2, sticky="e", padx=(16, 22), pady=8
+            row=0, column=3, sticky="e", padx=(16, 22), pady=8
         )
 
     # ------------------------------------------------------------------
@@ -512,7 +569,13 @@ class VentanaPrincipal(ctk.CTk):
             )
 
         self._texto.configure(state="disabled")
-        self._texto.yview_moveto(0)
+
+        pendiente = self._versiculo_pendiente
+        self._versiculo_pendiente = None
+        if pendiente is None:
+            self._texto.yview_moveto(0)
+        else:
+            self._resaltar_versiculo(pendiente)
 
         try:
             self._base_datos.registrar_lectura(
@@ -520,6 +583,25 @@ class VentanaPrincipal(ctk.CTk):
             )
         except ErrorBaseDatos:
             logger.exception("No se pudo registrar la lectura en el historial")
+
+    def _resaltar_versiculo(self, numero: int) -> None:
+        """Resalta y hace visible un versículo del capítulo cargado."""
+        for fila in self._versiculos_actuales:
+            if int(fila["numero"]) != numero:
+                continue
+            etiqueta = f"versiculo_{int(fila['id'])}"
+            rangos = self._texto.tag_ranges(etiqueta)
+            if len(rangos) == 2:
+                self._texto.tag_remove("resaltado", "1.0", "end")
+                self._texto.tag_add("resaltado", rangos[0], rangos[1])
+                self._texto.see(rangos[0])
+            return
+        logger.info(
+            "El versículo %s no está disponible en el capítulo %s:%s",
+            numero,
+            self._libro_actual,
+            self._capitulo_actual,
+        )
 
     def _mostrar_error_carga(self, mensaje: str) -> None:
         """Muestra un aviso cuando falla la consulta del capítulo."""
@@ -532,6 +614,7 @@ class VentanaPrincipal(ctk.CTk):
         )
         self._texto.configure(state="disabled")
         self._etiqueta_versiculos.configure(text="Error de carga")
+        self._versiculo_pendiente = None
 
     # ------------------------------------------------------------------
     # Navegación y controles
@@ -703,6 +786,144 @@ class VentanaPrincipal(ctk.CTk):
         self._fuente_numero.configure(size=nuevo)
 
     # ------------------------------------------------------------------
+    # Versículo diario y configuración
+    # ------------------------------------------------------------------
+
+    def _mostrar_tarjeta_diaria(self, forzar: bool = False) -> None:
+        """Abre la tarjeta del versículo del día.
+
+        Args:
+            forzar: Si es ``True``, se ignora la preferencia de inicio y la
+                tarjeta se abre igualmente.
+        """
+        if self._servicio_diario is None:
+            logger.warning("No hay servicio de versículo diario configurado")
+            return
+
+        if (
+            not forzar
+            and self._preferencias is not None
+            and not self._preferencias.mostrar_tarjeta_diaria
+        ):
+            return
+
+        if (
+            self._tarjeta_diaria is not None
+            and self._tarjeta_diaria.winfo_exists()
+        ):
+            self._tarjeta_diaria.lift()
+            return
+
+        hoy = date.today()
+        try:
+            versiculo = self._servicio_diario.registrar_dia(hoy)
+        except ErrorVersiculoDiario:
+            logger.exception("No se pudo preparar el versículo del día")
+            self._mostrar_aviso(
+                "No se pudo cargar el versículo del día", error=True
+            )
+            return
+
+        self._tarjeta_diaria = TarjetaDiaria(
+            self,
+            versiculo,
+            hoy,
+            al_leer_en_contexto=self._leer_en_contexto,
+            al_guardar_marcador=self._guardar_marcador,
+            al_cerrar=self._al_cerrar_tarjeta,
+        )
+
+    def _al_cerrar_tarjeta(self) -> None:
+        """Olvida la referencia a la tarjeta cuando se cierra."""
+        self._tarjeta_diaria = None
+
+    def _abrir_configuracion(self) -> None:
+        """Abre la ventana de configuración de la aplicación."""
+        if (
+            self._ventana_configuracion is not None
+            and self._ventana_configuracion.winfo_exists()
+        ):
+            self._ventana_configuracion.lift()
+            return
+
+        if self._preferencias is None:
+            self._preferencias = Preferencias()
+
+        self._ventana_configuracion = VentanaConfiguracion(
+            self,
+            self._preferencias,
+            al_ver_versiculo=lambda: self._mostrar_tarjeta_diaria(forzar=True),
+        )
+
+    def _leer_en_contexto(self, versiculo: VersiculoDiario) -> None:
+        """Abre el capítulo del versículo y lo resalta al cargar."""
+        self._versiculo_pendiente = versiculo.versiculo
+        self._cambiar_capitulo(versiculo.libro_id, versiculo.capitulo)
+        try:
+            self.deiconify()
+            self.lift()
+            self.focus_force()
+        except tk.TclError:
+            logger.debug("La ventana principal se cerró al abrir el contexto")
+
+    def _guardar_marcador(self, versiculo: VersiculoDiario) -> bool:
+        """Guarda el versículo diario como marcador.
+
+        Returns:
+            ``True`` si el marcador se creó correctamente.
+        """
+        fila = self._base_datos.obtener_versiculo(
+            versiculo.libro_id, versiculo.capitulo, versiculo.versiculo
+        )
+        if fila is None and self._servicio_diario is not None:
+            try:
+                self._servicio_diario.sembrar()
+            except ErrorVersiculoDiario:
+                logger.exception(
+                    "No se pudo sembrar el versículo %s", versiculo.referencia
+                )
+            fila = self._base_datos.obtener_versiculo(
+                versiculo.libro_id, versiculo.capitulo, versiculo.versiculo
+            )
+
+        if fila is None:
+            self._mostrar_aviso("No se encontró el versículo", error=True)
+            return False
+
+        try:
+            self._base_datos.crear_marcador(int(fila["id"]))
+        except ErrorBaseDatos:
+            logger.exception(
+                "No se pudo guardar el marcador de %s", versiculo.referencia
+            )
+            self._mostrar_aviso("No se pudo guardar el marcador", error=True)
+            return False
+
+        self._mostrar_aviso(f"Marcador guardado: {versiculo.referencia}")
+        return True
+
+    def _mostrar_aviso(self, mensaje: str, *, error: bool = False) -> None:
+        """Muestra un mensaje temporal en la barra inferior."""
+        if self._id_aviso is not None:
+            try:
+                self.after_cancel(self._id_aviso)
+            except tk.TclError:
+                pass
+        self._etiqueta_aviso.configure(
+            text=mensaje,
+            text_color=TEMA.error if error else TEMA.exito,
+        )
+        self._id_aviso = self.after(5000, self._limpiar_aviso)
+
+    def _limpiar_aviso(self) -> None:
+        """Borra el mensaje temporal de la barra inferior."""
+        self._id_aviso = None
+        try:
+            self._etiqueta_aviso.configure(text="")
+        except tk.TclError:
+            pass
+
+    # ------------------------------------------------------------------
     # Cierre
     # ------------------------------------------------------------------
 
@@ -714,6 +935,13 @@ class VentanaPrincipal(ctk.CTk):
             except tk.TclError:
                 pass
             self._id_sondeo = None
+
+        if self._id_aviso is not None:
+            try:
+                self.after_cancel(self._id_aviso)
+            except tk.TclError:
+                pass
+            self._id_aviso = None
 
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         self.destroy()

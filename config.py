@@ -47,6 +47,8 @@ DIRECTORIO_TEXTOS: Final[Path] = DIRECTORIO_DATOS / "textos"
 RUTA_TEXTO_RV1909: Final[Path] = DIRECTORIO_TEXTOS / "rv1909.txt"
 RUTA_SINONIMOS: Final[Path] = DIRECTORIO_DATOS / "sinonimos.json"
 RUTA_CONCORDANCIA: Final[Path] = DIRECTORIO_DATOS / "concordancia.json"
+RUTA_VERSICULOS_DIARIOS: Final[Path] = DIRECTORIO_DATOS / "versiculos_diarios.json"
+RUTA_PREFERENCIAS: Final[Path] = DIRECTORIO_DATOS / "preferencias.json"
 DIRECTORIO_EMBEDDINGS: Final[Path] = DIRECTORIO_DATOS / "embeddings"
 RUTA_EMBEDDINGS: Final[Path] = DIRECTORIO_EMBEDDINGS / "versiculos.npy"
 

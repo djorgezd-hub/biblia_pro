@@ -1,0 +1,2926 @@
+{
+  "version": "Reina-Valera 1909",
+  "total": 365,
+  "versiculos": [
+    {
+      "libro_id": 1,
+      "libro": "Génesis",
+      "capitulo": 1,
+      "versiculo": 1,
+      "referencia": "Génesis 1:1",
+      "texto": "EN el principio crió Dios los cielos y la tierra."
+    },
+    {
+      "libro_id": 1,
+      "libro": "Génesis",
+      "capitulo": 1,
+      "versiculo": 27,
+      "referencia": "Génesis 1:27",
+      "texto": "Y crió Dios al hombre á su imagen, á imagen de Dios lo crió; varón y hembra los crió."
+    },
+    {
+      "libro_id": 1,
+      "libro": "Génesis",
+      "capitulo": 12,
+      "versiculo": 2,
+      "referencia": "Génesis 12:2",
+      "texto": "Y haré de ti una nación grande, y bendecirte he, y engrandeceré tu nombre, y serás bendición:"
+    },
+    {
+      "libro_id": 2,
+      "libro": "Éxodo",
+      "capitulo": 14,
+      "versiculo": 14,
+      "referencia": "Éxodo 14:14",
+      "texto": "Jehová peleará por vosotros, y vosotros estaréis quedos."
+    },
+    {
+      "libro_id": 2,
+      "libro": "Éxodo",
+      "capitulo": 20,
+      "versiculo": 12,
+      "referencia": "Éxodo 20:12",
+      "texto": "Honra á tu padre y á tu madre, porque tus días se alarguen en la tierra que Jehová tu Dios te da."
+    },
+    {
+      "libro_id": 5,
+      "libro": "Deuteronomio",
+      "capitulo": 6,
+      "versiculo": 5,
+      "referencia": "Deuteronomio 6:5",
+      "texto": "Y amarás á Jehová tu Dios de todo tu corazón, y de toda tu alma, y con todo tu poder."
+    },
+    {
+      "libro_id": 5,
+      "libro": "Deuteronomio",
+      "capitulo": 31,
+      "versiculo": 6,
+      "referencia": "Deuteronomio 31:6",
+      "texto": "Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos: que Jehová tu Dios es el que va contigo: no te dejará ni te desamparará."
+    },
+    {
+      "libro_id": 6,
+      "libro": "Josué",
+      "capitulo": 1,
+      "versiculo": 9,
+      "referencia": "Josué 1:9",
+      "texto": "Mira que te mando que te esfuerces y seas valiente: no temas ni desmayes, porque Jehová tu Dios será contigo en donde quiera que fueres."
+    },
+    {
+      "libro_id": 9,
+      "libro": "1 Samuel",
+      "capitulo": 16,
+      "versiculo": 7,
+      "referencia": "1 Samuel 16:7",
+      "texto": "Y Jehová respondió á Samuel: No mires á su parecer, ni á lo grande de su estatura, porque yo lo desecho; porque Jehová mira no lo que el hombre mira; pues que el hombre mira lo que está delante de sus ojos, mas Jehová mira el corazón."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 23,
+      "versiculo": 1,
+      "referencia": "Salmos 23:1",
+      "texto": "Salmo de David. JEHOVÁ es mi pastor; nada me faltará."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 23,
+      "versiculo": 4,
+      "referencia": "Salmos 23:4",
+      "texto": "Aunque ande en valle de sombra de muerte, no temeré mal alguno; porque tú estarás conmigo: tu vara y tu cayado me infundirán aliento."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 23,
+      "versiculo": 6,
+      "referencia": "Salmos 23:6",
+      "texto": "Ciertamente el bien y la misericordia me seguirán todos los días de mi vida: y en la casa de Jehová moraré por largos días."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 27,
+      "versiculo": 1,
+      "referencia": "Salmos 27:1",
+      "texto": "Salmo de David. JEHOVÁ es mi luz y mi salvación: ¿de quién temeré? Jehová es la fortaleza de mi vida: ¿de quién he de atemorizarme?"
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 34,
+      "versiculo": 8,
+      "referencia": "Salmos 34:8",
+      "texto": "Gustad, y ved que es bueno Jehová: dichoso el hombre que confiará en él."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 4,
+      "referencia": "Salmos 37:4",
+      "texto": "Pon asimismo tu delicia en Jehová, y él te dará las peticiones de tu corazón."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 46,
+      "versiculo": 1,
+      "referencia": "Salmos 46:1",
+      "texto": "Al Músico principal: de los hijos de Coré: Salmo sobre Alamoth. DIOS es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 46,
+      "versiculo": 10,
+      "referencia": "Salmos 46:10",
+      "texto": "Estad quietos, y conoced que yo soy Dios: ensalzado he de ser entre las gentes, ensalzado seré en la tierra."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 51,
+      "versiculo": 10,
+      "referencia": "Salmos 51:10",
+      "texto": "Crea en mí, oh Dios, un corazón limpio; y renueva un espíritu recto dentro de mí."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 62,
+      "versiculo": 1,
+      "referencia": "Salmos 62:1",
+      "texto": "Al Músico principal: á Jeduthún: Salmo de David. EN Dios solamente está acallada mi alma: de él viene mi salud."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 63,
+      "versiculo": 1,
+      "referencia": "Salmos 63:1",
+      "texto": "Salmo de David, estando en el desierto de Judá. DIOS, Dios mío eres tú: levantaréme á ti de mañana: mi alma tiene sed de ti, mi carne te desea, en tierra de sequedad y transida sin aguas;"
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 84,
+      "versiculo": 11,
+      "referencia": "Salmos 84:11",
+      "texto": "Porque sol y escudo es Jehová Dios: gracia y gloria dará Jehová: no quitará el bien á los que en integridad andan."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 90,
+      "versiculo": 12,
+      "referencia": "Salmos 90:12",
+      "texto": "Enséñanos de tal modo á contar nuestros días, que traigamos al corazón sabiduría."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 91,
+      "versiculo": 1,
+      "referencia": "Salmos 91:1",
+      "texto": "EL que habita al abrigo del Altísimo, morará bajo la sombra del Omnipotente."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 91,
+      "versiculo": 11,
+      "referencia": "Salmos 91:11",
+      "texto": "Pues que á sus ángeles mandará acerca de ti, que te guarden en todos tus caminos."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 100,
+      "versiculo": 4,
+      "referencia": "Salmos 100:4",
+      "texto": "Entrad por sus puertas con reconocimiento, por sus atrios con alabanza: alabadle, bendecid su nombre."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 2,
+      "referencia": "Salmos 103:2",
+      "texto": "Bendice, alma mía á Jehová, y no olvides ninguno de sus beneficios."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 118,
+      "versiculo": 24,
+      "referencia": "Salmos 118:24",
+      "texto": "Este es el día que hizo Jehová: nos gozaremos y alegraremos en él."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 121,
+      "versiculo": 1,
+      "referencia": "Salmos 121:1",
+      "texto": "Cántico gradual. ALZARÉ mis ojos á los montes, de donde vendrá mi socorro."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 121,
+      "versiculo": 7,
+      "referencia": "Salmos 121:7",
+      "texto": "Jehová te guardará de todo mal: él guardará tu alma."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 14,
+      "referencia": "Salmos 139:14",
+      "texto": "Te alabaré; porque formidables, maravillosas son tus obras: estoy maravillado, y mi alma lo conoce mucho."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 18,
+      "referencia": "Salmos 145:18",
+      "texto": "Cercano está Jehová á todos los que le invocan, á todos los que le invocan de veras."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 147,
+      "versiculo": 3,
+      "referencia": "Salmos 147:3",
+      "texto": "El sana á los quebrantados de corazón, y liga sus heridas."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 5,
+      "referencia": "Proverbios 3:5",
+      "texto": "Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 6,
+      "referencia": "Proverbios 3:6",
+      "texto": "Reconócelo en todos tus caminos, y él enderezará tus veredas."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 23,
+      "referencia": "Proverbios 4:23",
+      "texto": "Sobre toda cosa guardada guarda tu corazón; porque de él mana la vida."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 16,
+      "versiculo": 3,
+      "referencia": "Proverbios 16:3",
+      "texto": "Encomienda á Jehová tus obras, y tus pensamientos serán afirmados."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 18,
+      "versiculo": 10,
+      "referencia": "Proverbios 18:10",
+      "texto": "Torre fuerte es el nombre de Jehová: á él correrá el justo, y será levantado."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 8,
+      "referencia": "Isaías 40:8",
+      "texto": "Sécase la hierba, cáese la flor: mas la palabra del Dios nuestro permanece para siempre."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 31,
+      "referencia": "Isaías 40:31",
+      "texto": "Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 10,
+      "referencia": "Isaías 41:10",
+      "texto": "No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 13,
+      "referencia": "Isaías 41:13",
+      "texto": "Porque yo Jehová soy tu Dios, que te ase de tu mano derecha, y te dice: No temas, yo te ayudé."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 2,
+      "referencia": "Isaías 43:2",
+      "texto": "Cuando pasares por las aguas, yo seré contigo; y por los ríos, no te anegarán. Cuando pasares por el fuego, no te quemarás, ni la llama arderá en ti."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 19,
+      "referencia": "Isaías 43:19",
+      "texto": "He aquí que yo hago cosa nueva: presto saldrá á luz: ¿no la sabréis? Otra vez pondré camino en el desierto, y ríos en la soledad."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 53,
+      "versiculo": 5,
+      "referencia": "Isaías 53:5",
+      "texto": "Mas él herido fué por nuestras rebeliones, molido por nuestros pecados: el castigo de nuestra paz sobre él; y por su llaga fuimos nosotros curados."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 55,
+      "versiculo": 8,
+      "referencia": "Isaías 55:8",
+      "texto": "Porque mis pensamientos no son vuestros pensamientos, ni vuestros caminos mis caminos, dijo Jehová."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 55,
+      "versiculo": 9,
+      "referencia": "Isaías 55:9",
+      "texto": "Como son más altos los cielos que la tierra, así son mis caminos más altos que vuestros caminos, y mis pensamientos más que vuestros pensamientos."
+    },
+    {
+      "libro_id": 24,
+      "libro": "Jeremías",
+      "capitulo": 29,
+      "versiculo": 11,
+      "referencia": "Jeremías 29:11",
+      "texto": "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis."
+    },
+    {
+      "libro_id": 24,
+      "libro": "Jeremías",
+      "capitulo": 33,
+      "versiculo": 3,
+      "referencia": "Jeremías 33:3",
+      "texto": "Clama á mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes."
+    },
+    {
+      "libro_id": 25,
+      "libro": "Lamentaciones",
+      "capitulo": 3,
+      "versiculo": 22,
+      "referencia": "Lamentaciones 3:22",
+      "texto": "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias."
+    },
+    {
+      "libro_id": 25,
+      "libro": "Lamentaciones",
+      "capitulo": 3,
+      "versiculo": 23,
+      "referencia": "Lamentaciones 3:23",
+      "texto": "Nuevas son cada mañana; grande es tu fidelidad."
+    },
+    {
+      "libro_id": 33,
+      "libro": "Miqueas",
+      "capitulo": 6,
+      "versiculo": 8,
+      "referencia": "Miqueas 6:8",
+      "texto": "Oh hombre, él te ha declarado qué sea lo bueno, y qué pida de ti Jehová: solamente hacer juicio, y amar misericordia, y humillarte para andar con tu Dios."
+    },
+    {
+      "libro_id": 34,
+      "libro": "Nahúm",
+      "capitulo": 1,
+      "versiculo": 7,
+      "referencia": "Nahúm 1:7",
+      "texto": "Bueno es Jehová para fortaleza en el día de la angustia; y conoce á los que en él confían."
+    },
+    {
+      "libro_id": 36,
+      "libro": "Sofonías",
+      "capitulo": 3,
+      "versiculo": 17,
+      "referencia": "Sofonías 3:17",
+      "texto": "Jehová en medio de ti, poderoso, él salvará; gozaráse sobre ti con alegría, callará de amor, se regocijará sobre ti con cantar."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 14,
+      "referencia": "Mateo 5:14",
+      "texto": "Vosotros sois la luz del mundo: una ciudad asentada sobre un monte no se puede esconder."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 16,
+      "referencia": "Mateo 5:16",
+      "texto": "Así alumbre vuestra luz delante de los hombres, para que vean vuestras obras buenas, y glorifiquen á vuestro Padre que está en los cielos."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 33,
+      "referencia": "Mateo 6:33",
+      "texto": "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 7,
+      "referencia": "Mateo 7:7",
+      "texto": "Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 11,
+      "versiculo": 28,
+      "referencia": "Mateo 11:28",
+      "texto": "Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 28,
+      "versiculo": 19,
+      "referencia": "Mateo 28:19",
+      "texto": "Por tanto, id, y doctrinad á todos los Gentiles, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo:"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 28,
+      "versiculo": 20,
+      "referencia": "Mateo 28:20",
+      "texto": "Enseñándoles que guarden todas las cosas que os he mandado: y he aquí, yo estoy con vosotros todos los días, hasta el fin del mundo. Amén."
+    },
+    {
+      "libro_id": 41,
+      "libro": "Marcos",
+      "capitulo": 11,
+      "versiculo": 24,
+      "referencia": "Marcos 11:24",
+      "texto": "Por tanto, os digo que todo lo que orando pidiereis, creed que lo recibiréis, y os vendrá."
+    },
+    {
+      "libro_id": 41,
+      "libro": "Marcos",
+      "capitulo": 16,
+      "versiculo": 15,
+      "referencia": "Marcos 16:15",
+      "texto": "Y les dijo: Id por todo el mundo; predicad el evangelio á toda criatura."
+    },
+    {
+      "libro_id": 42,
+      "libro": "Lucas",
+      "capitulo": 1,
+      "versiculo": 37,
+      "referencia": "Lucas 1:37",
+      "texto": "Porque ninguna cosa es imposible para Dios."
+    },
+    {
+      "libro_id": 42,
+      "libro": "Lucas",
+      "capitulo": 6,
+      "versiculo": 31,
+      "referencia": "Lucas 6:31",
+      "texto": "Y como queréis que os hagan los hombres, así hacedles también vosotros:"
+    },
+    {
+      "libro_id": 42,
+      "libro": "Lucas",
+      "capitulo": 12,
+      "versiculo": 32,
+      "referencia": "Lucas 12:32",
+      "texto": "No temáis, manada pequeña; porque al Padre ha placido daros el reino."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 1,
+      "versiculo": 1,
+      "referencia": "Juan 1:1",
+      "texto": "EN el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 3,
+      "versiculo": 16,
+      "referencia": "Juan 3:16",
+      "texto": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 8,
+      "versiculo": 12,
+      "referencia": "Juan 8:12",
+      "texto": "Y hablóles Jesús otra vez, diciendo: Yo soy la luz del mundo: el que me sigue, no andará en tinieblas, mas tendrá la lumbre de la vida."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 10,
+      "versiculo": 10,
+      "referencia": "Juan 10:10",
+      "texto": "El ladrón no viene sino para hurtar, y matar, y destruir: yo he venido para que tengan vida, y para que la tengan en abundancia."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 11,
+      "versiculo": 25,
+      "referencia": "Juan 11:25",
+      "texto": "Dícele Jesús: Yo soy la resurrección y la vida: el que cree en mí, aunque esté muerto, vivirá."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 1,
+      "referencia": "Juan 14:1",
+      "texto": "NO se turbe vuestro corazón: creéis en Dios, creed también en mí."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 6,
+      "referencia": "Juan 14:6",
+      "texto": "Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 27,
+      "referencia": "Juan 14:27",
+      "texto": "La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 5,
+      "referencia": "Juan 15:5",
+      "texto": "Yo soy la vid, vosotros los pámpanos: el que está en mí, y yo en él, éste lleva mucho fruto; porque sin mí nada podéis hacer."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 16,
+      "versiculo": 33,
+      "referencia": "Juan 16:33",
+      "texto": "Estas cosas os he hablado, para que en mí tengáis paz. En el mundo tendréis aflicción: mas confiad, yo he vencido al mundo."
+    },
+    {
+      "libro_id": 44,
+      "libro": "Hechos",
+      "capitulo": 1,
+      "versiculo": 8,
+      "referencia": "Hechos 1:8",
+      "texto": "Mas recibiréis la virtud del Espíritu Santo que vendrá sobre vosotros; y me sereís testigos en Jerusalem, y en toda Judea, y Samaria, y hasta lo último de la tierra."
+    },
+    {
+      "libro_id": 44,
+      "libro": "Hechos",
+      "capitulo": 4,
+      "versiculo": 12,
+      "referencia": "Hechos 4:12",
+      "texto": "Y en ningún otro hay salud; porque no hay otro nombre debajo del cielo, dado á los hombres, en que podamos ser salvos."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 5,
+      "versiculo": 8,
+      "referencia": "Romanos 5:8",
+      "texto": "Mas Dios encarece su caridad para con nosotros, porque siendo aún pecadores, Cristo murió por nosotros."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 6,
+      "versiculo": 23,
+      "referencia": "Romanos 6:23",
+      "texto": "Porque la paga del pecado es muerte: mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 1,
+      "referencia": "Romanos 8:1",
+      "texto": "AHORA pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme á la carne, mas conforme al espíritu."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 28,
+      "referencia": "Romanos 8:28",
+      "texto": "Y sabemos que á los que á Dios aman, todas las cosas les ayudan á bien, es á saber, á los que conforme al propósito son llamados."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 31,
+      "referencia": "Romanos 8:31",
+      "texto": "¿Pues qué diremos á esto? Si Dios por nosotros, ¿quién contra nosotros?"
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 38,
+      "referencia": "Romanos 8:38",
+      "texto": "Por lo cual estoy cierto que ni la muerte, ni la vida, ni ángeles, ni principados, ni potestades, ni lo presente, ni lo por venir,"
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 39,
+      "referencia": "Romanos 8:39",
+      "texto": "Ni lo alto, ni lo bajo, ni ninguna criatura nos podrá apartar del amor de Dios, que es en Cristo Jesús Señor nuestro."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 10,
+      "versiculo": 9,
+      "referencia": "Romanos 10:9",
+      "texto": "Que si confesares con tu boca al Señor Jesús, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 12,
+      "versiculo": 2,
+      "referencia": "Romanos 12:2",
+      "texto": "Y no os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento, para que experimentéis cuál sea la buena voluntad de Dios, agradable y perfecta."
+    },
+    {
+      "libro_id": 46,
+      "libro": "1 Corintios",
+      "capitulo": 13,
+      "versiculo": 4,
+      "referencia": "1 Corintios 13:4",
+      "texto": "La caridad es sufrida, es benigna; la caridad no tiene envidia, la caridad no hace sinrazón, no se ensancha;"
+    },
+    {
+      "libro_id": 46,
+      "libro": "1 Corintios",
+      "capitulo": 13,
+      "versiculo": 13,
+      "referencia": "1 Corintios 13:13",
+      "texto": "Y ahora permanecen la fe, la esperanza, y la caridad, estas tres: empero la mayor de ellas es la caridad."
+    },
+    {
+      "libro_id": 46,
+      "libro": "1 Corintios",
+      "capitulo": 15,
+      "versiculo": 57,
+      "referencia": "1 Corintios 15:57",
+      "texto": "Mas á Dios gracias, que nos da la victoria por el Señor nuestro Jesucristo."
+    },
+    {
+      "libro_id": 47,
+      "libro": "2 Corintios",
+      "capitulo": 5,
+      "versiculo": 17,
+      "referencia": "2 Corintios 5:17",
+      "texto": "De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas."
+    },
+    {
+      "libro_id": 47,
+      "libro": "2 Corintios",
+      "capitulo": 12,
+      "versiculo": 9,
+      "referencia": "2 Corintios 12:9",
+      "texto": "Y me ha dicho: Bástate mi gracia; porque mi potencia en la flaqueza se perfecciona. Por tanto, de buena gana me gloriaré más bien en mis flaquezas, porque habite en mí la potencia de Cristo."
+    },
+    {
+      "libro_id": 48,
+      "libro": "Gálatas",
+      "capitulo": 2,
+      "versiculo": 20,
+      "referencia": "Gálatas 2:20",
+      "texto": "Con Cristo estoy juntamente crucificado, y vivo, no ya yo, mas vive Cristo en mí: y lo que ahora vivo en la carne, lo vivo en la fe del Hijo de Dios, el cual me amó, y se entregó á sí mismo por mí."
+    },
+    {
+      "libro_id": 48,
+      "libro": "Gálatas",
+      "capitulo": 5,
+      "versiculo": 22,
+      "referencia": "Gálatas 5:22",
+      "texto": "Mas el fruto del Espíritu es: caridad, gozo, paz, tolerancia, benignidad, bondad, fe,"
+    },
+    {
+      "libro_id": 49,
+      "libro": "Efesios",
+      "capitulo": 2,
+      "versiculo": 8,
+      "referencia": "Efesios 2:8",
+      "texto": "Porque por gracia sois salvos por la fe; y esto no de vosotros, pues es don de Dios:"
+    },
+    {
+      "libro_id": 49,
+      "libro": "Efesios",
+      "capitulo": 2,
+      "versiculo": 10,
+      "referencia": "Efesios 2:10",
+      "texto": "Porque somos hechura suya, criados en Cristo Jesús para buenas obras, las cuales Dios preparó para que anduviésemos en ellas."
+    },
+    {
+      "libro_id": 49,
+      "libro": "Efesios",
+      "capitulo": 3,
+      "versiculo": 20,
+      "referencia": "Efesios 3:20",
+      "texto": "Y á Aquel que es poderoso para hacer todas las cosas mucho más abundantemente de lo que pedimos ó entendemos, por la potencia que obra en nosotros,"
+    },
+    {
+      "libro_id": 49,
+      "libro": "Efesios",
+      "capitulo": 6,
+      "versiculo": 10,
+      "referencia": "Efesios 6:10",
+      "texto": "Por lo demás, hermanos míos, confortaos en el Señor, y en la potencia de su fortaleza."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 1,
+      "versiculo": 6,
+      "referencia": "Filipenses 1:6",
+      "texto": "Estando confiado de esto, que el que comenzó en vosotros la buena obra, la perfeccionará hasta el día de Jesucristo;"
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 6,
+      "referencia": "Filipenses 4:6",
+      "texto": "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 7,
+      "referencia": "Filipenses 4:7",
+      "texto": "Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 13,
+      "referencia": "Filipenses 4:13",
+      "texto": "Todo lo puedo en Cristo que me fortalece."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 19,
+      "referencia": "Filipenses 4:19",
+      "texto": "Mi Dios, pues, suplirá todo lo que os falta conforme á sus riquezas en gloria en Cristo Jesús."
+    },
+    {
+      "libro_id": 51,
+      "libro": "Colosenses",
+      "capitulo": 3,
+      "versiculo": 2,
+      "referencia": "Colosenses 3:2",
+      "texto": "Poned la mira en las cosas de arriba, no en las de la tierra."
+    },
+    {
+      "libro_id": 51,
+      "libro": "Colosenses",
+      "capitulo": 3,
+      "versiculo": 23,
+      "referencia": "Colosenses 3:23",
+      "texto": "Y todo lo que hagáis, hacedlo de ánimo, como al Señor, y no á los hombres;"
+    },
+    {
+      "libro_id": 52,
+      "libro": "1 Tesalonicenses",
+      "capitulo": 5,
+      "versiculo": 16,
+      "referencia": "1 Tesalonicenses 5:16",
+      "texto": "Estad siempre gozosos."
+    },
+    {
+      "libro_id": 52,
+      "libro": "1 Tesalonicenses",
+      "capitulo": 5,
+      "versiculo": 17,
+      "referencia": "1 Tesalonicenses 5:17",
+      "texto": "Orad sin cesar."
+    },
+    {
+      "libro_id": 52,
+      "libro": "1 Tesalonicenses",
+      "capitulo": 5,
+      "versiculo": 18,
+      "referencia": "1 Tesalonicenses 5:18",
+      "texto": "Dad gracias en todo; porque esta es la voluntad de Dios para con vosotros en Cristo Jesús."
+    },
+    {
+      "libro_id": 55,
+      "libro": "2 Timoteo",
+      "capitulo": 1,
+      "versiculo": 7,
+      "referencia": "2 Timoteo 1:7",
+      "texto": "Porque no nos ha dado Dios el espíritu de temor, sino el de fortaleza, y de amor, y de templanza."
+    },
+    {
+      "libro_id": 55,
+      "libro": "2 Timoteo",
+      "capitulo": 3,
+      "versiculo": 16,
+      "referencia": "2 Timoteo 3:16",
+      "texto": "Toda Escritura es inspirada divinamente y útil para enseñar, para redargüir, para corregir, para instituir en justicia,"
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 4,
+      "versiculo": 12,
+      "referencia": "Hebreos 4:12",
+      "texto": "Porque la palabra de Dios es viva y eficaz, y más penetrante que toda espada de dos filos: y que alcanza hasta partir el alma, y aun el espíritu, y las coyunturas y tuétanos, y discierne los pensamientos y las intenciones del corazón."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 1,
+      "referencia": "Hebreos 11:1",
+      "texto": "ES pues la fe la sustancia de las cosas que se esperan, la demostración de las cosas que no se ven."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 6,
+      "referencia": "Hebreos 11:6",
+      "texto": "Empero sin fe es imposible agradar á Dios; porque es menester que el que á Dios se allega, crea que le hay, y que es galardonador de los que le buscan."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 12,
+      "versiculo": 1,
+      "referencia": "Hebreos 12:1",
+      "texto": "POR tanto nosotros también, teniendo en derredor nuestro una tan grande nube de testigos, dejando todo el peso del pecado que nos rodea, corramos con paciencia la carrera que nos es propuesta,"
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 12,
+      "versiculo": 2,
+      "referencia": "Hebreos 12:2",
+      "texto": "Puestos los ojos en al autor y consumador de la fe, en Jesús; el cual, habiéndole sido propuesto gozo, sufrió la cruz, menospreciando la vergüenza, y sentóse á la diestra del trono de Dios."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 13,
+      "versiculo": 5,
+      "referencia": "Hebreos 13:5",
+      "texto": "Sean las costumbres vuestras sin avaricia; contentos de lo presente; porque él dijo: No te desampararé, ni te dejaré."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 13,
+      "versiculo": 8,
+      "referencia": "Hebreos 13:8",
+      "texto": "Jesucristo es el mismo ayer, y hoy, y por los siglos."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 2,
+      "referencia": "Santiago 1:2",
+      "texto": "Hermanos míos, tened por sumo gozo cuando cayereis en diversas tentaciones;"
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 5,
+      "referencia": "Santiago 1:5",
+      "texto": "Y si alguno de vosotros tiene falta de sabiduría, demándela á Dios, el cual da á todos abundantemente, y no zahiere; y le será dada."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 12,
+      "referencia": "Santiago 1:12",
+      "texto": "Bienaventurado el varón que sufre la tentación; porque cuando fuere probado, recibirá la corona de vida, que Dios ha prometido á los que le aman."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 4,
+      "versiculo": 7,
+      "referencia": "Santiago 4:7",
+      "texto": "Someteos pues á Dios; resistid al diablo, y de vosotros huirá."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 4,
+      "versiculo": 8,
+      "referencia": "Santiago 4:8",
+      "texto": "Allegaos á Dios, y él se allegará á vosotros. Pecadores, limpiad las manos; y vosotros de doblado ánimo, purificad los corazones."
+    },
+    {
+      "libro_id": 60,
+      "libro": "1 Pedro",
+      "capitulo": 1,
+      "versiculo": 3,
+      "referencia": "1 Pedro 1:3",
+      "texto": "Bendito el Dios y Padre de nuestro Señor Jesucristo, que según su grande misericordia nos ha regenerado en esperanza viva, por la resurrección de Jesucristo de los muertos,"
+    },
+    {
+      "libro_id": 60,
+      "libro": "1 Pedro",
+      "capitulo": 5,
+      "versiculo": 7,
+      "referencia": "1 Pedro 5:7",
+      "texto": "Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 1,
+      "versiculo": 9,
+      "referencia": "1 Juan 1:9",
+      "texto": "Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 4,
+      "referencia": "1 Juan 4:4",
+      "texto": "Hijitos, vosotros sois de Dios, y los habéis vencido; porque el que en vosotros está, es mayor que el que está en el mundo."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 8,
+      "referencia": "1 Juan 4:8",
+      "texto": "El que no ama, no conoce á Dios; porque Dios es amor."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 18,
+      "referencia": "1 Juan 4:18",
+      "texto": "En amor no hay temor; mas el perfecto amor echa fuera el temor: porque el temor tiene pena. De donde el que teme, no está perfecto en el amor."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 19,
+      "referencia": "1 Juan 4:19",
+      "texto": "Nosotros le amamos á él, porque él nos amó primero."
+    },
+    {
+      "libro_id": 65,
+      "libro": "Judas",
+      "capitulo": 1,
+      "versiculo": 24,
+      "referencia": "Judas 1:24",
+      "texto": "A aquel, pues, que es poderoso para guardaros sin caída, y presentaros delante de su gloria irreprensibles, con grande alegría,"
+    },
+    {
+      "libro_id": 66,
+      "libro": "Apocalipsis",
+      "capitulo": 3,
+      "versiculo": 20,
+      "referencia": "Apocalipsis 3:20",
+      "texto": "He aquí, yo estoy á la puerta y llamo: si alguno oyere mi voz y abriere la puerta, entraré á él, y cenaré con él, y él conmigo."
+    },
+    {
+      "libro_id": 66,
+      "libro": "Apocalipsis",
+      "capitulo": 21,
+      "versiculo": 4,
+      "referencia": "Apocalipsis 21:4",
+      "texto": "Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son pasadas."
+    },
+    {
+      "libro_id": 66,
+      "libro": "Apocalipsis",
+      "capitulo": 22,
+      "versiculo": 13,
+      "referencia": "Apocalipsis 22:13",
+      "texto": "Yo soy Alpha y Omega, principio y fin, el primero y el postrero."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 23,
+      "versiculo": 2,
+      "referencia": "Salmos 23:2",
+      "texto": "En lugares de delicados pastos me hará yacer: junto á aguas de reposo me pastoreará."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 27,
+      "versiculo": 2,
+      "referencia": "Salmos 27:2",
+      "texto": "Cuando se allegaron contra mí los malignos, mis angustiadores y mis enemigos, para comer mis carnes, ellos tropezaron y cayeron."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 27,
+      "versiculo": 5,
+      "referencia": "Salmos 27:5",
+      "texto": "Porque él me esconderá en su tabernáculo en el día del mal; ocultaráme en lo reservado de su pabellón; pondráme en alto sobre una roca."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 27,
+      "versiculo": 8,
+      "referencia": "Salmos 27:8",
+      "texto": "Mi corazón ha dicho de ti: Buscad mi rostro. Tu rostro buscaré, oh Jehová."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 27,
+      "versiculo": 11,
+      "referencia": "Salmos 27:11",
+      "texto": "Enséñame, oh Jehová, tu camino, y guíame por senda de rectitud, á causa de mis enemigos."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 27,
+      "versiculo": 14,
+      "referencia": "Salmos 27:14",
+      "texto": "Aguarda á Jehová; esfuérzate, y aliéntese tu corazón: sí, espera á Jehová."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 34,
+      "versiculo": 3,
+      "referencia": "Salmos 34:3",
+      "texto": "Engrandeced á Jehová conmigo, y ensalcemos su nombre á una."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 34,
+      "versiculo": 6,
+      "referencia": "Salmos 34:6",
+      "texto": "Este pobre clamó, y oyóle Jehová, y librólo de todas sus angustias."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 34,
+      "versiculo": 10,
+      "referencia": "Salmos 34:10",
+      "texto": "Los leoncillos necesitaron, y tuvieron hambre; pero los que buscan á Jehová, no tendrán falta de ningún bien."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 34,
+      "versiculo": 13,
+      "referencia": "Salmos 34:13",
+      "texto": "Guarda tu lengua de mal, y tus labios de hablar engaño."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 34,
+      "versiculo": 16,
+      "referencia": "Salmos 34:16",
+      "texto": "La ira de Jehová contra los que mal hacen, para cortar de la tierra la memoria de ellos."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 34,
+      "versiculo": 19,
+      "referencia": "Salmos 34:19",
+      "texto": "Muchos son los males del justo; mas de todos ellos lo librará Jehová."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 1,
+      "referencia": "Salmos 37:1",
+      "texto": "Salmo de David. NO te impacientes á causa de los malignos, ni tengas envidia de los que hacen iniquidad."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 5,
+      "referencia": "Salmos 37:5",
+      "texto": "Encomienda á Jehová tu camino, y espera en él; y él hará."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 8,
+      "referencia": "Salmos 37:8",
+      "texto": "Déjate de la ira, y depón el enojo: no te excites en manera alguna á hacer lo malo."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 11,
+      "referencia": "Salmos 37:11",
+      "texto": "Pero los mansos heredarán la tierra, y se recrearán con abundancia de paz."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 14,
+      "referencia": "Salmos 37:14",
+      "texto": "Los impíos desenvainaron espada, y entesaron su arco, para derribar al pobre y al menesteroso, para matar á los de recto proceder."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 17,
+      "referencia": "Salmos 37:17",
+      "texto": "Porque los brazos de los impíos serán quebrados: mas el que sostiene á los justos es Jehová."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 20,
+      "referencia": "Salmos 37:20",
+      "texto": "Mas los impíos perecerán, y los enemigos de Jehová como la grasa de los carneros serán consumidos: se disiparán como humo."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 23,
+      "referencia": "Salmos 37:23",
+      "texto": "Por Jehová son ordenados los pasos del hombre, y aprueba su camino."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 26,
+      "referencia": "Salmos 37:26",
+      "texto": "En todo tiempo tiene misericordia, y presta; y su simiente es para bendición."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 29,
+      "referencia": "Salmos 37:29",
+      "texto": "Los justos heredarán la tierra, y vivirán para siempre sobre ella."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 32,
+      "referencia": "Salmos 37:32",
+      "texto": "Acecha el impío al justo, y procura matarlo."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 35,
+      "referencia": "Salmos 37:35",
+      "texto": "Vi yo al impío sumamente ensalzado, y que se extendía como un laurel verde."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 37,
+      "versiculo": 39,
+      "referencia": "Salmos 37:39",
+      "texto": "Pero la salvación de los justos es de Jehová, y él es su fortaleza en el tiempo de angustia."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 46,
+      "versiculo": 3,
+      "referencia": "Salmos 46:3",
+      "texto": "Bramarán, turbaránse sus aguas; temblarán los montes á causa de su braveza. (Selah.)"
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 46,
+      "versiculo": 6,
+      "referencia": "Salmos 46:6",
+      "texto": "Bramaron las gentes, titubearon los reinos; dió él su voz, derritióse la tierra."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 46,
+      "versiculo": 9,
+      "referencia": "Salmos 46:9",
+      "texto": "Que hace cesar las guerras hasta los fines de la tierra: que quiebra el arco, corta la lanza, y quema los carros en el fuego."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 51,
+      "versiculo": 2,
+      "referencia": "Salmos 51:2",
+      "texto": "Lávame más y más de mi maldad, y límpiame de mi pecado."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 51,
+      "versiculo": 5,
+      "referencia": "Salmos 51:5",
+      "texto": "He aquí, en maldad he sido formado, y en pecado me concibió mi madre."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 51,
+      "versiculo": 8,
+      "referencia": "Salmos 51:8",
+      "texto": "Hazme oir gozo y alegría; y se recrearán los huesos que has abatido."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 51,
+      "versiculo": 12,
+      "referencia": "Salmos 51:12",
+      "texto": "Vuélveme el gozo de tu salud; y el espíritu libre me sustente."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 51,
+      "versiculo": 15,
+      "referencia": "Salmos 51:15",
+      "texto": "Señor, abre mis labios; y publicará mi boca tu alabanza."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 51,
+      "versiculo": 18,
+      "referencia": "Salmos 51:18",
+      "texto": "Haz bien con tu benevolencia á Sión: edifica los muros de Jerusalem."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 62,
+      "versiculo": 3,
+      "referencia": "Salmos 62:3",
+      "texto": "¿Hasta cuándo maquinaréis contra un hombre? Pereceréis todos vosotros, caeréis como pared acostada, como cerca ruinosa."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 62,
+      "versiculo": 7,
+      "referencia": "Salmos 62:7",
+      "texto": "En Dios está mi salvación y mi gloria: en Dios está la roca de mi fortaleza, y mi refugio."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 62,
+      "versiculo": 10,
+      "referencia": "Salmos 62:10",
+      "texto": "No confiéis en la violencia, ni en la rapiña; no os envanezcáis: si se aumentare la hacienda, no pongáis el corazón en ella."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 63,
+      "versiculo": 2,
+      "referencia": "Salmos 63:2",
+      "texto": "Para ver tu fortaleza y tu gloria, así como te he mirado en el santuario."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 63,
+      "versiculo": 5,
+      "referencia": "Salmos 63:5",
+      "texto": "Como de meollo y de grosura será saciada mi alma; y con labios de júbilo te alabará mi boca,"
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 63,
+      "versiculo": 8,
+      "referencia": "Salmos 63:8",
+      "texto": "Está mi alma apegada á ti: tu diestra me ha sostenido."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 63,
+      "versiculo": 11,
+      "referencia": "Salmos 63:11",
+      "texto": "Empero el rey se alegrará en Dios; será alabado cualquiera que por él jura: porque la boca de los que hablan mentira, será cerrada."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 84,
+      "versiculo": 3,
+      "referencia": "Salmos 84:3",
+      "texto": "Aun el gorrión halla casa, y la golondrina nido para sí, donde ponga sus pollos en tus altares, oh Jehová de los ejércitos, rey mío, y Dios mío."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 84,
+      "versiculo": 6,
+      "referencia": "Salmos 84:6",
+      "texto": "Atravesando el valle de Baca pónenle por fuente, cuando la lluvia llena los estanques."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 84,
+      "versiculo": 9,
+      "referencia": "Salmos 84:9",
+      "texto": "Mira, oh Dios, escudo nuestro, y pon los ojos en el rostro de tu ungido."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 90,
+      "versiculo": 1,
+      "referencia": "Salmos 90:1",
+      "texto": "Oración de Moisés varón de Dios. SEÑOR, tú nos has sido refugio en generación y en generación."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 90,
+      "versiculo": 4,
+      "referencia": "Salmos 90:4",
+      "texto": "Porque mil años delante de tus ojos, son como el día de ayer, que pasó, y como una de las vigilias de la noche."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 90,
+      "versiculo": 7,
+      "referencia": "Salmos 90:7",
+      "texto": "Porque con tu furor somos consumidos, y con tu ira somos conturbados."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 90,
+      "versiculo": 11,
+      "referencia": "Salmos 90:11",
+      "texto": "¿Quién conoce la fortaleza de tu ira, y tu indignación según que debes ser temido?"
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 90,
+      "versiculo": 15,
+      "referencia": "Salmos 90:15",
+      "texto": "Alégranos conforme á los días que nos afligiste, y los años que vimos mal."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 91,
+      "versiculo": 2,
+      "referencia": "Salmos 91:2",
+      "texto": "Diré yo á Jehová: Esperanza mía, y castillo mío; mi Dios, en él confiaré."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 91,
+      "versiculo": 5,
+      "referencia": "Salmos 91:5",
+      "texto": "No tendrás temor de espanto nocturno, ni de saeta que vuele de día;"
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 91,
+      "versiculo": 8,
+      "referencia": "Salmos 91:8",
+      "texto": "Ciertamente con tus ojos mirarás, y verás la recompensa de los impíos."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 91,
+      "versiculo": 12,
+      "referencia": "Salmos 91:12",
+      "texto": "En las manos te llevarán, porque tu pie no tropiece en piedra."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 91,
+      "versiculo": 15,
+      "referencia": "Salmos 91:15",
+      "texto": "Me invocará, y yo le responderé: con él estaré yo en la angustia: lo libraré, y le glorificaré."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 100,
+      "versiculo": 2,
+      "referencia": "Salmos 100:2",
+      "texto": "Servid á Jehová con alegría: venid ante su acatamiento con regocijo."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 1,
+      "referencia": "Salmos 103:1",
+      "texto": "Salmo de David. BENDICE, alma mía, á Jehová; y bendigan todas mis entrañas su santo nombre."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 5,
+      "referencia": "Salmos 103:5",
+      "texto": "El que sacia de bien tu boca de modo que te rejuvenezcas como el águila."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 8,
+      "referencia": "Salmos 103:8",
+      "texto": "Misericordioso y clemente es Jehová; lento para la ira, y grande en misericordia."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 11,
+      "referencia": "Salmos 103:11",
+      "texto": "Porque como la altura de los cielos sobre la tierra, engrandeció su misericordia sobre los que le temen."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 15,
+      "referencia": "Salmos 103:15",
+      "texto": "El hombre, como la hierba son sus días: florece como la flor del campo."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 18,
+      "referencia": "Salmos 103:18",
+      "texto": "Sobre los que guardan su pacto, y los que se acuerdan de sus mandamientos para ponerlos por obra."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 103,
+      "versiculo": 21,
+      "referencia": "Salmos 103:21",
+      "texto": "Bendecid á Jehová, vosotros todos sus ejércitos, ministros suyos, que hacéis su voluntad."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 121,
+      "versiculo": 3,
+      "referencia": "Salmos 121:3",
+      "texto": "No dará tu pie al resbaladero; ni se dormirá el que te guarda."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 121,
+      "versiculo": 6,
+      "referencia": "Salmos 121:6",
+      "texto": "El sol no te fatigará de día, ni la luna de noche."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 2,
+      "referencia": "Salmos 139:2",
+      "texto": "Tú has conocido mi sentarme y mi levantarme, has entendido desde lejos mis pensamientos."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 5,
+      "referencia": "Salmos 139:5",
+      "texto": "Detrás y delante me guarneciste, y sobre mí pusiste tu mano."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 8,
+      "referencia": "Salmos 139:8",
+      "texto": "Si subiere á los cielos, allí estás tú: y si en abismo hiciere mi estrado, he aquí allí tú estás."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 11,
+      "referencia": "Salmos 139:11",
+      "texto": "Si dijere: Ciertamente las tinieblas me encubrirán; aun la noche resplandecerá tocante á mí."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 15,
+      "referencia": "Salmos 139:15",
+      "texto": "No fué encubierto de ti mi cuerpo, bien que en oculto fuí formado, y compaginado en lo más bajo de la tierra."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 18,
+      "referencia": "Salmos 139:18",
+      "texto": "Si los cuento, multiplícanse más que la arena: despierto, y aun estoy contigo."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 139,
+      "versiculo": 22,
+      "referencia": "Salmos 139:22",
+      "texto": "Aborrézcolos con perfecto odio; téngolos por enemigos."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 1,
+      "referencia": "Salmos 145:1",
+      "texto": "Salmo de alabanza: de David. ENSALZARTE he, mi Dios, mi Rey; y bendeciré tu nombre por siglo y para siempre."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 4,
+      "referencia": "Salmos 145:4",
+      "texto": "Generación á generación narrará tus obras, y anunciarán tus valentías."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 7,
+      "referencia": "Salmos 145:7",
+      "texto": "Reproducirán la memoria de la muchedumbre de tu bondad, y cantarán tu justicia."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 10,
+      "referencia": "Salmos 145:10",
+      "texto": "Alábente, oh Jehová, todas tus obras; y tus santos te bendigan."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 13,
+      "referencia": "Salmos 145:13",
+      "texto": "Tu reino es reino de todos los siglos, y tu señorío en toda generación y generación."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 16,
+      "referencia": "Salmos 145:16",
+      "texto": "Abres tu mano, y colmas de bendición á todo viviente."
+    },
+    {
+      "libro_id": 19,
+      "libro": "Salmos",
+      "capitulo": 145,
+      "versiculo": 20,
+      "referencia": "Salmos 145:20",
+      "texto": "Jehová guarda á todos los que le aman; empero destruirá á todos los impíos."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 2,
+      "referencia": "Proverbios 3:2",
+      "texto": "Porque largura de días, y años de vida y paz te aumentarán."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 7,
+      "referencia": "Proverbios 3:7",
+      "texto": "No seas sabio en tu opinión: teme á Jehová, y apártate del mal;"
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 10,
+      "referencia": "Proverbios 3:10",
+      "texto": "Y serán llenas tus trojes con abundancia, y tus lagares rebosarán de mosto."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 13,
+      "referencia": "Proverbios 3:13",
+      "texto": "Bienaventurado el hombre que halla la sabiduría, y que obtiene la inteligencia:"
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 17,
+      "referencia": "Proverbios 3:17",
+      "texto": "Sus caminos son caminos deleitosos, y todas sus veredas paz."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 20,
+      "referencia": "Proverbios 3:20",
+      "texto": "Con su ciencia se partieron los abismos, y destilan el rocío los cielos."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 23,
+      "referencia": "Proverbios 3:23",
+      "texto": "Entonces andarás por tu camino confiadamente, y tu pie no tropezará."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 26,
+      "referencia": "Proverbios 3:26",
+      "texto": "Porque Jehová será tu confianza, y él preservará tu pie de ser preso."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 29,
+      "referencia": "Proverbios 3:29",
+      "texto": "No intentes mal contra tu prójimo, estando él confiado de ti."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 32,
+      "referencia": "Proverbios 3:32",
+      "texto": "Porque el perverso es abominado de Jehová: mas su secreto es con los rectos."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 3,
+      "versiculo": 35,
+      "referencia": "Proverbios 3:35",
+      "texto": "Los sabios heredarán honra: mas los necios sostendrán ignominia."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 3,
+      "referencia": "Proverbios 4:3",
+      "texto": "Porque yo fuí hijo de mi padre, delicado y único delante de mi madre."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 6,
+      "referencia": "Proverbios 4:6",
+      "texto": "No la dejes, y ella te guardará; ámala, y te conservará."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 9,
+      "referencia": "Proverbios 4:9",
+      "texto": "Adorno de gracia dará á tu cabeza: corona de hermosura te entregará."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 12,
+      "referencia": "Proverbios 4:12",
+      "texto": "Cuando anduvieres no se estrecharán tus pasos; y si corrieres, no tropezarás."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 15,
+      "referencia": "Proverbios 4:15",
+      "texto": "Desampárala, no pases por ella; apártate de ella, pasa."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 19,
+      "referencia": "Proverbios 4:19",
+      "texto": "El camino de los impíos es como la oscuridad: no saben en qué tropiezan."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 22,
+      "referencia": "Proverbios 4:22",
+      "texto": "Porque son vida á los que las hallan, y medicina á toda su carne."
+    },
+    {
+      "libro_id": 20,
+      "libro": "Proverbios",
+      "capitulo": 4,
+      "versiculo": 26,
+      "referencia": "Proverbios 4:26",
+      "texto": "Examina la senda de tus pies, y todos tus caminos sean ordenados."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 2,
+      "referencia": "Isaías 40:2",
+      "texto": "Hablad al corazón de Jerusalem: decidle á voces que su tiempo es ya cumplido, que su pecado es perdonado; que doble ha recibido de la mano de Jehová por todos sus pecados."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 5,
+      "referencia": "Isaías 40:5",
+      "texto": "Y manifestaráse la gloria de Jehová, y toda carne juntamente la verá; que la boca de Jehová habló."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 9,
+      "referencia": "Isaías 40:9",
+      "texto": "Súbete sobre un monte alto, anunciadora de Sión; levanta fuertemente tu voz, anunciadora de Jerusalem; levántala, no temas; di á las ciudades de Judá: ¡Veis aquí el Dios vuestro!"
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 12,
+      "referencia": "Isaías 40:12",
+      "texto": "¿Quién midió las aguas con su puño, y aderezó los cielos con su palmo, y con tres dedos allegó el polvo de la tierra, y pesó los montes con balanza, y con peso los collados?"
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 15,
+      "referencia": "Isaías 40:15",
+      "texto": "He aquí que las naciones son reputadas como la gota de un acetre, y como el orín del peso: he aquí que hace desaparecer las islas como polvo."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 18,
+      "referencia": "Isaías 40:18",
+      "texto": "¿A qué pues haréis semejante á Dios, ó qué imagen le compondréis?"
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 21,
+      "referencia": "Isaías 40:21",
+      "texto": "¿No sabéis? ¿no habéis oído? ¿nunca os lo han dicho desde el principio? ¿no habéis sido enseñados desde que la tierra se fundó?"
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 24,
+      "referencia": "Isaías 40:24",
+      "texto": "Como si nunca fueran plantados, como si nunca fueran sembrados, como si nunca su tronco hubiera tenido raíz en la tierra; así que sopla en ellos se secan, y el torbellino los lleva como hojarascas."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 40,
+      "versiculo": 28,
+      "referencia": "Isaías 40:28",
+      "texto": "¿No has sabido, no has oído que el Dios del siglo es Jehová, el cual crió los términos de la tierra? No se trabaja, ni se fatiga con cansancio, y su entendimiento no hay quien lo alcance."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 1,
+      "referencia": "Isaías 41:1",
+      "texto": "ESCUCHADME, islas, y esfuércense los pueblos; alléguense, y entonces hablen: estemos juntamente á juicio."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 4,
+      "referencia": "Isaías 41:4",
+      "texto": "¿Quién obró é hizo esto? ¿Quién llama las generaciones desde el principio? Yo Jehová, el primero, y yo mismo con los postreros."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 7,
+      "referencia": "Isaías 41:7",
+      "texto": "El carpintero animó al platero, y el que alisa con martillo al que batía en el yunque, diciendo, Buena está la soldadura; y afirmólo con clavos, porque no se moviese."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 11,
+      "referencia": "Isaías 41:11",
+      "texto": "He aquí que todos los que se airan contra ti, serán avergonzados y confundidos: serán como nada y perecerán, los que contienden contigo."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 15,
+      "referencia": "Isaías 41:15",
+      "texto": "He aquí que yo te he puesto por trillo, trillo nuevo, lleno de dientes: trillarás montes y los molerás, y collados tornarás en tamo."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 18,
+      "referencia": "Isaías 41:18",
+      "texto": "En los altos abriré ríos, y fuentes en mitad de los llanos: tornaré el desierto en estanques de aguas, y en manaderos de aguas la tierra seca."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 21,
+      "referencia": "Isaías 41:21",
+      "texto": "Alegad por vuestra causa, dice Jehová: exhibid vuestros fundamentos, dice el Rey de Jacob."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 24,
+      "referencia": "Isaías 41:24",
+      "texto": "He aquí que vosotros sois de nada, y vuestras obras de vanidad; abominación el que os escogió."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 41,
+      "versiculo": 27,
+      "referencia": "Isaías 41:27",
+      "texto": "Yo soy el primero que he enseñado estas cosas á Sión, y á Jerusalem daré un portador de alegres nuevas."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 1,
+      "referencia": "Isaías 43:1",
+      "texto": "Y AHORA, así dice Jehová Criador tuyo, oh Jacob, y Formador tuyo, oh Israel: No temas, porque yo te redimí; te puse nombre, mío eres tú."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 5,
+      "referencia": "Isaías 43:5",
+      "texto": "No temas, porque yo soy contigo; del oriente traeré tu generación, y del occidente te recogeré."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 9,
+      "referencia": "Isaías 43:9",
+      "texto": "Congréguense á una todas las gentes, y júntense todos los pueblos: ¿quién de ellos hay que nos dé nuevas de esto, y que nos haga oir las cosas primeras? Presenten sus testigos, y justifíquense; oigan, y digan: Verdad."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 12,
+      "referencia": "Isaías 43:12",
+      "texto": "Yo anuncié, y salvé, é hice oir, y no hubo entre vosotros extraño. Vosotros pues sois mis testigos, dice Jehová, que yo soy Dios."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 15,
+      "referencia": "Isaías 43:15",
+      "texto": "Yo Jehová, Santo vuestro, Criador de Israel, vuestro Rey."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 18,
+      "referencia": "Isaías 43:18",
+      "texto": "No os acordéis de las cosas pasadas, ni traigáis á memoria las cosas antiguas."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 22,
+      "referencia": "Isaías 43:22",
+      "texto": "Y no me invocaste á mí, oh Jacob; antes, de mí te cansaste, oh Israel."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 25,
+      "referencia": "Isaías 43:25",
+      "texto": "Yo, yo soy el que borro tus rebeliones por amor de mí; y no me acordaré de tus pecados."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 43,
+      "versiculo": 28,
+      "referencia": "Isaías 43:28",
+      "texto": "Por tanto, yo profané los príncipes del santuario, y puse por anatema á Jacob, y por oprobio á Israel."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 53,
+      "versiculo": 3,
+      "referencia": "Isaías 53:3",
+      "texto": "Despreciado y desechado entre los hombres, varón de dolores, experimentado en quebranto: y como que escondimos de él el rostro, fué menospreciado, y no lo estimamos."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 53,
+      "versiculo": 7,
+      "referencia": "Isaías 53:7",
+      "texto": "Angustiado él, y afligido, no abrió su boca: como cordero fué llevado al matadero; y como oveja delante de sus trasquiladores, enmudeció, y no abrió su boca."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 53,
+      "versiculo": 10,
+      "referencia": "Isaías 53:10",
+      "texto": "Con todo eso Jehová quiso quebrantarlo, sujetándole á padecimiento. Cuando hubiere puesto su vida en expiación por el pecado, verá linaje, vivirá por largos días, y la voluntad de Jehová será en su mano prosperada."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 55,
+      "versiculo": 1,
+      "referencia": "Isaías 55:1",
+      "texto": "A TODOS los sedientos: Venid á las aguas; y los que no tienen dinero, venid, comprad, y comed. Venid, comprad, sin dinero y sin precio, vino y leche."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 55,
+      "versiculo": 4,
+      "referencia": "Isaías 55:4",
+      "texto": "He aquí, que yo lo dí por testigo á los pueblos, por jefe y por maestro á las naciones."
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 55,
+      "versiculo": 10,
+      "referencia": "Isaías 55:10",
+      "texto": "Porque como desciende de los cielos la lluvia, y la nieve, y no vuelve allá, sino que harta la tierra, y la hace germinar y producir, y da simiente al que siembra, y pan al que come;"
+    },
+    {
+      "libro_id": 23,
+      "libro": "Isaías",
+      "capitulo": 55,
+      "versiculo": 13,
+      "referencia": "Isaías 55:13",
+      "texto": "En lugar de la zarza crecerá haya, y en lugar de la ortiga crecerá arrayán: y será á Jehová por nombre, por señal eterna que nunca será raída."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 3,
+      "referencia": "Mateo 5:3",
+      "texto": "Bienaventurados los pobres en espíritu: porque de ellos es el reino de los cielos."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 6,
+      "referencia": "Mateo 5:6",
+      "texto": "Bienaventurados los que tienen hambre y sed de justicia: porque ellos serán hartos."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 9,
+      "referencia": "Mateo 5:9",
+      "texto": "Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 12,
+      "referencia": "Mateo 5:12",
+      "texto": "Gozaos y alegraos; porque vuestra merced es grande en los cielos: que así persiguieron á los profetas que fueron antes de vosotros."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 17,
+      "referencia": "Mateo 5:17",
+      "texto": "No penséis que he venido para abrogar la ley ó los profetas: no he venido para abrogar, sino á cumplir."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 20,
+      "referencia": "Mateo 5:20",
+      "texto": "Porque os digo, que si vuestra justicia no fuere mayor que la de los escribas y de los Fariseos, no entraréis en el reino de los cielos."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 23,
+      "referencia": "Mateo 5:23",
+      "texto": "Por tanto, si trajeres tu presente al altar, y allí te acordares de que tu hermano tiene algo contra ti,"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 26,
+      "referencia": "Mateo 5:26",
+      "texto": "De cierto te digo, que no saldrás de allí, hasta que pagues el último cuadrante."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 29,
+      "referencia": "Mateo 5:29",
+      "texto": "Por tanto, si tu ojo derecho te fuere ocasión de caer, sácalo, y échalo de ti: que mejor te es que se pierda uno de tus miembros, que no que todo tu cuerpo sea echado al infierno."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 33,
+      "referencia": "Mateo 5:33",
+      "texto": "Además habéis oído que fué dicho á los antiguos: No te perjurarás; mas pagarás al Señor tus juramentos."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 36,
+      "referencia": "Mateo 5:36",
+      "texto": "Ni por tu cabeza jurarás, porque no puedes hacer un cabello blanco ó negro."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 39,
+      "referencia": "Mateo 5:39",
+      "texto": "Mas yo os digo: No resistáis al mal; antes á cualquiera que te hiriere en tu mejilla diestra, vuélvele también la otra;"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 42,
+      "referencia": "Mateo 5:42",
+      "texto": "Al que te pidiere, dale; y al que quisiere tomar de ti prestado, no se lo rehuses."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 45,
+      "referencia": "Mateo 5:45",
+      "texto": "Para que seáis hijos de vuestro Padre que está en los cielos: que hace que su sol salga sobre malos y buenos, y llueve sobre justos é injustos."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 5,
+      "versiculo": 48,
+      "referencia": "Mateo 5:48",
+      "texto": "Sed, pues, vosotros perfectos, como vuestro Padre que está en los cielos es perfecto."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 3,
+      "referencia": "Mateo 6:3",
+      "texto": "Mas cuando tú haces limosna, no sepa tu izquierda lo que hace tu derecha;"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 6,
+      "referencia": "Mateo 6:6",
+      "texto": "Mas tú, cuando oras, éntrate en tu cámara, y cerrada tu puerta, ora á tu Padre que está en secreto; y tu Padre que ve en secreto, te recompensará en público."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 9,
+      "referencia": "Mateo 6:9",
+      "texto": "Vosotros pues, oraréis así: Padre nuestro que estás en los cielos, santificado sea tu nombre."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 12,
+      "referencia": "Mateo 6:12",
+      "texto": "Y perdónanos nuestras deudas, como también nosotros perdonamos á nuestros deudores."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 15,
+      "referencia": "Mateo 6:15",
+      "texto": "Mas si no perdonareis á los hombres sus ofensas, tampoco vuestro Padre os perdonará vuestras ofensas."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 18,
+      "referencia": "Mateo 6:18",
+      "texto": "Para no parecer á los hombres que ayunas, sino á tu Padre que está en secreto: y tu Padre que ve en secreto, te recompensará en público."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 22,
+      "referencia": "Mateo 6:22",
+      "texto": "La lámpara del cuerpo es el ojo: así que, si tu ojo fuere sincero, todo tu cuerpo será luminoso:"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 25,
+      "referencia": "Mateo 6:25",
+      "texto": "Por tanto os digo: No os congojéis por vuestra vida, qué habéis de comer, ó qué habéis de beber; ni por vuestro cuerpo, qué habéis de vestir: ¿no es la vida más que el alimento, y el cuerpo que el vestido?"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 28,
+      "referencia": "Mateo 6:28",
+      "texto": "Y por el vestido ¿por qué os congojáis? Reparad los lirios del campo, cómo crecen; no trabajan ni hilan;"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 6,
+      "versiculo": 31,
+      "referencia": "Mateo 6:31",
+      "texto": "No os congojéis pues, diciendo: ¿Qué comeremos, ó qué beberemos, ó con qué nos cubriremos?"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 1,
+      "referencia": "Mateo 7:1",
+      "texto": "NO juzguéis, para que no seáis juzgados."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 4,
+      "referencia": "Mateo 7:4",
+      "texto": "O ¿cómo dirás á tu hermano: Espera, echaré de tu ojo la mota, y he aquí la viga en tu ojo?"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 8,
+      "referencia": "Mateo 7:8",
+      "texto": "Porque cualquiera que pide, recibe; y el que busca, halla; y al que llama, se abrirá."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 11,
+      "referencia": "Mateo 7:11",
+      "texto": "Pues si vosotros, siendo malos, sabéis dar buenas dádivas á vuestros hijos, ¿cuánto más vuestro Padre que está en los cielos, dará buenas cosas á los que le piden?"
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 14,
+      "referencia": "Mateo 7:14",
+      "texto": "Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 17,
+      "referencia": "Mateo 7:17",
+      "texto": "Así, todo buen árbol lleva buenos frutos; mas el árbol maleado lleva malos frutos."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 20,
+      "referencia": "Mateo 7:20",
+      "texto": "Así que, por sus frutos los conoceréis."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 23,
+      "referencia": "Mateo 7:23",
+      "texto": "Y entonces les protestaré: Nunca os conocí; apartaos de mí, obradores de maldad."
+    },
+    {
+      "libro_id": 40,
+      "libro": "Mateo",
+      "capitulo": 7,
+      "versiculo": 27,
+      "referencia": "Mateo 7:27",
+      "texto": "Y descendió lluvia, y vinieron ríos, y soplaron vientos, é hicieron ímpetu en aquella casa; y cayó, y fué grande su ruina."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 2,
+      "referencia": "Juan 14:2",
+      "texto": "En la casa de mi Padre muchas moradas hay: de otra manera os lo hubiera dicho: voy, pues, á preparar lugar para vosotros."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 5,
+      "referencia": "Juan 14:5",
+      "texto": "Dícele Tomás: Señor, no sabemos á dónde vas: ¿cómo, pues, podemos saber el camino?"
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 9,
+      "referencia": "Juan 14:9",
+      "texto": "Jesús le dice: ¿Tanto tiempo ha que estoy con vosotros, y no me has conocido, Felipe? El que me ha visto, ha visto al Padre; ¿cómo, pues, dices tú: Muéstranos el Padre?"
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 12,
+      "referencia": "Juan 14:12",
+      "texto": "De cierto, de cierto os digo: El que en mí cree, las obras que yo hago también él las hará; y mayores que éstas hará; porque yo voy al Padre."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 15,
+      "referencia": "Juan 14:15",
+      "texto": "Si me amáis, guardad mis mandamientos;"
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 18,
+      "referencia": "Juan 14:18",
+      "texto": "No os dejaré huérfanos: vendré á vosotros."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 21,
+      "referencia": "Juan 14:21",
+      "texto": "El que tiene mis mandamientos, y los guarda, aquél es el que me ama; y el que me ama, será amado de mi Padre, y yo le amaré, y me manifestaré á él."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 24,
+      "referencia": "Juan 14:24",
+      "texto": "El que no me ama, no guarda mis palabras: y la palabra que habéis oído, no es mía, sino del Padre que me envió."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 28,
+      "referencia": "Juan 14:28",
+      "texto": "Habéis oído cómo yo os he dicho: Voy, y vengo á vosotros. Si me amaseis, ciertamente os gozaríais, porque he dicho que voy al Padre: porque el Padre mayor es que yo."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 14,
+      "versiculo": 31,
+      "referencia": "Juan 14:31",
+      "texto": "Empero para que conozca el mundo que amo al Padre, y como el Padre me dió el mandamiento, así hago. Levantaos, vamos de aquí."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 4,
+      "referencia": "Juan 15:4",
+      "texto": "Estad en mí, y yo en vosotros. Como el pámpano no puede llevar fruto de sí mismo, si no estuviere en la vid; así ni vosotros, si no estuviereis en mí."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 8,
+      "referencia": "Juan 15:8",
+      "texto": "En esto es glorificado mi Padre, en que llevéis mucho fruto, y seáis así mis discípulos."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 11,
+      "referencia": "Juan 15:11",
+      "texto": "Estas cosas os he hablado, para que mi gozo esté en vosotros, y vuestro gozo sea cumplido."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 14,
+      "referencia": "Juan 15:14",
+      "texto": "Vosotros sois mis amigos, si hiciereis las cosas que yo os mando."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 17,
+      "referencia": "Juan 15:17",
+      "texto": "Esto os mando: Que os améis los unos á los otros."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 20,
+      "referencia": "Juan 15:20",
+      "texto": "Acordaos de la palabra que yo os he dicho: No es el siervo mayor que su señor. Si á mí me han perseguido, también á vosotros perseguirán: si han guardado mi palabra, también guardarán la vuestra."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 23,
+      "referencia": "Juan 15:23",
+      "texto": "El que me aborrece, también á mi Padre aborrece."
+    },
+    {
+      "libro_id": 43,
+      "libro": "Juan",
+      "capitulo": 15,
+      "versiculo": 26,
+      "referencia": "Juan 15:26",
+      "texto": "Empero cuando viniere el Consolador, el cual yo os enviaré del Padre, el Espíritu de verdad, el cual procede del Padre, él dará testimonio de mí."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 3,
+      "referencia": "Romanos 8:3",
+      "texto": "Porque lo que era imposible á la ley, por cuanto era débil por la carne, Dios enviando á su Hijo en semejanza de carne de pecado, y á causa del pecado, condenó al pecado en la carne;"
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 6,
+      "referencia": "Romanos 8:6",
+      "texto": "Porque la intención de la carne es muerte; mas la intención del espíritu, vida y paz:"
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 9,
+      "referencia": "Romanos 8:9",
+      "texto": "Mas vosotros no estáis en la carne, sino en el espíritu, si es que el Espíritu de Dios mora en vosotros. Y si alguno no tiene el Espíritu de Cristo, el tal no es de él."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 12,
+      "referencia": "Romanos 8:12",
+      "texto": "Así que, hermanos, deudores somos, no á la carne, para que vivamos conforme á la carne:"
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 16,
+      "referencia": "Romanos 8:16",
+      "texto": "Porque el mismo Espíritu da testimonio á nuestro espíritu que somos hijos de Dios."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 19,
+      "referencia": "Romanos 8:19",
+      "texto": "Porque el continuo anhelar de las criaturas espera la manifestación de los hijos de Dios."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 22,
+      "referencia": "Romanos 8:22",
+      "texto": "Porque sabemos que todas las criaturas gimen á una, y á una están de parto hasta ahora."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 25,
+      "referencia": "Romanos 8:25",
+      "texto": "Empero si lo que no vemos esperamos, por paciencia esperamos."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 29,
+      "referencia": "Romanos 8:29",
+      "texto": "Porque á los que antes conoció, también predestinó para que fuesen hechos conformes á la imagen de su Hijo, para que él sea el primogénito entre muchos hermanos;"
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 33,
+      "referencia": "Romanos 8:33",
+      "texto": "¿Quién acusará á los escogidos de Dios? Dios es el que justifica."
+    },
+    {
+      "libro_id": 45,
+      "libro": "Romanos",
+      "capitulo": 8,
+      "versiculo": 36,
+      "referencia": "Romanos 8:36",
+      "texto": "Como está escrito: Por causa de ti somos muertos todo el tiempo: somos estimados como ovejas de matadero."
+    },
+    {
+      "libro_id": 46,
+      "libro": "1 Corintios",
+      "capitulo": 13,
+      "versiculo": 2,
+      "referencia": "1 Corintios 13:2",
+      "texto": "Y si tuviese profecía, y entendiese todos los misterios y toda ciencia; y si tuviese toda la fe, de tal manera que traspasase los montes, y no tengo caridad, nada soy."
+    },
+    {
+      "libro_id": 46,
+      "libro": "1 Corintios",
+      "capitulo": 13,
+      "versiculo": 6,
+      "referencia": "1 Corintios 13:6",
+      "texto": "No se huelga de la injusticia, mas se huelga de la verdad;"
+    },
+    {
+      "libro_id": 46,
+      "libro": "1 Corintios",
+      "capitulo": 13,
+      "versiculo": 9,
+      "referencia": "1 Corintios 13:9",
+      "texto": "Porque en parte conocemos, y en parte profetizamos;"
+    },
+    {
+      "libro_id": 46,
+      "libro": "1 Corintios",
+      "capitulo": 13,
+      "versiculo": 12,
+      "referencia": "1 Corintios 13:12",
+      "texto": "Ahora vemos por espejo, en obscuridad; mas entonces veremos cara á cara: ahora conozco en parte; mas entonces conoceré como soy conocido."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 3,
+      "referencia": "Filipenses 4:3",
+      "texto": "Asimismo te ruego también á ti, hermano compañero, ayuda á las que trabajaron juntamente conmigo en el evangelio, con Clemente también, y los demás mis colaboradores, cuyos nombres están en el libro de la vida."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 9,
+      "referencia": "Filipenses 4:9",
+      "texto": "Lo que aprendisteis y recibisteis y oísteis y visteis en mí, esto haced; y el Dios de paz será con vosotros."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 12,
+      "referencia": "Filipenses 4:12",
+      "texto": "Sé estar humillado, y sé tener abundancia: en todo y por todo estoy enseñado, así para hartura como para hambre, así para tener abundancia como para padecer necesidad."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 16,
+      "referencia": "Filipenses 4:16",
+      "texto": "Porque aun á Tesalónica me enviasteis lo necesario una y dos veces."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 20,
+      "referencia": "Filipenses 4:20",
+      "texto": "Al Dios pues y Padre nuestro sea gloria por los siglos de los siglos. Amén."
+    },
+    {
+      "libro_id": 50,
+      "libro": "Filipenses",
+      "capitulo": 4,
+      "versiculo": 23,
+      "referencia": "Filipenses 4:23",
+      "texto": "La gracia de nuestro Señor Jesucristo sea con todos vosotros. Amén. Escrita de Roma con Epafrodito."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 4,
+      "referencia": "Hebreos 11:4",
+      "texto": "Por la fe Abel ofreció á Dios mayor sacrificio que Caín, por la cual alcanzó testimonio de que era justo, dando Dios testimonio á sus presentes; y difunto, aun habla por ella."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 8,
+      "referencia": "Hebreos 11:8",
+      "texto": "Por la fe Abraham, siendo llamado, obedeció para salir al lugar que había de recibir por heredad; y salió sin saber dónde iba."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 11,
+      "referencia": "Hebreos 11:11",
+      "texto": "Por la fe también la misma Sara, siendo estéril, recibió fuerza para concebir simiente; y parió aun fuera del tiempo de la edad, porque creyó ser fiel el que lo había prometido."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 14,
+      "referencia": "Hebreos 11:14",
+      "texto": "Porque los que esto dicen, claramente dan á entender que buscan una patria."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 17,
+      "referencia": "Hebreos 11:17",
+      "texto": "Por fe ofreció Abraham á Isaac cuando fué probado, y ofrecía al unigénito el que había recibido las promesas,"
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 20,
+      "referencia": "Hebreos 11:20",
+      "texto": "Por fe bendijo Isaac á Jacob y á Esaú respecto á cosas que habían de ser."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 24,
+      "referencia": "Hebreos 11:24",
+      "texto": "Por fe Moisés, hecho ya grande, rehusó ser llamado hijo de la hija de Faraón;"
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 27,
+      "referencia": "Hebreos 11:27",
+      "texto": "Por fe dejó á Egipto, no temiendo la ira del rey; porque se sostuvo como viendo al Invisible."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 30,
+      "referencia": "Hebreos 11:30",
+      "texto": "Por fe cayeron los muros de Jericó con rodearlos siete días."
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 33,
+      "referencia": "Hebreos 11:33",
+      "texto": "Que por fe ganaron reinos, obraron justicia, alcanzaron promesas, taparon las bocas de leones,"
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 36,
+      "referencia": "Hebreos 11:36",
+      "texto": "Otros experimentaron vituperios y azotes; y á más de esto prisiones y cárceles;"
+    },
+    {
+      "libro_id": 58,
+      "libro": "Hebreos",
+      "capitulo": 11,
+      "versiculo": 39,
+      "referencia": "Hebreos 11:39",
+      "texto": "Y todos éstos, aprobados por testimonio de la fe, no recibieron la promesa;"
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 3,
+      "referencia": "Santiago 1:3",
+      "texto": "Sabiendo que la prueba de vuestra fe obra paciencia."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 7,
+      "referencia": "Santiago 1:7",
+      "texto": "No piense pues el tal hombre que recibirá ninguna cosa del Señor."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 10,
+      "referencia": "Santiago 1:10",
+      "texto": "Mas el que es rico, en su bajeza; porque él se pasará como la flor de la hierba."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 14,
+      "referencia": "Santiago 1:14",
+      "texto": "Sino que cada uno es tentado, cuando de su propia concupiscencia es atraído, y cebado."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 17,
+      "referencia": "Santiago 1:17",
+      "texto": "Toda buena dádiva y todo don perfecto es de lo alto, que desciende del Padre de las luces, en el cual no hay mudanza, ni sombra de variación."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 20,
+      "referencia": "Santiago 1:20",
+      "texto": "Porque la ira del hombre no obra la justicia de Dios."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 24,
+      "referencia": "Santiago 1:24",
+      "texto": "Porque él se consideró á sí mismo, y se fué, y luego se olvidó qué tal era."
+    },
+    {
+      "libro_id": 59,
+      "libro": "Santiago",
+      "capitulo": 1,
+      "versiculo": 27,
+      "referencia": "Santiago 1:27",
+      "texto": "La religión pura y sin mácula delante de Dios y Padre es esta: Visitar los huérfanos y las viudas en sus tribulaciones, y guardarse sin mancha de este mundo."
+    },
+    {
+      "libro_id": 60,
+      "libro": "1 Pedro",
+      "capitulo": 5,
+      "versiculo": 3,
+      "referencia": "1 Pedro 5:3",
+      "texto": "Y no como teniendo señorío sobre las heredades del Señor, sino siendo dechados de la grey."
+    },
+    {
+      "libro_id": 60,
+      "libro": "1 Pedro",
+      "capitulo": 5,
+      "versiculo": 6,
+      "referencia": "1 Pedro 5:6",
+      "texto": "Humillaos pues bajo la poderosa mano de Dios, para que él os ensalce cuando fuere tiempo;"
+    },
+    {
+      "libro_id": 60,
+      "libro": "1 Pedro",
+      "capitulo": 5,
+      "versiculo": 10,
+      "referencia": "1 Pedro 5:10",
+      "texto": "Mas el Dios de toda gracia, que nos ha llamado á su gloria eterna por Jesucristo, después que hubiereis un poco de tiempo padecido, él mismo os perfeccione, confirme, corrobore y establezca."
+    },
+    {
+      "libro_id": 60,
+      "libro": "1 Pedro",
+      "capitulo": 5,
+      "versiculo": 13,
+      "referencia": "1 Pedro 5:13",
+      "texto": "La iglesia que está en Babilonia, juntamente elegida con vosotros, os saluda, y Marcos mi hijo."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 2,
+      "referencia": "1 Juan 4:2",
+      "texto": "En esto conoced el Espíritu de Dios: todo espíritu que confiesa que Jesucristo es venido en carne es de Dios:"
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 6,
+      "referencia": "1 Juan 4:6",
+      "texto": "Nosotros somos de Dios: el que conoce á Dios, nos oye: el que no es de Dios, no nos oye. Por esto conocemos el espíritu de verdad y el espíritu de error."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 10,
+      "referencia": "1 Juan 4:10",
+      "texto": "En esto consiste el amor: no que nosotros hayamos amado á Dios, sino que él nos amó á nosotros, y ha enviado á su Hijo en propiciación por nuestros pecados."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 13,
+      "referencia": "1 Juan 4:13",
+      "texto": "En esto conocemos que estamos en él, y él en nosotros, en que nos ha dado de su Espíritu."
+    },
+    {
+      "libro_id": 62,
+      "libro": "1 Juan",
+      "capitulo": 4,
+      "versiculo": 16,
+      "referencia": "1 Juan 4:16",
+      "texto": "Y nosotros hemos conocido y creído el amor que Dios tiene para con nosotros. Dios es amor; y el que vive en amor, vive en Dios, y Dios en él."
+    }
+  ]
+}

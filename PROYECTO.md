@@ -40,7 +40,7 @@ biblia_pro/
 ├── PROYECTO.md
 ├── README.md
 ├── core/          # lógica: base de datos, navegación, versículo diario
-├── data/          # SQLite, textos fuente, JSON de sinónimos y concordancia
+├── data/          # SQLite, textos fuente, JSON de sinónimos, concordancia y versículos diarios
 ├── ui/            # ventanas, paneles y componentes
 ├── ai/            # embeddings y asistente con API
 ├── mapas/         # datos y vista de mapas
@@ -60,9 +60,9 @@ biblia_pro/
 | 0 | Estructura del proyecto, configuración y repositorio Git | [x] |
 | 1 | Capa de datos: esquema SQLite, FTS5 e importación de la RV1909 | [x] |
 | 2 | Interfaz base: ventana principal, tema y navegación entre paneles | [x] |
-| 3 | Lectura bíblica: libros, capítulos, versículos y favoritos | [ ] |
+| 3 | Lectura bíblica: libros, capítulos, versículos, marcadores y versículo diario | [x] |
 | 4 | Búsqueda: FTS5, sinónimos y concordancia | [ ] |
-| 5 | Versículo diario y plan de lectura | [ ] |
+| 5 | Plan de lectura | [ ] |
 | 6 | Asistente con IA (Anthropic) y embeddings locales | [ ] |
 | 7 | Mapas bíblicos interactivos | [ ] |
 | 8 | Mascota animada 2D | [ ] |
