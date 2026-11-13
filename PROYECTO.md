@@ -84,21 +84,33 @@ La primera ejecución necesita descargar el modelo (unos 470 MB) y puede
 tardar varios minutos. El modelo queda en `.cache/modelos/`, que está
 ignorado por Git.
 
-#### Referencia para el futuro módulo Rust
+#### Motor Rust y respaldo NumPy
 
-La implementación NumPy es la referencia. Para que `biblia_rust` produzca
-exactamente los mismos resultados debe replicar este orden:
+La implementación NumPy sigue siendo la referencia y el respaldo. El módulo
+opcional `biblia_rust` (Rust + PyO3 + maturin) replica el mismo algoritmo y se
+usa automáticamente cuando está instalado; en caso contrario, la aplicación
+carga NumPy sin fallar. `ai/motor_busqueda.py` centraliza la elección y
+registra en el log `Motor de búsqueda vectorial: Rust (biblia_rust)` o
+`Motor de búsqueda vectorial: NumPy (referencia)`.
 
-1. Codificar los textos y la consulta con el mismo modelo y tokenizador.
-2. Convertir a `float32`.
-3. Normalizar cada fila con la norma L2.
-4. Calcular el producto punto matriz-vector.
-5. Ordenar por similitud descendente y desempatar por `versiculo_id`
-   ascendente.
-6. Aplicar el mismo límite (20 por defecto).
+Para compilar el módulo:
 
-Las funciones `normalizar_filas`, `similitud_coseno` e
-`indices_mas_similares` de `ai/embeddings.py` documentan cada paso.
+```bash
+pip install maturin
+cd rust_biblia
+maturin develop --release
+```
+
+Si no hay un entorno virtual activo, usa `maturin build --release` y luego
+`pip install target/wheels/biblia_rust-*.whl`. El crate calcula la similitud
+coseno de forma manual (sin `ndarray` ni `rayon`) para evitar dependencias;
+el corpus actual no justifica la paralelización. Los errores de dimensión se
+convierten en `ValueError` de Python.
+
+`tests/test_rust.py` compara índices y puntuaciones contra NumPy con vectores
+aleatorios de semilla fija (diferencia menor que `1e-5`), comprueba los
+empates, el recorte de `k` y los errores de dimensión. Si el módulo no está
+compilado, el archivo se omite con instrucciones claras.
 
 ### Interfaz
 
@@ -196,5 +208,10 @@ biblia_pro/
 | 7 | Mapas bíblicos interactivos | [ ] |
 | 8 | Mascota animada 2D | [ ] |
 | 9 | Escenas 3D con Three.js y pywebview | [ ] |
-| 10 | Módulo Rust `biblia_rust` para búsqueda vectorial (opcional) | [ ] |
+| 10 | Módulo Rust `biblia_rust` para búsqueda vectorial (opcional) | [x] |
 | 11 | Pruebas, empaquetado y documentación final | [ ] |
+
+> Nota: el módulo Rust se desarrolló como «Fase 5» del plan de trabajo
+> solicitado; en este roadmap corresponde a la fase 10. La búsqueda semántica
+> local de la fase 6 ya está operativa y usa el motor Rust cuando está
+> compilado, con NumPy como respaldo.

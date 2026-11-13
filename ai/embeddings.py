@@ -4,8 +4,9 @@ El servicio calcula una vez los embeddings de todos los versículos y los
 guarda en ``data/embeddings.npy``. En ejecuciones posteriores reutiliza la
 caché si el modelo y el contenido de la base no cambiaron.
 
-La implementación NumPy es la referencia para el futuro módulo Rust. El
-algoritmo es deliberadamente explícito:
+La implementación NumPy es la referencia. El módulo opcional ``biblia_rust``
+replica el mismo algoritmo y se usa automáticamente si está instalado; en caso
+contrario, se recurre a NumPy. El algoritmo es deliberadamente explícito:
 
 1. Codificar cada texto con el modelo y convertirlo a ``float32``.
 2. Normalizar cada fila con la norma L2 (los vectores quedan unitarios).
@@ -30,6 +31,11 @@ from typing import Callable, Final, Sequence
 
 import numpy as np
 
+from ai.motor_busqueda import (
+    ErrorDimension,
+    nombre_motor,
+    top_k_similares as top_k_similares_motor,
+)
 from config import (
     DIMENSION_EMBEDDINGS,
     DIRECTORIO_CACHE_MODELOS,
@@ -139,6 +145,10 @@ class ServicioEmbeddings:
         self._modelo: object | None = None
         self._matriz: np.ndarray | None = None
         self._filas: list[sqlite3.Row] = []
+        logger.debug(
+            "Servicio de embeddings creado; motor vectorial: %s",
+            nombre_motor(),
+        )
 
     # ------------------------------------------------------------------
     # Modelo y datos
@@ -364,13 +374,21 @@ class ServicioEmbeddings:
                 "No se pudo interpretar la consulta de significado"
             ) from exc
 
-        similitudes = similitud_coseno(matriz, np.asarray(vector, dtype=np.float32))
-        ids = [int(fila["id"]) for fila in filas]
-        posiciones = indices_mas_similares(similitudes, ids, limite)
+        try:
+            pares = top_k_similares_motor(
+                matriz, np.asarray(vector, dtype=np.float32), limite
+            )
+        except ErrorDimension as exc:
+            raise ErrorEmbeddings(
+                f"Dimensiones incompatibles en la búsqueda semántica: {exc}"
+            ) from exc
+
+        # Conserva el desempate documentado por versiculo_id ascendente.
+        pares.sort(key=lambda par: (-par[1], int(filas[par[0]]["id"])))
         terminos = terminos_de_consulta(texto)
 
         resultados: list[Resultado] = []
-        for posicion in posiciones:
+        for posicion, puntuacion in pares:
             fila = filas[posicion]
             contenido = str(fila["texto"])
             resultados.append(
@@ -382,7 +400,7 @@ class ServicioEmbeddings:
                     capitulo=int(fila["capitulo"]),
                     numero=int(fila["numero"]),
                     texto=contenido,
-                    puntuacion=float(similitudes[posicion]),
+                    puntuacion=float(puntuacion),
                     origen="significado",
                     resaltados=calcular_resaltados(contenido, terminos),
                 )

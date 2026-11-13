@@ -7,8 +7,9 @@ Aplicación de escritorio de estudio bíblico basada en la Reina-Valera 1909
 
 Fases 0 a 4 completadas: estructura, base de datos con FTS5, importación de
 textos, ventana principal de lectura, versículo diario y búsqueda en tres
-niveles (palabras, sinónimos y significado). El avance detallado está en
-[PROYECTO.md](PROYECTO.md).
+niveles (palabras, sinónimos y significado). El módulo nativo opcional
+`biblia_rust` para la búsqueda vectorial ya está implementado y probado. El
+avance detallado está en [PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -76,6 +77,37 @@ Si cambia el modelo o el texto bíblico, la caché se recalcula automáticamente
 Haz clic en cualquier resultado para abrir el capítulo en la ventana principal
 y resaltar el versículo.
 
+## Módulo nativo de búsqueda vectorial (Rust)
+
+La búsqueda por significado usa por defecto el módulo opcional `biblia_rust`,
+escrito en Rust con PyO3 y maturin. Si el módulo no está instalado, la
+aplicación usa automáticamente la implementación NumPy de referencia y lo
+registra en el log (`Motor de búsqueda vectorial: NumPy (referencia)`).
+
+Para compilar e instalar el módulo dentro de un entorno virtual activo:
+
+```bash
+pip install maturin
+cd rust_biblia
+maturin develop --release
+```
+
+`maturin develop` requiere que haya un entorno virtual activo. Si usas el
+Python del sistema (por ejemplo, en Windows), compila el wheel e instálalo:
+
+```bash
+cd rust_biblia
+maturin build --release
+pip install target/wheels/biblia_rust-*.whl
+```
+
+El wheel se genera para la versión de Python activa. Tras instalarlo, el log
+muestra `Motor de búsqueda vectorial: Rust (biblia_rust)`. Ambos motores
+devuelven los mismos índices y puntuaciones (diferencia menor que `1e-5`), y
+los empates se resuelven por índice ascendente. Los tests de paridad de
+`tests/test_rust.py` se omiten con un mensaje claro si el módulo no está
+compilado.
+
 ## Pruebas
 
 ```bash
@@ -83,8 +115,9 @@ python -m pytest -q
 ```
 
 Las pruebas cubren FTS con palabras y frases, operadores, expansión de
-sinónimos, orden por similitud, reutilización de la caché y el caso semántico
-`consuelo cuando tengo miedo` → `Salmos 23:4`.
+sinónimos, orden por similitud, reutilización de la caché, el caso semántico
+`consuelo cuando tengo miedo` → `Salmos 23:4` y la paridad entre el motor Rust
+y la referencia NumPy.
 
 ## Configuración
 

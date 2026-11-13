@@ -10,4 +10,9 @@ name = "biblia_rust"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = { version = "0.23", features = ["extension-module"] }
+# Cálculo manual de la similitud coseno: no hacen falta ndarray ni rayon
+# para el tamaño actual del corpus.
+pyo3 = { version = "0.30", features = ["extension-module"] }
+
+[profile.release]
+opt-level = 3
