@@ -30,6 +30,7 @@ from core.versiculo_diario import (
 )
 from ui.componentes import BotonSecundario
 from ui.configuracion import VentanaConfiguracion
+from ui.panel_busqueda import PanelBusqueda
 from ui.tarjeta_diaria import TarjetaDiaria
 from ui.tema import TEMA, aplicar_tema
 
@@ -93,6 +94,7 @@ class VentanaPrincipal(ctk.CTk):
         self._preferencias = preferencias
         self._tarjeta_diaria: TarjetaDiaria | None = None
         self._ventana_configuracion: VentanaConfiguracion | None = None
+        self._panel_busqueda: PanelBusqueda | None = None
         self._versiculo_pendiente: int | None = None
         self._id_aviso: str | None = None
 
@@ -331,9 +333,19 @@ class VentanaPrincipal(ctk.CTk):
             placeholder_text_color=TEMA.texto_secundario,
             font=(TEMA.fuente_cuerpo, 13),
         )
-        self._entrada_busqueda.grid(
-            row=0, column=6, sticky="e", padx=(12, 22), pady=16
+        self._entrada_busqueda.bind(
+            "<Return>", lambda _evento: self._abrir_busqueda()
         )
+        self._entrada_busqueda.grid(
+            row=0, column=7, sticky="e", padx=(4, 22), pady=16
+        )
+
+        BotonSecundario(
+            barra,
+            text="🔍  Buscar",
+            width=104,
+            command=self._abrir_busqueda,
+        ).grid(row=0, column=6, sticky="e", padx=(12, 0), pady=16)
 
     def _construir_area_lectura(self) -> None:
         """Crea el título del capítulo y el área de texto con desplazamiento."""
@@ -837,6 +849,45 @@ class VentanaPrincipal(ctk.CTk):
         """Olvida la referencia a la tarjeta cuando se cierra."""
         self._tarjeta_diaria = None
 
+    def _abrir_busqueda(self, consulta: str | None = None) -> None:
+        """Abre el panel de búsqueda con la consulta actual o indicada."""
+        texto = (
+            consulta
+            if consulta is not None
+            else self._entrada_busqueda.get().strip()
+        )
+        if (
+            self._panel_busqueda is None
+            or not self._panel_busqueda.winfo_exists()
+        ):
+            self._panel_busqueda = PanelBusqueda(
+                self,
+                self._ruta_bd,
+                texto,
+                al_abrir=self.abrir_referencia,
+            )
+        self._panel_busqueda.mostrar(texto or None)
+
+    def abrir_referencia(
+        self, libro_id: int, capitulo: int, numero: int | None = None
+    ) -> None:
+        """Abre un capítulo y, si se indica, resalta un versículo.
+
+        Args:
+            libro_id: Identificador del libro.
+            capitulo: Número de capítulo.
+            numero: Número de versículo que se desea resaltar.
+        """
+        if numero is not None:
+            self._versiculo_pendiente = numero
+        self._cambiar_capitulo(libro_id, capitulo)
+        try:
+            self.deiconify()
+            self.lift()
+            self.focus_force()
+        except tk.TclError:
+            logger.debug("La ventana principal se cerró al abrir la referencia")
+
     def _abrir_configuracion(self) -> None:
         """Abre la ventana de configuración de la aplicación."""
         if (
@@ -942,6 +993,10 @@ class VentanaPrincipal(ctk.CTk):
             except tk.TclError:
                 pass
             self._id_aviso = None
+
+        if self._panel_busqueda is not None:
+            self._panel_busqueda.cerrar()
+            self._panel_busqueda = None
 
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         self.destroy()

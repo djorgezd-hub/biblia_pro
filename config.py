@@ -49,14 +49,13 @@ RUTA_SINONIMOS: Final[Path] = DIRECTORIO_DATOS / "sinonimos.json"
 RUTA_CONCORDANCIA: Final[Path] = DIRECTORIO_DATOS / "concordancia.json"
 RUTA_VERSICULOS_DIARIOS: Final[Path] = DIRECTORIO_DATOS / "versiculos_diarios.json"
 RUTA_PREFERENCIAS: Final[Path] = DIRECTORIO_DATOS / "preferencias.json"
-DIRECTORIO_EMBEDDINGS: Final[Path] = DIRECTORIO_DATOS / "embeddings"
-RUTA_EMBEDDINGS: Final[Path] = DIRECTORIO_EMBEDDINGS / "versiculos.npy"
+RUTA_EMBEDDINGS: Final[Path] = DIRECTORIO_DATOS / "embeddings.npy"
+RUTA_METADATOS_EMBEDDINGS: Final[Path] = DIRECTORIO_DATOS / "embeddings.meta.json"
 
 # Directorios que la aplicación puede crear en tiempo de ejecución
 DIRECTORIOS_REQUERIDOS: Final[tuple[Path, ...]] = (
     DIRECTORIO_DATOS,
     DIRECTORIO_TEXTOS,
-    DIRECTORIO_EMBEDDINGS,
     DIRECTORIO_LOGS,
     DIRECTORIO_CACHE_MODELOS,
 )
@@ -124,6 +123,7 @@ RUTA_LOG: Final[Path] = DIRECTORIO_LOGS / "bibliapro.log"
 
 NOMBRE_MODULO_RUST: Final[str] = "biblia_rust"
 LIMITE_RESULTADOS_BUSQUEDA: Final[int] = 100
+LIMITE_RESULTADOS_SEMANTICOS: Final[int] = 20
 UMBRAL_SIMILITUD: Final[float] = 0.35
 
 # ---------------------------------------------------------------------------

@@ -39,6 +39,9 @@ models/
 **/huggingface/
 **/sentence_transformers/
 data/embeddings/
+data/embeddings.npy
+data/embeddings.meta.json
+data/embeddings*.tmp.*
 
 # ------------------- Base de datos local -------------------
 *.db

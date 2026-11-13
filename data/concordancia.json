@@ -1,1 +1,2563 @@
-{}
+{
+  "version": "Strong's Exhaustive Concordance (1890), selección",
+  "descripcion": "200 entradas de dominio público para estudio y expansión de consultas. Las definiciones están resumidas en español.",
+  "fuente": "Strong's Exhaustive Concordance of the Bible, James Strong, 1890. Texto de dominio público.",
+  "total": 200,
+  "entradas": [
+    {
+      "codigo": "H1",
+      "idioma": "hebreo",
+      "lema": "אָב",
+      "transliteracion": "ʼâb",
+      "definicion": "padre; progenitor; antepasado",
+      "definicion_original": "father, in a literal and immediate, or figurative and remote application",
+      "palabras_clave": [
+        "padre",
+        "progenitor",
+        "antepasado"
+      ]
+    },
+    {
+      "codigo": "H2",
+      "idioma": "hebreo",
+      "lema": "אַב",
+      "transliteracion": "ʼab",
+      "definicion": "padre (arameo)",
+      "definicion_original": "{father}",
+      "palabras_clave": [
+        "padre (arameo)"
+      ]
+    },
+    {
+      "codigo": "H6",
+      "idioma": "hebreo",
+      "lema": "אָבַד",
+      "transliteracion": "ʼâbad",
+      "definicion": "perecer; destruir; perderse",
+      "definicion_original": "properly, to wander away, i.e. lose oneself; by implication to perish (causative, destroy)",
+      "palabras_clave": [
+        "perecer",
+        "destruir",
+        "perderse"
+      ]
+    },
+    {
+      "codigo": "H127",
+      "idioma": "hebreo",
+      "lema": "אֲדָמָה",
+      "transliteracion": "ʼădâmâh",
+      "definicion": "tierra; suelo; territorio",
+      "definicion_original": "soil (from its general redness)",
+      "palabras_clave": [
+        "tierra",
+        "suelo",
+        "territorio"
+      ]
+    },
+    {
+      "codigo": "H160",
+      "idioma": "hebreo",
+      "lema": "אַהֲבָה",
+      "transliteracion": "ʼahăbâh",
+      "definicion": "amor; afecto",
+      "definicion_original": "{affection (in a good or a bad sense)}",
+      "palabras_clave": [
+        "amor",
+        "afecto"
+      ]
+    },
+    {
+      "codigo": "H216",
+      "idioma": "hebreo",
+      "lema": "אוֹר",
+      "transliteracion": "ʼôwr",
+      "definicion": "luz; claridad; luminaria",
+      "definicion_original": "illumination or (concrete) luminary (in every sense, including lightning, happiness, etc.)",
+      "palabras_clave": [
+        "luz",
+        "claridad",
+        "luminaria"
+      ]
+    },
+    {
+      "codigo": "H251",
+      "idioma": "hebreo",
+      "lema": "אָח",
+      "transliteracion": "ʼâch",
+      "definicion": "hermano; pariente",
+      "definicion_original": "a brother (used in the widest sense of literal relationship and metaphorical affinity or resemblance (like father))",
+      "palabras_clave": [
+        "hermano",
+        "pariente"
+      ]
+    },
+    {
+      "codigo": "H269",
+      "idioma": "hebreo",
+      "lema": "אָחוֹת",
+      "transliteracion": "ʼâchôwth",
+      "definicion": "hermana; pariente",
+      "definicion_original": "a sister (used very widely (like brother), literally and figuratively)",
+      "palabras_clave": [
+        "hermana",
+        "pariente"
+      ]
+    },
+    {
+      "codigo": "H341",
+      "idioma": "hebreo",
+      "lema": "אֹיֵב",
+      "transliteracion": "ʼôyêb",
+      "definicion": "enemigo; adversario",
+      "definicion_original": "hating; an adversary",
+      "palabras_clave": [
+        "enemigo",
+        "adversario"
+      ]
+    },
+    {
+      "codigo": "H376",
+      "idioma": "hebreo",
+      "lema": "אִישׁ",
+      "transliteracion": "ʼîysh",
+      "definicion": "hombre; varón; persona",
+      "definicion_original": "a man as an individual or a male person; often used as an adjunct to a more definite term (and in such cases frequently not expressed in translation)",
+      "palabras_clave": [
+        "hombre",
+        "varón",
+        "persona"
+      ]
+    },
+    {
+      "codigo": "H410",
+      "idioma": "hebreo",
+      "lema": "אֵל",
+      "transliteracion": "ʼêl",
+      "definicion": "Dios; el Fuerte; poder",
+      "definicion_original": "strength; as adjective, mighty; especially the Almighty (but used also of any deity)",
+      "palabras_clave": [
+        "Dios",
+        "el Fuerte",
+        "poder"
+      ]
+    },
+    {
+      "codigo": "H430",
+      "idioma": "hebreo",
+      "lema": "אֱלֹהִים",
+      "transliteracion": "ʼĕlôhîym",
+      "definicion": "Dios; elohim; plenitud de poder",
+      "definicion_original": "gods in the ordinary sense; but specifically used (in the plural thus, especially with the article) of the supreme God; occasionally applied by way of deference to magistrates; and sometimes as a superlative",
+      "palabras_clave": [
+        "Dios",
+        "elohim",
+        "plenitud de poder"
+      ]
+    },
+    {
+      "codigo": "H517",
+      "idioma": "hebreo",
+      "lema": "אֵם",
+      "transliteracion": "ʼêm",
+      "definicion": "madre; matriz; origen",
+      "definicion_original": "a mother (as the bond of the family); in a wide sense (both literally and figuratively (like father))",
+      "palabras_clave": [
+        "madre",
+        "matriz",
+        "origen"
+      ]
+    },
+    {
+      "codigo": "H530",
+      "idioma": "hebreo",
+      "lema": "אֱמוּנָה",
+      "transliteracion": "ʼĕmûwnâh",
+      "definicion": "fe; fidelidad; firmeza",
+      "definicion_original": "literally firmness; figuratively security; morally fidelity",
+      "palabras_clave": [
+        "fe",
+        "fidelidad",
+        "firmeza"
+      ]
+    },
+    {
+      "codigo": "H571",
+      "idioma": "hebreo",
+      "lema": "אֶמֶת",
+      "transliteracion": "ʼemeth",
+      "definicion": "verdad; firmeza; fidelidad",
+      "definicion_original": "stability; (figuratively) certainty, truth, trustworthiness",
+      "palabras_clave": [
+        "verdad",
+        "firmeza",
+        "fidelidad"
+      ]
+    },
+    {
+      "codigo": "H776",
+      "idioma": "hebreo",
+      "lema": "אֶרֶץ",
+      "transliteracion": "ʼerets",
+      "definicion": "tierra; país; mundo",
+      "definicion_original": "the earth (at large, or partitively a land)",
+      "palabras_clave": [
+        "tierra",
+        "país",
+        "mundo"
+      ]
+    },
+    {
+      "codigo": "H784",
+      "idioma": "hebreo",
+      "lema": "אֵשׁ",
+      "transliteracion": "ʼêsh",
+      "definicion": "fuego; llama",
+      "definicion_original": "fire (literally or figuratively)",
+      "palabras_clave": [
+        "fuego",
+        "llama"
+      ]
+    },
+    {
+      "codigo": "H802",
+      "idioma": "hebreo",
+      "lema": "אִשָּׁה",
+      "transliteracion": "ʼishshâh",
+      "definicion": "mujer; esposa",
+      "definicion_original": "a woman",
+      "palabras_clave": [
+        "mujer",
+        "esposa"
+      ]
+    },
+    {
+      "codigo": "H817",
+      "idioma": "hebreo",
+      "lema": "אָשָׁם",
+      "transliteracion": "ʼâshâm",
+      "definicion": "culpa; ofensa; sacrificio por el pecado",
+      "definicion_original": "guilt; by implication, a fault; also a sin-offering",
+      "palabras_clave": [
+        "culpa",
+        "ofensa",
+        "sacrificio por el pecado"
+      ]
+    },
+    {
+      "codigo": "H1004",
+      "idioma": "hebreo",
+      "lema": "בַּיִת",
+      "transliteracion": "bayith",
+      "definicion": "casa; familia; hogar",
+      "definicion_original": "a house (in the greatest variation of applications, especially family, etc.)",
+      "palabras_clave": [
+        "casa",
+        "familia",
+        "hogar"
+      ]
+    },
+    {
+      "codigo": "H1069",
+      "idioma": "hebreo",
+      "lema": "בָּכַר",
+      "transliteracion": "bâkar",
+      "definicion": "primogénito; primicia",
+      "definicion_original": "to give the birthright",
+      "palabras_clave": [
+        "primogénito",
+        "primicia"
+      ]
+    },
+    {
+      "codigo": "H1121",
+      "idioma": "hebreo",
+      "lema": "בֵּן",
+      "transliteracion": "bên",
+      "definicion": "hijo; descendiente",
+      "definicion_original": "a son (as a builder of the family name), in the widest sense (of literal and figurative relationship, including grandson, subject, nation, quality or condition, etc., (like father or brother), etc.)",
+      "palabras_clave": [
+        "hijo",
+        "descendiente"
+      ]
+    },
+    {
+      "codigo": "H1285",
+      "idioma": "hebreo",
+      "lema": "בְּרִית",
+      "transliteracion": "bᵉrîyth",
+      "definicion": "pacto; alianza; compromiso",
+      "definicion_original": "a compact (because made by passing between pieces of flesh)",
+      "palabras_clave": [
+        "pacto",
+        "alianza",
+        "compromiso"
+      ]
+    },
+    {
+      "codigo": "H1288",
+      "idioma": "hebreo",
+      "lema": "בָרַךְ",
+      "transliteracion": "bârak",
+      "definicion": "bendecir; alabar; arrodillarse",
+      "definicion_original": "to kneel; by implication to bless God (as an act of adoration), and (vice-versa) man (as a benefit); also (by euphemism) to curse (God or the king, as treason)",
+      "palabras_clave": [
+        "bendecir",
+        "alabar",
+        "arrodillarse"
+      ]
+    },
+    {
+      "codigo": "H1320",
+      "idioma": "hebreo",
+      "lema": "בָּשָׂר",
+      "transliteracion": "bâsâr",
+      "definicion": "carne; cuerpo; parentela",
+      "definicion_original": "flesh (from its freshness); by extension, body, person; also (by euphemistically) the pudenda of aman",
+      "palabras_clave": [
+        "carne",
+        "cuerpo",
+        "parentela"
+      ]
+    },
+    {
+      "codigo": "H1323",
+      "idioma": "hebreo",
+      "lema": "בַּת",
+      "transliteracion": "bath",
+      "definicion": "hija; descendiente",
+      "definicion_original": "a daughter (used in the same wide sense as other terms of relationship, literally and figuratively)",
+      "palabras_clave": [
+        "hija",
+        "descendiente"
+      ]
+    },
+    {
+      "codigo": "H1350",
+      "idioma": "hebreo",
+      "lema": "גָּאַל",
+      "transliteracion": "gâʼal",
+      "definicion": "redimir; rescatar; vengar",
+      "definicion_original": "to be the next of kin (and as such to buy back a relative's property, marry his widow, etc.)",
+      "palabras_clave": [
+        "redimir",
+        "rescatar",
+        "vengar"
+      ]
+    },
+    {
+      "codigo": "H1471",
+      "idioma": "hebreo",
+      "lema": "גּוֹי",
+      "transliteracion": "gôwy",
+      "definicion": "nación; pueblo; gentiles",
+      "definicion_original": "a foreign nation; hence, a Gentile; also (figuratively) a troop of animals, or a flight of locusts",
+      "palabras_clave": [
+        "nación",
+        "pueblo",
+        "gentiles"
+      ]
+    },
+    {
+      "codigo": "H1697",
+      "idioma": "hebreo",
+      "lema": "דָּבָר",
+      "transliteracion": "dâbâr",
+      "definicion": "palabra; asunto; cosa",
+      "definicion_original": "a word; by implication, a matter (as spoken of) or thing; adverbially, a cause",
+      "palabras_clave": [
+        "palabra",
+        "asunto",
+        "cosa"
+      ]
+    },
+    {
+      "codigo": "H1818",
+      "idioma": "hebreo",
+      "lema": "דָּם",
+      "transliteracion": "dâm",
+      "definicion": "sangre; vida; muerte",
+      "definicion_original": "blood (as that which when shed causes death) of man or an animal; by analogy, the juice of the grape; figuratively (especially in the plural) bloodshed (i.e. drops of blood)",
+      "palabras_clave": [
+        "sangre",
+        "vida",
+        "muerte"
+      ]
+    },
+    {
+      "codigo": "H1870",
+      "idioma": "hebreo",
+      "lema": "דֶּרֶךְ",
+      "transliteracion": "derek",
+      "definicion": "camino; senda; conducta",
+      "definicion_original": "a road (as trodden); figuratively, a course of life or mode of action, often adverb",
+      "palabras_clave": [
+        "camino",
+        "senda",
+        "conducta"
+      ]
+    },
+    {
+      "codigo": "H2022",
+      "idioma": "hebreo",
+      "lema": "הַר",
+      "transliteracion": "har",
+      "definicion": "monte; montaña",
+      "definicion_original": "a mountain or range of hills (sometimes used figuratively)",
+      "palabras_clave": [
+        "monte",
+        "montaña"
+      ]
+    },
+    {
+      "codigo": "H2077",
+      "idioma": "hebreo",
+      "lema": "זֶבַח",
+      "transliteracion": "zebach",
+      "definicion": "sacrificio; ofrenda; matanza",
+      "definicion_original": "properly, a slaughter, i.e. the flesh of an animal; by implication, a sacrifice (the victim or the act)",
+      "palabras_clave": [
+        "sacrificio",
+        "ofrenda",
+        "matanza"
+      ]
+    },
+    {
+      "codigo": "H2287",
+      "idioma": "hebreo",
+      "lema": "חָגַג",
+      "transliteracion": "châgag",
+      "definicion": "fiesta; peregrinar; celebrar",
+      "definicion_original": "properly, to move in acircle, i.e. (specifically) to march in asacred procession, to observe afestival; by implication, to be giddy",
+      "palabras_clave": [
+        "fiesta",
+        "peregrinar",
+        "celebrar"
+      ]
+    },
+    {
+      "codigo": "H2319",
+      "idioma": "hebreo",
+      "lema": "חָדָשׁ",
+      "transliteracion": "châdâsh",
+      "definicion": "nuevo; fresco; reciente",
+      "definicion_original": "new",
+      "palabras_clave": [
+        "nuevo",
+        "fresco",
+        "reciente"
+      ]
+    },
+    {
+      "codigo": "H2398",
+      "idioma": "hebreo",
+      "lema": "חָטָא",
+      "transliteracion": "châṭâʼ",
+      "definicion": "pecar; errar; ofender",
+      "definicion_original": "properly, to miss; hence (figuratively and generally) to sin; by inference, to forfeit, lack, expiate, repent, (causatively) lead astray, condemn",
+      "palabras_clave": [
+        "pecar",
+        "errar",
+        "ofender"
+      ]
+    },
+    {
+      "codigo": "H2403",
+      "idioma": "hebreo",
+      "lema": "חַטָּאָה",
+      "transliteracion": "chaṭṭâʼâh",
+      "definicion": "pecado; ofensa; sacrificio por el pecado",
+      "definicion_original": "an offence (sometimes habitual sinfulness), and its penalty, occasion, sacrifice, or expiation; also (concretely) an offender",
+      "palabras_clave": [
+        "pecado",
+        "ofensa",
+        "sacrificio por el pecado"
+      ]
+    },
+    {
+      "codigo": "H2416",
+      "idioma": "hebreo",
+      "lema": "חַי",
+      "transliteracion": "chay",
+      "definicion": "vida; vivo; viviente",
+      "definicion_original": "alive; hence, raw (flesh); fresh (plant, water, year), strong; also (as noun, especially in the feminine singular and masculine plural) life (or living thing), whether literally or figuratively",
+      "palabras_clave": [
+        "vida",
+        "vivo",
+        "viviente"
+      ]
+    },
+    {
+      "codigo": "H2450",
+      "idioma": "hebreo",
+      "lema": "חָכָם",
+      "transliteracion": "châkâm",
+      "definicion": "sabio; prudente",
+      "definicion_original": "wise, (i.e. intelligent, skilful or artful)",
+      "palabras_clave": [
+        "sabio",
+        "prudente"
+      ]
+    },
+    {
+      "codigo": "H2451",
+      "idioma": "hebreo",
+      "lema": "חׇכְמָה",
+      "transliteracion": "chokmâh",
+      "definicion": "sabiduría; habilidad; prudencia",
+      "definicion_original": "wisdom (in a good sense)",
+      "palabras_clave": [
+        "sabiduría",
+        "habilidad",
+        "prudencia"
+      ]
+    },
+    {
+      "codigo": "H2580",
+      "idioma": "hebreo",
+      "lema": "חֵן",
+      "transliteracion": "chên",
+      "definicion": "gracia; favor; misericordia",
+      "definicion_original": "graciousness, i.e. subjective (kindness, favor) or objective (beauty)",
+      "palabras_clave": [
+        "gracia",
+        "favor",
+        "misericordia"
+      ]
+    },
+    {
+      "codigo": "H2617",
+      "idioma": "hebreo",
+      "lema": "חֵסֵד",
+      "transliteracion": "chêçêd",
+      "definicion": "misericordia; bondad; amor leal",
+      "definicion_original": "kindness; by implication (towards God) piety; rarely (by opposition) reproof, or (subject.) beauty",
+      "palabras_clave": [
+        "misericordia",
+        "bondad",
+        "amor leal"
+      ]
+    },
+    {
+      "codigo": "H2822",
+      "idioma": "hebreo",
+      "lema": "חֹשֶׁךְ",
+      "transliteracion": "chôshek",
+      "definicion": "tinieblas; oscuridad",
+      "definicion_original": "the dark; hence (literally) darkness; figuratively, misery, destruction, death, ignorance, sorrow, wickedness",
+      "palabras_clave": [
+        "tinieblas",
+        "oscuridad"
+      ]
+    },
+    {
+      "codigo": "H2896",
+      "idioma": "hebreo",
+      "lema": "טוֹב",
+      "transliteracion": "ṭôwb",
+      "definicion": "bueno; bondadoso; bien",
+      "definicion_original": "good (as an adjective) in the widest sense; used likewise as a noun, both in the masculine and the feminine, the singular and the plural (good, a good or good thing, a good man or woman; the good, goods or good things, good men or women), also as an adverb (well)",
+      "palabras_clave": [
+        "bueno",
+        "bondadoso",
+        "bien"
+      ]
+    },
+    {
+      "codigo": "H3027",
+      "idioma": "hebreo",
+      "lema": "יָד",
+      "transliteracion": "yâd",
+      "definicion": "mano; poder; obra",
+      "definicion_original": "a hand (the open one (indicating power, means, direction, etc.),",
+      "palabras_clave": [
+        "mano",
+        "poder",
+        "obra"
+      ]
+    },
+    {
+      "codigo": "H3068",
+      "idioma": "hebreo",
+      "lema": "יְהֹוָה",
+      "transliteracion": "Yᵉhôvâh",
+      "definicion": "Jehová; el Señor; el Eterno",
+      "definicion_original": "Jehovah, Jewish national name of God",
+      "palabras_clave": [
+        "Jehová",
+        "el Señor",
+        "el Eterno"
+      ]
+    },
+    {
+      "codigo": "H3117",
+      "idioma": "hebreo",
+      "lema": "יוֹם",
+      "transliteracion": "yôwm",
+      "definicion": "día; tiempo; jornada",
+      "definicion_original": "a day (as the warm hours), whether literal (from sunrise to sunset, or from one sunset to the next), or figurative (a space of time defined by an associated term), (often used adverb)",
+      "palabras_clave": [
+        "día",
+        "tiempo",
+        "jornada"
+      ]
+    },
+    {
+      "codigo": "H3196",
+      "idioma": "hebreo",
+      "lema": "יַיִן",
+      "transliteracion": "yayin",
+      "definicion": "vino; mosto",
+      "definicion_original": "wine (as fermented); by implication, intoxication",
+      "palabras_clave": [
+        "vino",
+        "mosto"
+      ]
+    },
+    {
+      "codigo": "H3220",
+      "idioma": "hebreo",
+      "lema": "יָם",
+      "transliteracion": "yâm",
+      "definicion": "mar; occidente; multitud",
+      "definicion_original": "a sea (as breaking in noisy surf) or large body of water; specifically (with the article), the Mediterranean Sea; sometimes a large river, or an artifical basin; locally, the west, or (rarely) the south",
+      "palabras_clave": [
+        "mar",
+        "occidente",
+        "multitud"
+      ]
+    },
+    {
+      "codigo": "H3372",
+      "idioma": "hebreo",
+      "lema": "יָרֵא",
+      "transliteracion": "yârêʼ",
+      "definicion": "temer; reverenciar; asombrarse",
+      "definicion_original": "to fear; morally, to revere; caus. to frighten",
+      "palabras_clave": [
+        "temer",
+        "reverenciar",
+        "asombrarse"
+      ]
+    },
+    {
+      "codigo": "H3444",
+      "idioma": "hebreo",
+      "lema": "יְשׁוּעָה",
+      "transliteracion": "yᵉshûwʻâh",
+      "definicion": "salvación; liberación; victoria",
+      "definicion_original": "something saved, i.e. (abstractly) deliverance; hence, aid, victory, prosperity",
+      "palabras_clave": [
+        "salvación",
+        "liberación",
+        "victoria"
+      ]
+    },
+    {
+      "codigo": "H3467",
+      "idioma": "hebreo",
+      "lema": "יָשַׁע",
+      "transliteracion": "yâshaʻ",
+      "definicion": "salvar; librar; socorrer",
+      "definicion_original": "properly, to be open, wide or free, i.e. (by implication) to be safe; causatively, to free or succor",
+      "palabras_clave": [
+        "salvar",
+        "librar",
+        "socorrer"
+      ]
+    },
+    {
+      "codigo": "H3519",
+      "idioma": "hebreo",
+      "lema": "כָּבוֹד",
+      "transliteracion": "kâbôwd",
+      "definicion": "gloria; honra; esplendor",
+      "definicion_original": "properly, weight, but only figuratively in a good sense, splendor or copiousness",
+      "palabras_clave": [
+        "gloria",
+        "honra",
+        "esplendor"
+      ]
+    },
+    {
+      "codigo": "H3548",
+      "idioma": "hebreo",
+      "lema": "כֹּהֵן",
+      "transliteracion": "kôhên",
+      "definicion": "sacerdote; oficiante",
+      "definicion_original": "literally one officiating, a priest; also (by courtesy) an acting priest (although a layman)",
+      "palabras_clave": [
+        "sacerdote",
+        "oficiante"
+      ]
+    },
+    {
+      "codigo": "H3581",
+      "idioma": "hebreo",
+      "lema": "כֹּחַ",
+      "transliteracion": "kôach",
+      "definicion": "fuerza; poder; fortaleza",
+      "definicion_original": "vigor, literally (force, in a good or a bad sense) or figuratively (capacity, means, produce); also (from its hardiness) a large lizard",
+      "palabras_clave": [
+        "fuerza",
+        "poder",
+        "fortaleza"
+      ]
+    },
+    {
+      "codigo": "H3605",
+      "idioma": "hebreo",
+      "lema": "כֹּל",
+      "transliteracion": "kôl",
+      "definicion": "todo; entero; cada uno",
+      "definicion_original": "properly, the whole; hence, all, any or every (in the singular only, but often in a plural sense)",
+      "palabras_clave": [
+        "todo",
+        "entero",
+        "cada uno"
+      ]
+    },
+    {
+      "codigo": "H3820",
+      "idioma": "hebreo",
+      "lema": "לֵב",
+      "transliteracion": "lêb",
+      "definicion": "corazón; mente; voluntad",
+      "definicion_original": "the heart; also used (figuratively) very widely for the feelings, the will and even the intellect; likewise for the centre of anything",
+      "palabras_clave": [
+        "corazón",
+        "mente",
+        "voluntad"
+      ]
+    },
+    {
+      "codigo": "H3899",
+      "idioma": "hebreo",
+      "lema": "לֶחֶם",
+      "transliteracion": "lechem",
+      "definicion": "pan; alimento; sustento",
+      "definicion_original": "food (for man or beast), especially bread, or grain (for making it)",
+      "palabras_clave": [
+        "pan",
+        "alimento",
+        "sustento"
+      ]
+    },
+    {
+      "codigo": "H3915",
+      "idioma": "hebreo",
+      "lema": "לַיִל",
+      "transliteracion": "layil",
+      "definicion": "noche; oscuridad",
+      "definicion_original": "properly, a twist (away of the light), i.e. night; figuratively, adversity",
+      "palabras_clave": [
+        "noche",
+        "oscuridad"
+      ]
+    },
+    {
+      "codigo": "H3972",
+      "idioma": "hebreo",
+      "lema": "מְאוּמָה",
+      "transliteracion": "mᵉʼûwmâh",
+      "definicion": "nada; cosa vana",
+      "definicion_original": "properly, a speck or point, i.e. (by implication) something; with negative, nothing",
+      "palabras_clave": [
+        "nada",
+        "cosa vana"
+      ]
+    },
+    {
+      "codigo": "H4057",
+      "idioma": "hebreo",
+      "lema": "מִדְבָּר",
+      "transliteracion": "midbâr",
+      "definicion": "desierto; erial; soledad",
+      "definicion_original": "a pasture (i.e. open field, whither cattle are driven); by implication, a desert; also speech (including its organs)",
+      "palabras_clave": [
+        "desierto",
+        "erial",
+        "soledad"
+      ]
+    },
+    {
+      "codigo": "H4194",
+      "idioma": "hebreo",
+      "lema": "מָוֶת",
+      "transliteracion": "mâveth",
+      "definicion": "muerte; morir",
+      "definicion_original": "death (natural or violent); concretely, the dead, their place or state (hades); figuratively, pestilence, ruin",
+      "palabras_clave": [
+        "muerte",
+        "morir"
+      ]
+    },
+    {
+      "codigo": "H4196",
+      "idioma": "hebreo",
+      "lema": "מִזְבֵּחַ",
+      "transliteracion": "mizbêach",
+      "definicion": "altar; lugar de sacrificio",
+      "definicion_original": "an altar",
+      "palabras_clave": [
+        "altar",
+        "lugar de sacrificio"
+      ]
+    },
+    {
+      "codigo": "H4325",
+      "idioma": "hebreo",
+      "lema": "מַיִם",
+      "transliteracion": "mayim",
+      "definicion": "agua; aguas; refresco",
+      "definicion_original": "water; figuratively, juice; by euphemism, urine, semen",
+      "palabras_clave": [
+        "agua",
+        "aguas",
+        "refresco"
+      ]
+    },
+    {
+      "codigo": "H4397",
+      "idioma": "hebreo",
+      "lema": "מֲלְאָךְ",
+      "transliteracion": "mălʼâk",
+      "definicion": "ángel; mensajero; enviado",
+      "definicion_original": "a messenger; specifically, of God, i.e. an angel (also a prophet, priest or teacher)",
+      "palabras_clave": [
+        "ángel",
+        "mensajero",
+        "enviado"
+      ]
+    },
+    {
+      "codigo": "H4421",
+      "idioma": "hebreo",
+      "lema": "מִלְחָמָה",
+      "transliteracion": "milchâmâh",
+      "definicion": "guerra; batalla; combate",
+      "definicion_original": "a battle (i.e. the engagement); generally, war (i.e. warfare)",
+      "palabras_clave": [
+        "guerra",
+        "batalla",
+        "combate"
+      ]
+    },
+    {
+      "codigo": "H4428",
+      "idioma": "hebreo",
+      "lema": "מֶלֶךְ",
+      "transliteracion": "melek",
+      "definicion": "rey; gobernante",
+      "definicion_original": "a king",
+      "palabras_clave": [
+        "rey",
+        "gobernante"
+      ]
+    },
+    {
+      "codigo": "H4467",
+      "idioma": "hebreo",
+      "lema": "מַמְלָכָה",
+      "transliteracion": "mamlâkâh",
+      "definicion": "reino; dominio; reinado",
+      "definicion_original": "dominion, i.e. (abstractly) the estate (rule) or (concretely) the country (realm)",
+      "palabras_clave": [
+        "reino",
+        "dominio",
+        "reinado"
+      ]
+    },
+    {
+      "codigo": "H4503",
+      "idioma": "hebreo",
+      "lema": "מִנְחָה",
+      "transliteracion": "minchâh",
+      "definicion": "ofrenda; presente; minjá",
+      "definicion_original": "a donation; euphemistically, tribute; specifically a sacrificial offering (usually bloodless and voluntary)",
+      "palabras_clave": [
+        "ofrenda",
+        "presente",
+        "minjá"
+      ]
+    },
+    {
+      "codigo": "H4687",
+      "idioma": "hebreo",
+      "lema": "מִצְוָה",
+      "transliteracion": "mitsvâh",
+      "definicion": "mandamiento; precepto; orden",
+      "definicion_original": "a command, whether human or divine (collectively, the Law)",
+      "palabras_clave": [
+        "mandamiento",
+        "precepto",
+        "orden"
+      ]
+    },
+    {
+      "codigo": "H4941",
+      "idioma": "hebreo",
+      "lema": "מִשְׁפָּט",
+      "transliteracion": "mishpâṭ",
+      "definicion": "juicio; derecho; sentencia",
+      "definicion_original": "properly, a verdict (favorable or unfavorable) pronounced judicially, especially a sentence or formal decree (human or (participant's) divine law, individual or collective), including the act, the place, the suit, the crime, and the penalty; abstractly, justice, including a participant's right or privilege (statutory or customary), or even a style",
+      "palabras_clave": [
+        "juicio",
+        "derecho",
+        "sentencia"
+      ]
+    },
+    {
+      "codigo": "H5030",
+      "idioma": "hebreo",
+      "lema": "נָבִיא",
+      "transliteracion": "nâbîyʼ",
+      "definicion": "profeta; vidente; inspirado",
+      "definicion_original": "a prophet or (generally) inspired man",
+      "palabras_clave": [
+        "profeta",
+        "vidente",
+        "inspirado"
+      ]
+    },
+    {
+      "codigo": "H5165",
+      "idioma": "hebreo",
+      "lema": "נֶחָמָה",
+      "transliteracion": "nechâmâh",
+      "definicion": "consuelo; alivio; consolación",
+      "definicion_original": "consolation",
+      "palabras_clave": [
+        "consuelo",
+        "alivio",
+        "consolación"
+      ]
+    },
+    {
+      "codigo": "H5315",
+      "idioma": "hebreo",
+      "lema": "נֶפֶשׁ",
+      "transliteracion": "nephesh",
+      "definicion": "alma; vida; persona",
+      "definicion_original": "properly, a breathing creature, i.e. animal of (abstractly) vitality; used very widely in a literal, accommodated or figurative sense (bodily or mental)",
+      "palabras_clave": [
+        "alma",
+        "vida",
+        "persona"
+      ]
+    },
+    {
+      "codigo": "H5547",
+      "idioma": "hebreo",
+      "lema": "סְלִיחָה",
+      "transliteracion": "çᵉlîychâh",
+      "definicion": "perdón; remisión; indulgencia",
+      "definicion_original": "pardon",
+      "palabras_clave": [
+        "perdón",
+        "remisión",
+        "indulgencia"
+      ]
+    },
+    {
+      "codigo": "H5650",
+      "idioma": "hebreo",
+      "lema": "עֶבֶד",
+      "transliteracion": "ʻebed",
+      "definicion": "siervo; esclavo; servidor",
+      "definicion_original": "a servant",
+      "palabras_clave": [
+        "siervo",
+        "esclavo",
+        "servidor"
+      ]
+    },
+    {
+      "codigo": "H5707",
+      "idioma": "hebreo",
+      "lema": "עֵד",
+      "transliteracion": "ʻêd",
+      "definicion": "testigo; testimonio",
+      "definicion_original": "concretely, a witness; abstractly, testimony; specifically, a recorder, i.e. prince",
+      "palabras_clave": [
+        "testigo",
+        "testimonio"
+      ]
+    },
+    {
+      "codigo": "H5769",
+      "idioma": "hebreo",
+      "lema": "עוֹלָם",
+      "transliteracion": "ʻôwlâm",
+      "definicion": "siempre; eterno; para siempre",
+      "definicion_original": "properly, concealed, i.e. the vanishing point; generally, time out of mind (past or future), i.e. (practically) eternity; frequentatively, adverbial (especially with prepositional prefix) always",
+      "palabras_clave": [
+        "siempre",
+        "eterno",
+        "para siempre"
+      ]
+    },
+    {
+      "codigo": "H5971",
+      "idioma": "hebreo",
+      "lema": "עַם",
+      "transliteracion": "ʻam",
+      "definicion": "pueblo; nación; congregación",
+      "definicion_original": "a people (as a congregated unit); specifically, a tribe (as those of Israel); hence (collectively) troops or attendants; figuratively, a flock",
+      "palabras_clave": [
+        "pueblo",
+        "nación",
+        "congregación"
+      ]
+    },
+    {
+      "codigo": "H6106",
+      "idioma": "hebreo",
+      "lema": "עֶצֶם",
+      "transliteracion": "ʻetsem",
+      "definicion": "hueso; cuerpo; esqueleto",
+      "definicion_original": "a bone (as strong); by extension, the body; figuratively, the substance, i.e. (as pron.) selfsame",
+      "palabras_clave": [
+        "hueso",
+        "cuerpo",
+        "esqueleto"
+      ]
+    },
+    {
+      "codigo": "H6213",
+      "idioma": "hebreo",
+      "lema": "עָשָׂה",
+      "transliteracion": "ʻâsâh",
+      "definicion": "hacer; obrar; crear",
+      "definicion_original": "to do or make, in the broadest sense and widest application",
+      "palabras_clave": [
+        "hacer",
+        "obrar",
+        "crear"
+      ]
+    },
+    {
+      "codigo": "H6256",
+      "idioma": "hebreo",
+      "lema": "עֵת",
+      "transliteracion": "ʻêth",
+      "definicion": "tiempo; sazón; momento",
+      "definicion_original": "time, especially (adverb with preposition) now, when, etc.",
+      "palabras_clave": [
+        "tiempo",
+        "sazón",
+        "momento"
+      ]
+    },
+    {
+      "codigo": "H6629",
+      "idioma": "hebreo",
+      "lema": "צֹאן",
+      "transliteracion": "tsôʼn",
+      "definicion": "oveja; rebaño; ganado menor",
+      "definicion_original": "a collective name for a flock (of sheep or goats); also figuratively (of men)",
+      "palabras_clave": [
+        "oveja",
+        "rebaño",
+        "ganado menor"
+      ]
+    },
+    {
+      "codigo": "H6664",
+      "idioma": "hebreo",
+      "lema": "צֶדֶק",
+      "transliteracion": "tsedeq",
+      "definicion": "justicia; rectitud; equidad",
+      "definicion_original": "the right (natural, moral or legal); also (abstractly) equity or (figuratively) prosperity",
+      "palabras_clave": [
+        "justicia",
+        "rectitud",
+        "equidad"
+      ]
+    },
+    {
+      "codigo": "H6918",
+      "idioma": "hebreo",
+      "lema": "קָדוֹשׁ",
+      "transliteracion": "qâdôwsh",
+      "definicion": "santo; consagrado; apartado",
+      "definicion_original": "sacred (ceremonially or morally); (as noun) God (by eminence), an angel, a saint, a sanctuary",
+      "palabras_clave": [
+        "santo",
+        "consagrado",
+        "apartado"
+      ]
+    },
+    {
+      "codigo": "H7225",
+      "idioma": "hebreo",
+      "lema": "רֵאשִׁית",
+      "transliteracion": "rêʼshîyth",
+      "definicion": "principio; primicia; comienzo",
+      "definicion_original": "the first, in place, time, order or rank (specifically, a firstfruit)",
+      "palabras_clave": [
+        "principio",
+        "primicia",
+        "comienzo"
+      ]
+    },
+    {
+      "codigo": "H7307",
+      "idioma": "hebreo",
+      "lema": "רוּחַ",
+      "transliteracion": "rûwach",
+      "definicion": "espíritu; viento; aliento",
+      "definicion_original": "wind; by resemblance breath, i.e. a sensible (or even violent) exhalation; figuratively, life, anger, unsubstantiality; by extension, a region of the sky; by resemblance spirit, but only of a rational being (including its expression and functions)",
+      "palabras_clave": [
+        "espíritu",
+        "viento",
+        "aliento"
+      ]
+    },
+    {
+      "codigo": "H7462",
+      "idioma": "hebreo",
+      "lema": "רָעָה",
+      "transliteracion": "râʻâh",
+      "definicion": "pastorear; apacentar; guiar",
+      "definicion_original": "to tend a flock; i.e. pasture it; intransitively, to graze (literally or figuratively); generally to rule; by extension, to associate with (as a friend)",
+      "palabras_clave": [
+        "pastorear",
+        "apacentar",
+        "guiar"
+      ]
+    },
+    {
+      "codigo": "H7676",
+      "idioma": "hebreo",
+      "lema": "שַׁבָּת",
+      "transliteracion": "shabbâth",
+      "definicion": "sábado; reposo; descanso",
+      "definicion_original": "intermission, i.e (specifically) the Sabbath",
+      "palabras_clave": [
+        "sábado",
+        "reposo",
+        "descanso"
+      ]
+    },
+    {
+      "codigo": "H7965",
+      "idioma": "hebreo",
+      "lema": "שָׁלוֹם",
+      "transliteracion": "shâlôwm",
+      "definicion": "paz; bienestar; integridad",
+      "definicion_original": "safe, i.e. (figuratively) well, happy, friendly; also (abstractly) welfare, i.e. health, prosperity, peace",
+      "palabras_clave": [
+        "paz",
+        "bienestar",
+        "integridad"
+      ]
+    },
+    {
+      "codigo": "H8034",
+      "idioma": "hebreo",
+      "lema": "שֵׁם",
+      "transliteracion": "shêm",
+      "definicion": "nombre; fama; reputación",
+      "definicion_original": "an appellation, as amark or memorial of individuality; by implication honor, authority, character",
+      "palabras_clave": [
+        "nombre",
+        "fama",
+        "reputación"
+      ]
+    },
+    {
+      "codigo": "H8057",
+      "idioma": "hebreo",
+      "lema": "שִׂמְחָה",
+      "transliteracion": "simchâh",
+      "definicion": "gozo; alegría; regocijo",
+      "definicion_original": "blithesomeness or glee, (religious or festival)",
+      "palabras_clave": [
+        "gozo",
+        "alegría",
+        "regocijo"
+      ]
+    },
+    {
+      "codigo": "H8141",
+      "idioma": "hebreo",
+      "lema": "שָׁנֶה",
+      "transliteracion": "shâneh",
+      "definicion": "año; ciclo anual",
+      "definicion_original": "a year (as a revolution of time)",
+      "palabras_clave": [
+        "año",
+        "ciclo anual"
+      ]
+    },
+    {
+      "codigo": "H8199",
+      "idioma": "hebreo",
+      "lema": "שָׁפַט",
+      "transliteracion": "shâphaṭ",
+      "definicion": "juzgar; gobernar; defender",
+      "definicion_original": "to judge, i.e. pronounce sentence (for or against); by implication, to vindicate or punish; by extenssion, to govern; passively, to litigate (literally or figuratively)",
+      "palabras_clave": [
+        "juzgar",
+        "gobernar",
+        "defender"
+      ]
+    },
+    {
+      "codigo": "H8416",
+      "idioma": "hebreo",
+      "lema": "תְּהִלָּה",
+      "transliteracion": "tᵉhillâh",
+      "definicion": "alabanza; himno; gloria",
+      "definicion_original": "laudation; specifically (concretely) a hymn",
+      "palabras_clave": [
+        "alabanza",
+        "himno",
+        "gloria"
+      ]
+    },
+    {
+      "codigo": "H8451",
+      "idioma": "hebreo",
+      "lema": "תּוֹרָה",
+      "transliteracion": "tôwrâh",
+      "definicion": "ley; instrucción; torá",
+      "definicion_original": "a precept or statute, especially the Decalogue or Pentateuch",
+      "palabras_clave": [
+        "ley",
+        "instrucción",
+        "torá"
+      ]
+    },
+    {
+      "codigo": "H8605",
+      "idioma": "hebreo",
+      "lema": "תְּפִלָּה",
+      "transliteracion": "tᵉphillâh",
+      "definicion": "oración; súplica; plegaria",
+      "definicion_original": "intercession, supplication; by implication, a hymn",
+      "palabras_clave": [
+        "oración",
+        "súplica",
+        "plegaria"
+      ]
+    },
+    {
+      "codigo": "H8615",
+      "idioma": "hebreo",
+      "lema": "תִּקְוָה",
+      "transliteracion": "tiqvâh",
+      "definicion": "esperanza; expectativa; confianza",
+      "definicion_original": "literally a cord (as an attachment); figuratively, expectancy",
+      "palabras_clave": [
+        "esperanza",
+        "expectativa",
+        "confianza"
+      ]
+    },
+    {
+      "codigo": "H8668",
+      "idioma": "hebreo",
+      "lema": "תְּשׁוּעָה",
+      "transliteracion": "tᵉshûwʻâh",
+      "definicion": "victoria; salvación; liberación",
+      "definicion_original": "rescue (literal or figurative, persons, national or spiritual)",
+      "palabras_clave": [
+        "victoria",
+        "salvación",
+        "liberación"
+      ]
+    },
+    {
+      "codigo": "H7725",
+      "idioma": "hebreo",
+      "lema": "שׁוּב",
+      "transliteracion": "shûwb",
+      "definicion": "volver; regresar; restaurar",
+      "definicion_original": "to turn back (hence, away) transitively or intransitively, literally or figuratively (not necessarily with the idea of return to the starting point); generally to retreat; often adverbial, again",
+      "palabras_clave": [
+        "volver",
+        "regresar",
+        "restaurar"
+      ]
+    },
+    {
+      "codigo": "G26",
+      "idioma": "griego",
+      "lema": "ἀγάπη",
+      "transliteracion": "agápē",
+      "definicion": "amor; afecto; benevolencia",
+      "definicion_original": "love, i.e. affection or benevolence; specially (plural) a love-feast",
+      "palabras_clave": [
+        "amor",
+        "afecto",
+        "benevolencia"
+      ]
+    },
+    {
+      "codigo": "G32",
+      "idioma": "griego",
+      "lema": "ἄγγελος",
+      "transliteracion": "ángelos",
+      "definicion": "ángel; mensajero",
+      "definicion_original": "compare G34 (ἀγέλη)) (to bring tidings); a messenger; especially an \"angel\"; by implication, a pastor",
+      "palabras_clave": [
+        "ángel",
+        "mensajero"
+      ]
+    },
+    {
+      "codigo": "G79",
+      "idioma": "griego",
+      "lema": "ἀδελφή",
+      "transliteracion": "adelphḗ",
+      "definicion": "hermana; hermana en la fe",
+      "definicion_original": "a sister (naturally or ecclesiastically)",
+      "palabras_clave": [
+        "hermana",
+        "hermana en la fe"
+      ]
+    },
+    {
+      "codigo": "G80",
+      "idioma": "griego",
+      "lema": "ἀδελφός",
+      "transliteracion": "adelphós",
+      "definicion": "hermano; compañero; prójimo",
+      "definicion_original": "a brother (literally or figuratively) near or remote (much like G1 (Α))",
+      "palabras_clave": [
+        "hermano",
+        "compañero",
+        "prójimo"
+      ]
+    },
+    {
+      "codigo": "G129",
+      "idioma": "griego",
+      "lema": "αἷμα",
+      "transliteracion": "haîma",
+      "definicion": "sangre; vida; muerte expiatoria",
+      "definicion_original": "blood, literally (of men or animals), figuratively (the juice of grapes) or specially (the atoning blood of Christ); by implication, bloodshed, also kindred",
+      "palabras_clave": [
+        "sangre",
+        "vida",
+        "muerte expiatoria"
+      ]
+    },
+    {
+      "codigo": "G225",
+      "idioma": "griego",
+      "lema": "ἀλήθεια",
+      "transliteracion": "alḗtheia",
+      "definicion": "verdad; realidad; veracidad",
+      "definicion_original": "truth",
+      "palabras_clave": [
+        "verdad",
+        "realidad",
+        "veracidad"
+      ]
+    },
+    {
+      "codigo": "G266",
+      "idioma": "griego",
+      "lema": "ἁμαρτία",
+      "transliteracion": "hamartía",
+      "definicion": "pecado; ofensa; errar el blanco",
+      "definicion_original": "a sin (properly abstract)",
+      "palabras_clave": [
+        "pecado",
+        "ofensa",
+        "errar el blanco"
+      ]
+    },
+    {
+      "codigo": "G435",
+      "idioma": "griego",
+      "lema": "ἀνήρ",
+      "transliteracion": "anḗr",
+      "definicion": "hombre; varón; esposo",
+      "definicion_original": "a man (properly as an individual male)",
+      "palabras_clave": [
+        "hombre",
+        "varón",
+        "esposo"
+      ]
+    },
+    {
+      "codigo": "G444",
+      "idioma": "griego",
+      "lema": "ἄνθρωπος",
+      "transliteracion": "ánthrōpos",
+      "definicion": "hombre; ser humano; humanidad",
+      "definicion_original": "from G3700 (ὀπτάνομαι)); man-faced, i.e. a human being",
+      "palabras_clave": [
+        "hombre",
+        "ser humano",
+        "humanidad"
+      ]
+    },
+    {
+      "codigo": "G652",
+      "idioma": "griego",
+      "lema": "ἀπόστολος",
+      "transliteracion": "apóstolos",
+      "definicion": "apóstol; enviado",
+      "definicion_original": "a delegate; specially, an ambassador of the Gospel; officially a commissioner of Christ (\"apostle\") (with miraculous powers)",
+      "palabras_clave": [
+        "apóstol",
+        "enviado"
+      ]
+    },
+    {
+      "codigo": "G740",
+      "idioma": "griego",
+      "lema": "ἄρτος",
+      "transliteracion": "ártos",
+      "definicion": "pan; alimento; sustento",
+      "definicion_original": "bread (as raised) or a loaf",
+      "palabras_clave": [
+        "pan",
+        "alimento",
+        "sustento"
+      ]
+    },
+    {
+      "codigo": "G746",
+      "idioma": "griego",
+      "lema": "ἀρχή",
+      "transliteracion": "archḗ",
+      "definicion": "principio; origen; autoridad",
+      "definicion_original": "(properly abstract) a commencement, or (concretely) chief (in various applications of order, time, place, or rank)",
+      "palabras_clave": [
+        "principio",
+        "origen",
+        "autoridad"
+      ]
+    },
+    {
+      "codigo": "G772",
+      "idioma": "griego",
+      "lema": "ἀσθενής",
+      "transliteracion": "asthenḗs",
+      "definicion": "débil; enfermo; sin fuerza",
+      "definicion_original": "strengthless (in various applications, literal, figurative and moral)",
+      "palabras_clave": [
+        "débil",
+        "enfermo",
+        "sin fuerza"
+      ]
+    },
+    {
+      "codigo": "G859",
+      "idioma": "griego",
+      "lema": "ἄφεσις",
+      "transliteracion": "áphesis",
+      "definicion": "perdón; remisión; liberación",
+      "definicion_original": "freedom; (figuratively) pardon",
+      "palabras_clave": [
+        "perdón",
+        "remisión",
+        "liberación"
+      ]
+    },
+    {
+      "codigo": "G908",
+      "idioma": "griego",
+      "lema": "βάπτισμα",
+      "transliteracion": "báptisma",
+      "definicion": "bautismo; inmersión; lavamiento",
+      "definicion_original": "baptism (technically or figuratively)",
+      "palabras_clave": [
+        "bautismo",
+        "inmersión",
+        "lavamiento"
+      ]
+    },
+    {
+      "codigo": "G932",
+      "idioma": "griego",
+      "lema": "βασιλεία",
+      "transliteracion": "basileía",
+      "definicion": "reino; reinado; dominio",
+      "definicion_original": "properly, royalty, i.e. (abstractly) rule, or (concretely) a realm (literally or figuratively)",
+      "palabras_clave": [
+        "reino",
+        "reinado",
+        "dominio"
+      ]
+    },
+    {
+      "codigo": "G935",
+      "idioma": "griego",
+      "lema": "βασιλεύς",
+      "transliteracion": "basileús",
+      "definicion": "rey; soberano",
+      "definicion_original": "a sovereign (abstractly, relatively, or figuratively)",
+      "palabras_clave": [
+        "rey",
+        "soberano"
+      ]
+    },
+    {
+      "codigo": "G1093",
+      "idioma": "griego",
+      "lema": "γῆ",
+      "transliteracion": "gē",
+      "definicion": "tierra; región; mundo",
+      "definicion_original": "soil; by extension a region, or the solid part or the whole of the terrene globe (including the occupants in each application)",
+      "palabras_clave": [
+        "tierra",
+        "región",
+        "mundo"
+      ]
+    },
+    {
+      "codigo": "G1108",
+      "idioma": "griego",
+      "lema": "γνῶσις",
+      "transliteracion": "gnōsis",
+      "definicion": "conocimiento; ciencia; entendimiento",
+      "definicion_original": "knowing (the act), i.e. (by implication) knowledge",
+      "palabras_clave": [
+        "conocimiento",
+        "ciencia",
+        "entendimiento"
+      ]
+    },
+    {
+      "codigo": "G1135",
+      "idioma": "griego",
+      "lema": "γυνή",
+      "transliteracion": "gynḗ",
+      "definicion": "mujer; esposa",
+      "definicion_original": "a woman; specially, a wife",
+      "palabras_clave": [
+        "mujer",
+        "esposa"
+      ]
+    },
+    {
+      "codigo": "G1142",
+      "idioma": "griego",
+      "lema": "δαίμων",
+      "transliteracion": "daímōn",
+      "definicion": "demonio; espíritu maligno",
+      "definicion_original": "a dæmon or supernatural spirit (of a bad nature)",
+      "palabras_clave": [
+        "demonio",
+        "espíritu maligno"
+      ]
+    },
+    {
+      "codigo": "G1242",
+      "idioma": "griego",
+      "lema": "διαθήκη",
+      "transliteracion": "diathḗkē",
+      "definicion": "pacto; testamento; alianza",
+      "definicion_original": "properly, a disposition, i.e. (specially) a contract (especially a devisory will)",
+      "palabras_clave": [
+        "pacto",
+        "testamento",
+        "alianza"
+      ]
+    },
+    {
+      "codigo": "G133",
+      "idioma": "griego",
+      "lema": "αἴνεσις",
+      "transliteracion": "aínesis",
+      "definicion": "alabanza; loor",
+      "definicion_original": "a praising (the act), i.e. (specially) a thank(-offering)",
+      "palabras_clave": [
+        "alabanza",
+        "loor"
+      ]
+    },
+    {
+      "codigo": "G1391",
+      "idioma": "griego",
+      "lema": "δόξα",
+      "transliteracion": "dóxa",
+      "definicion": "gloria; honra; esplendor",
+      "definicion_original": "glory (as very apparent), in a wide application (literal or figurative, objective or subjective)",
+      "palabras_clave": [
+        "gloria",
+        "honra",
+        "esplendor"
+      ]
+    },
+    {
+      "codigo": "G1401",
+      "idioma": "griego",
+      "lema": "δοῦλος",
+      "transliteracion": "doûlos",
+      "definicion": "siervo; esclavo; servidor",
+      "definicion_original": "a slave (literal or figurative, involuntary or voluntary; frequently, therefore in a qualified sense of subjection or subserviency)",
+      "palabras_clave": [
+        "siervo",
+        "esclavo",
+        "servidor"
+      ]
+    },
+    {
+      "codigo": "G1435",
+      "idioma": "griego",
+      "lema": "δῶρον",
+      "transliteracion": "dōron",
+      "definicion": "ofrenda; don; presente",
+      "definicion_original": "a present; specially, a sacrifice",
+      "palabras_clave": [
+        "ofrenda",
+        "don",
+        "presente"
+      ]
+    },
+    {
+      "codigo": "G1484",
+      "idioma": "griego",
+      "lema": "ἔθνος",
+      "transliteracion": "éthnos",
+      "definicion": "nación; pueblo; gentiles",
+      "definicion_original": "a race (as of the same habit), i.e. a tribe; specially, a foreign (non-Jewish) one (usually, by implication, pagan)",
+      "palabras_clave": [
+        "nación",
+        "pueblo",
+        "gentiles"
+      ]
+    },
+    {
+      "codigo": "G1515",
+      "idioma": "griego",
+      "lema": "εἰρήνη",
+      "transliteracion": "eirḗnē",
+      "definicion": "paz; tranquilidad; reconciliación",
+      "definicion_original": "peace (literally or figuratively); by implication, prosperity",
+      "palabras_clave": [
+        "paz",
+        "tranquilidad",
+        "reconciliación"
+      ]
+    },
+    {
+      "codigo": "G1577",
+      "idioma": "griego",
+      "lema": "ἐκκλησία",
+      "transliteracion": "ekklēsía",
+      "definicion": "iglesia; congregación; asamblea",
+      "definicion_original": "a calling out, i.e. (concretely) a popular meeting, especially a religious congregation (Jewish synagogue, or Christian community of members on earth or saints in heaven or both)",
+      "palabras_clave": [
+        "iglesia",
+        "congregación",
+        "asamblea"
+      ]
+    },
+    {
+      "codigo": "G1656",
+      "idioma": "griego",
+      "lema": "ἔλεος",
+      "transliteracion": "éleos",
+      "definicion": "misericordia; compasión; clemencia",
+      "definicion_original": "compassion (human or divine, especially active)",
+      "palabras_clave": [
+        "misericordia",
+        "compasión",
+        "clemencia"
+      ]
+    },
+    {
+      "codigo": "G1680",
+      "idioma": "griego",
+      "lema": "ἐλπίς",
+      "transliteracion": "elpís",
+      "definicion": "esperanza; expectativa; confianza",
+      "definicion_original": "expectation (abstractly or concretely) or confidence",
+      "palabras_clave": [
+        "esperanza",
+        "expectativa",
+        "confianza"
+      ]
+    },
+    {
+      "codigo": "G1763",
+      "idioma": "griego",
+      "lema": "ἐνιαυτός",
+      "transliteracion": "eniautós",
+      "definicion": "año; ciclo anual",
+      "definicion_original": "a year",
+      "palabras_clave": [
+        "año",
+        "ciclo anual"
+      ]
+    },
+    {
+      "codigo": "G1785",
+      "idioma": "griego",
+      "lema": "ἐντολή",
+      "transliteracion": "entolḗ",
+      "definicion": "mandamiento; precepto; orden",
+      "definicion_original": "injunction, i.e. an authoritative prescription",
+      "palabras_clave": [
+        "mandamiento",
+        "precepto",
+        "orden"
+      ]
+    },
+    {
+      "codigo": "G1860",
+      "idioma": "griego",
+      "lema": "ἐπαγγελία",
+      "transliteracion": "epangelía",
+      "definicion": "promesa; anuncio; compromiso",
+      "definicion_original": "an announcement (for information, assent or pledge; especially a divine assurance of good)",
+      "palabras_clave": [
+        "promesa",
+        "anuncio",
+        "compromiso"
+      ]
+    },
+    {
+      "codigo": "G2048",
+      "idioma": "griego",
+      "lema": "ἔρημος",
+      "transliteracion": "érēmos",
+      "definicion": "desierto; soledad; lugar despoblado",
+      "definicion_original": "solitary, waste, desolate; a desert, wilderness",
+      "palabras_clave": [
+        "desierto",
+        "soledad",
+        "lugar despoblado"
+      ]
+    },
+    {
+      "codigo": "G2078",
+      "idioma": "griego",
+      "lema": "ἔσχατος",
+      "transliteracion": "éschatos",
+      "definicion": "último; final; postrero",
+      "definicion_original": "farthest, final (of place or time)",
+      "palabras_clave": [
+        "último",
+        "final",
+        "postrero"
+      ]
+    },
+    {
+      "codigo": "G2098",
+      "idioma": "griego",
+      "lema": "εὐαγγέλιον",
+      "transliteracion": "euangélion",
+      "definicion": "evangelio; buena noticia",
+      "definicion_original": "a good message, i.e. the gospel",
+      "palabras_clave": [
+        "evangelio",
+        "buena noticia"
+      ]
+    },
+    {
+      "codigo": "G2127",
+      "idioma": "griego",
+      "lema": "εὐλογέω",
+      "transliteracion": "eulogéō",
+      "definicion": "bendecir; alabar; hablar bien",
+      "definicion_original": "to speak well of, i.e. (religiously) to bless (thank or invoke a benediction upon, prosper)",
+      "palabras_clave": [
+        "bendecir",
+        "alabar",
+        "hablar bien"
+      ]
+    },
+    {
+      "codigo": "G2190",
+      "idioma": "griego",
+      "lema": "ἐχθρός",
+      "transliteracion": "echthrós",
+      "definicion": "enemigo; adversario",
+      "definicion_original": "hateful (passively, odious, or actively, hostile); usually as a noun, an adversary (especially Satan)",
+      "palabras_clave": [
+        "enemigo",
+        "adversario"
+      ]
+    },
+    {
+      "codigo": "G2222",
+      "idioma": "griego",
+      "lema": "ζωή",
+      "transliteracion": "zōḗ",
+      "definicion": "vida; existencia; vitalidad",
+      "definicion_original": "life (literally or figuratively)",
+      "palabras_clave": [
+        "vida",
+        "existencia",
+        "vitalidad"
+      ]
+    },
+    {
+      "codigo": "G2250",
+      "idioma": "griego",
+      "lema": "ἡμέρα",
+      "transliteracion": "hēméra",
+      "definicion": "día; jornada; tiempo",
+      "definicion_original": "day, i.e. (literally) the time space between dawn and dark, or the whole 24 hours (but several days were usually reckoned by the Jews as inclusive of the parts of both extremes); figuratively, a period (always defined more or less clearly by the context)",
+      "palabras_clave": [
+        "día",
+        "jornada",
+        "tiempo"
+      ]
+    },
+    {
+      "codigo": "G2281",
+      "idioma": "griego",
+      "lema": "θάλασσα",
+      "transliteracion": "thálassa",
+      "definicion": "mar; lago; multitud",
+      "definicion_original": "the sea (genitive case or specially)",
+      "palabras_clave": [
+        "mar",
+        "lago",
+        "multitud"
+      ]
+    },
+    {
+      "codigo": "G2288",
+      "idioma": "griego",
+      "lema": "θάνατος",
+      "transliteracion": "thánatos",
+      "definicion": "muerte; fallecimiento",
+      "definicion_original": "(properly, an adjective used as a noun) death (literally or figuratively)",
+      "palabras_clave": [
+        "muerte",
+        "fallecimiento"
+      ]
+    },
+    {
+      "codigo": "G2316",
+      "idioma": "griego",
+      "lema": "θεός",
+      "transliteracion": "theós",
+      "definicion": "Dios; deidad; el Creador",
+      "definicion_original": "figuratively, a magistrate; by Hebraism, very",
+      "palabras_clave": [
+        "Dios",
+        "deidad",
+        "el Creador"
+      ]
+    },
+    {
+      "codigo": "G2374",
+      "idioma": "griego",
+      "lema": "θύρα",
+      "transliteracion": "thýra",
+      "definicion": "puerta; entrada; acceso",
+      "definicion_original": "a portal or entrance (the opening or the closure, literally or figuratively)",
+      "palabras_clave": [
+        "puerta",
+        "entrada",
+        "acceso"
+      ]
+    },
+    {
+      "codigo": "G2378",
+      "idioma": "griego",
+      "lema": "θυσία",
+      "transliteracion": "thysía",
+      "definicion": "sacrificio; ofrenda; víctima",
+      "definicion_original": "sacrifice (the act or the victim, literally or figuratively)",
+      "palabras_clave": [
+        "sacrificio",
+        "ofrenda",
+        "víctima"
+      ]
+    },
+    {
+      "codigo": "G2379",
+      "idioma": "griego",
+      "lema": "θυσιαστήριον",
+      "transliteracion": "thysiastḗrion",
+      "definicion": "altar; lugar de sacrificio",
+      "definicion_original": "a place of sacrifice, i.e. an altar (special or genitive case, literal or figurative)",
+      "palabras_clave": [
+        "altar",
+        "lugar de sacrificio"
+      ]
+    },
+    {
+      "codigo": "G2390",
+      "idioma": "griego",
+      "lema": "ἰάομαι",
+      "transliteracion": "iáomai",
+      "definicion": "sanar; curar; restaurar",
+      "definicion_original": "to cure (literally or figuratively)",
+      "palabras_clave": [
+        "sanar",
+        "curar",
+        "restaurar"
+      ]
+    },
+    {
+      "codigo": "G2409",
+      "idioma": "griego",
+      "lema": "ἱερεύς",
+      "transliteracion": "hiereús",
+      "definicion": "sacerdote; oficiante",
+      "definicion_original": "a priest (literally or figuratively)",
+      "palabras_clave": [
+        "sacerdote",
+        "oficiante"
+      ]
+    },
+    {
+      "codigo": "G2411",
+      "idioma": "griego",
+      "lema": "ἱερόν",
+      "transliteracion": "hierón",
+      "definicion": "templo; recinto sagrado",
+      "definicion_original": "a sacred place, i.e. the entire precincts (whereas G3485 (ναός) denotes the central sanctuary itself) of the Temple (at Jerusalem or elsewhere)",
+      "palabras_clave": [
+        "templo",
+        "recinto sagrado"
+      ]
+    },
+    {
+      "codigo": "G2424",
+      "idioma": "griego",
+      "lema": "Ἰησοῦς",
+      "transliteracion": "Iēsoûs",
+      "definicion": "Jesús; Josué; el Salvador",
+      "definicion_original": "Jesus (i.e. Jehoshua), the name of our Lord and two (three) other Israelites",
+      "palabras_clave": [
+        "Jesús",
+        "Josué",
+        "el Salvador"
+      ]
+    },
+    {
+      "codigo": "G2478",
+      "idioma": "griego",
+      "lema": "ἰσχυρός",
+      "transliteracion": "ischyrós",
+      "definicion": "fuerte; poderoso; robusto",
+      "definicion_original": "forcible (literally or figuratively)",
+      "palabras_clave": [
+        "fuerte",
+        "poderoso",
+        "robusto"
+      ]
+    },
+    {
+      "codigo": "G2479",
+      "idioma": "griego",
+      "lema": "ἰσχύς",
+      "transliteracion": "ischýs",
+      "definicion": "fuerza; poder; fortaleza",
+      "definicion_original": "compare , a form of G2192 (ἔχω)); forcefulness (literally or figuratively)",
+      "palabras_clave": [
+        "fuerza",
+        "poder",
+        "fortaleza"
+      ]
+    },
+    {
+      "codigo": "G2537",
+      "idioma": "griego",
+      "lema": "καινός",
+      "transliteracion": "kainós",
+      "definicion": "nuevo; reciente; renovado",
+      "definicion_original": "new (especially in freshness)",
+      "palabras_clave": [
+        "nuevo",
+        "reciente",
+        "renovado"
+      ]
+    },
+    {
+      "codigo": "G2588",
+      "idioma": "griego",
+      "lema": "καρδία",
+      "transliteracion": "kardía",
+      "definicion": "corazón; mente; voluntad",
+      "definicion_original": "the heart, i.e. (figuratively) the thoughts or feelings (mind); also (by analogy) the middle",
+      "palabras_clave": [
+        "corazón",
+        "mente",
+        "voluntad"
+      ]
+    },
+    {
+      "codigo": "G2663",
+      "idioma": "griego",
+      "lema": "κατάπαυσις",
+      "transliteracion": "katápausis",
+      "definicion": "reposo; descanso; quietud",
+      "definicion_original": "reposing down, i.e. (by Hebraism) abode",
+      "palabras_clave": [
+        "reposo",
+        "descanso",
+        "quietud"
+      ]
+    },
+    {
+      "codigo": "G2817",
+      "idioma": "griego",
+      "lema": "κληρονομία",
+      "transliteracion": "klēronomía",
+      "definicion": "herencia; heredad; porción",
+      "definicion_original": "heirship, i.e. (concretely) a patrimony or (genitive case) a possession",
+      "palabras_clave": [
+        "herencia",
+        "heredad",
+        "porción"
+      ]
+    },
+    {
+      "codigo": "G2920",
+      "idioma": "griego",
+      "lema": "κρίσις",
+      "transliteracion": "krísis",
+      "definicion": "juicio; sentencia; condenación",
+      "definicion_original": "decision (subjectively or objectively, for or against); by extension, a tribunal; by implication, justice (especially, divine law)",
+      "palabras_clave": [
+        "juicio",
+        "sentencia",
+        "condenación"
+      ]
+    },
+    {
+      "codigo": "G2962",
+      "idioma": "griego",
+      "lema": "κύριος",
+      "transliteracion": "kýrios",
+      "definicion": "señor; amo; dueño",
+      "definicion_original": "supreme in authority, i.e. (as noun) controller; by implication, Master (as a respectful title)",
+      "palabras_clave": [
+        "señor",
+        "amo",
+        "dueño"
+      ]
+    },
+    {
+      "codigo": "G3056",
+      "idioma": "griego",
+      "lema": "λόγος",
+      "transliteracion": "lógos",
+      "definicion": "palabra; mensaje; razón",
+      "definicion_original": "something said (including the thought); by implication, a topic (subject of discourse), also reasoning (the mental faculty) or motive; by extension, a computation; specially, (with the article in John) the Divine Expression (i.e. Christ)",
+      "palabras_clave": [
+        "palabra",
+        "mensaje",
+        "razón"
+      ]
+    },
+    {
+      "codigo": "G3084",
+      "idioma": "griego",
+      "lema": "λυτρόω",
+      "transliteracion": "lytróō",
+      "definicion": "redimir; rescatar; liberar",
+      "definicion_original": "to ransom (literally or figuratively)",
+      "palabras_clave": [
+        "redimir",
+        "rescatar",
+        "liberar"
+      ]
+    },
+    {
+      "codigo": "G3101",
+      "idioma": "griego",
+      "lema": "μαθητής",
+      "transliteracion": "mathētḗs",
+      "definicion": "discípulo; alumno; seguidor",
+      "definicion_original": "a learner, i.e. pupil",
+      "palabras_clave": [
+        "discípulo",
+        "alumno",
+        "seguidor"
+      ]
+    },
+    {
+      "codigo": "G3144",
+      "idioma": "griego",
+      "lema": "μάρτυς",
+      "transliteracion": "mártys",
+      "definicion": "testigo; mártir; testimonio",
+      "definicion_original": "a witness (literally (judicially) or figuratively (genitive case)); by analogy, a \"martyr\"",
+      "palabras_clave": [
+        "testigo",
+        "mártir",
+        "testimonio"
+      ]
+    },
+    {
+      "codigo": "G3173",
+      "idioma": "griego",
+      "lema": "μέγας",
+      "transliteracion": "mégas",
+      "definicion": "grande; importante; poderoso",
+      "definicion_original": "big (literally or figuratively, in a very wide application)",
+      "palabras_clave": [
+        "grande",
+        "importante",
+        "poderoso"
+      ]
+    },
+    {
+      "codigo": "G3384",
+      "idioma": "griego",
+      "lema": "μήτηρ",
+      "transliteracion": "mḗtēr",
+      "definicion": "madre; progenitora",
+      "definicion_original": "a \"mother\" (literally or figuratively, immediate or remote)",
+      "palabras_clave": [
+        "madre",
+        "progenitora"
+      ]
+    },
+    {
+      "codigo": "G3398",
+      "idioma": "griego",
+      "lema": "μικρός",
+      "transliteracion": "mikrós",
+      "definicion": "pequeño; poco; insignificante",
+      "definicion_original": "small (in size, quantity, number or (figuratively) dignity)",
+      "palabras_clave": [
+        "pequeño",
+        "poco",
+        "insignificante"
+      ]
+    },
+    {
+      "codigo": "G3474",
+      "idioma": "griego",
+      "lema": "μωρός",
+      "transliteracion": "mōrós",
+      "definicion": "necio; insensato; fatuo",
+      "definicion_original": "dull or stupid (as if shut up), i.e. heedless, (morally) blockhead, (apparently) absurd",
+      "palabras_clave": [
+        "necio",
+        "insensato",
+        "fatuo"
+      ]
+    },
+    {
+      "codigo": "G3528",
+      "idioma": "griego",
+      "lema": "νικάω",
+      "transliteracion": "nikáō",
+      "definicion": "vencer; conquistar; prevalecer",
+      "definicion_original": "to subdue (literally or figuratively)",
+      "palabras_clave": [
+        "vencer",
+        "conquistar",
+        "prevalecer"
+      ]
+    },
+    {
+      "codigo": "G3551",
+      "idioma": "griego",
+      "lema": "νόμος",
+      "transliteracion": "nómos",
+      "definicion": "ley; instrucción; norma",
+      "definicion_original": "law (through the idea of prescriptive usage), genitive case (regulation), specially, (of Moses (including the volume); also of the Gospel), or figuratively (a principle)",
+      "palabras_clave": [
+        "ley",
+        "instrucción",
+        "norma"
+      ]
+    },
+    {
+      "codigo": "G3563",
+      "idioma": "griego",
+      "lema": "νοῦς",
+      "transliteracion": "noûs",
+      "definicion": "mente; entendimiento; pensamiento",
+      "definicion_original": "the intellect, i.e. mind (divine or human; in thought, feeling, or will); by implication, meaning",
+      "palabras_clave": [
+        "mente",
+        "entendimiento",
+        "pensamiento"
+      ]
+    },
+    {
+      "codigo": "G3571",
+      "idioma": "griego",
+      "lema": "νύξ",
+      "transliteracion": "nýx",
+      "definicion": "noche; oscuridad",
+      "definicion_original": "\"night\" (literally or figuratively)",
+      "palabras_clave": [
+        "noche",
+        "oscuridad"
+      ]
+    },
+    {
+      "codigo": "G3598",
+      "idioma": "griego",
+      "lema": "ὁδός",
+      "transliteracion": "hodós",
+      "definicion": "camino; senda; conducta",
+      "definicion_original": "a road; by implication, a progress (the route, act or distance); figuratively, a mode or means",
+      "palabras_clave": [
+        "camino",
+        "senda",
+        "conducta"
+      ]
+    },
+    {
+      "codigo": "G3614",
+      "idioma": "griego",
+      "lema": "οἰκία",
+      "transliteracion": "oikía",
+      "definicion": "casa; hogar; familia",
+      "definicion_original": "properly, residence (abstractly), but usually (concretely) an abode (literally or figuratively); by implication, a family (especially domestics)",
+      "palabras_clave": [
+        "casa",
+        "hogar",
+        "familia"
+      ]
+    },
+    {
+      "codigo": "G3631",
+      "idioma": "griego",
+      "lema": "οἶνος",
+      "transliteracion": "oînos",
+      "definicion": "vino; bebida fermentada",
+      "definicion_original": "\"wine\" (literally or figuratively)",
+      "palabras_clave": [
+        "vino",
+        "bebida fermentada"
+      ]
+    },
+    {
+      "codigo": "G3686",
+      "idioma": "griego",
+      "lema": "ὄνομα",
+      "transliteracion": "ónoma",
+      "definicion": "nombre; fama; autoridad",
+      "definicion_original": "a \"name\" (literally or figuratively) (authority, character)",
+      "palabras_clave": [
+        "nombre",
+        "fama",
+        "autoridad"
+      ]
+    },
+    {
+      "codigo": "G3735",
+      "idioma": "griego",
+      "lema": "ὄρος",
+      "transliteracion": "óros",
+      "definicion": "monte; montaña",
+      "definicion_original": "perhaps akin to G142 (αἴρω); compare G3733 (ὄρνις)); a mountain (as lifting itself above the plain)",
+      "palabras_clave": [
+        "monte",
+        "montaña"
+      ]
+    },
+    {
+      "codigo": "G3772",
+      "idioma": "griego",
+      "lema": "οὐρανός",
+      "transliteracion": "ouranós",
+      "definicion": "cielo; firmamento; morada de Dios",
+      "definicion_original": "the sky; by extension, heaven (as the abode of God); by implication, happiness, power, eternity; specially, the Gospel (Christianity)",
+      "palabras_clave": [
+        "cielo",
+        "firmamento",
+        "morada de Dios"
+      ]
+    },
+    {
+      "codigo": "G386",
+      "idioma": "griego",
+      "lema": "ἀνάστασις",
+      "transliteracion": "anástasis",
+      "definicion": "resurrección; levantamiento",
+      "definicion_original": "a standing up again, i.e. (literally) a resurrection from death (individual, genitive case or by implication, (its author)), or (figuratively) a (moral) recovery (of spiritual truth)",
+      "palabras_clave": [
+        "resurrección",
+        "levantamiento"
+      ]
+    },
+    {
+      "codigo": "G3874",
+      "idioma": "griego",
+      "lema": "παράκλησις",
+      "transliteracion": "paráklēsis",
+      "definicion": "consuelo; exhortación; ánimo",
+      "definicion_original": "imploration, hortation, solace",
+      "palabras_clave": [
+        "consuelo",
+        "exhortación",
+        "ánimo"
+      ]
+    },
+    {
+      "codigo": "G3956",
+      "idioma": "griego",
+      "lema": "πᾶς",
+      "transliteracion": "pâs",
+      "definicion": "todo; entero; cada uno",
+      "definicion_original": "all, any, every, the whole",
+      "palabras_clave": [
+        "todo",
+        "entero",
+        "cada uno"
+      ]
+    },
+    {
+      "codigo": "G3962",
+      "idioma": "griego",
+      "lema": "πατήρ",
+      "transliteracion": "patḗr",
+      "definicion": "padre; progenitor; antepasado",
+      "definicion_original": "a \"father\" (literally or figuratively, near or more remote)",
+      "palabras_clave": [
+        "padre",
+        "progenitor",
+        "antepasado"
+      ]
+    },
+    {
+      "codigo": "G4102",
+      "idioma": "griego",
+      "lema": "πίστις",
+      "transliteracion": "pístis",
+      "definicion": "fe; fidelidad; confianza",
+      "definicion_original": "persuasion, i.e. credence; moral conviction (of religious truth, or the truthfulness of God or a religious teacher), especially reliance upon Christ for salvation; abstractly, constancy in such profession; by extension, the system of religious (Gospel) truth itself",
+      "palabras_clave": [
+        "fe",
+        "fidelidad",
+        "confianza"
+      ]
+    },
+    {
+      "codigo": "G4145",
+      "idioma": "griego",
+      "lema": "πλούσιος",
+      "transliteracion": "ploúsios",
+      "definicion": "rico; abundante; adinerado",
+      "definicion_original": "wealthy; figuratively, abounding with",
+      "palabras_clave": [
+        "rico",
+        "abundante",
+        "adinerado"
+      ]
+    },
+    {
+      "codigo": "G4151",
+      "idioma": "griego",
+      "lema": "πνεῦμα",
+      "transliteracion": "pneûma",
+      "definicion": "espíritu; viento; aliento",
+      "definicion_original": "a current of air, i.e. breath (blast) or a breeze; by analogy or figuratively, a spirit, i.e. (human) the rational soul, (by implication) vital principle, mental disposition, etc., or (superhuman) an angel, demon, or (divine) God, Christ's spirit, the Holy Spirit",
+      "palabras_clave": [
+        "espíritu",
+        "viento",
+        "aliento"
+      ]
+    },
+    {
+      "codigo": "G4166",
+      "idioma": "griego",
+      "lema": "ποιμήν",
+      "transliteracion": "poimḗn",
+      "definicion": "pastor; guía; cuidador",
+      "definicion_original": "a shepherd (literally or figuratively)",
+      "palabras_clave": [
+        "pastor",
+        "guía",
+        "cuidador"
+      ]
+    },
+    {
+      "codigo": "G4171",
+      "idioma": "griego",
+      "lema": "πόλεμος",
+      "transliteracion": "pólemos",
+      "definicion": "guerra; lucha; conflicto",
+      "definicion_original": "warfare (literally or figuratively; a single encounter or a series)",
+      "palabras_clave": [
+        "guerra",
+        "lucha",
+        "conflicto"
+      ]
+    },
+    {
+      "codigo": "G4263",
+      "idioma": "griego",
+      "lema": "πρόβατον",
+      "transliteracion": "próbaton",
+      "definicion": "oveja; cordero; rebaño",
+      "definicion_original": "something that walks forward (a quadruped), i.e. (specially), a sheep (literally or figuratively)",
+      "palabras_clave": [
+        "oveja",
+        "cordero",
+        "rebaño"
+      ]
+    },
+    {
+      "codigo": "G4335",
+      "idioma": "griego",
+      "lema": "προσευχή",
+      "transliteracion": "proseuchḗ",
+      "definicion": "oración; súplica; plegaria",
+      "definicion_original": "prayer (worship); by implication, an oratory (chapel)",
+      "palabras_clave": [
+        "oración",
+        "súplica",
+        "plegaria"
+      ]
+    },
+    {
+      "codigo": "G4396",
+      "idioma": "griego",
+      "lema": "προφήτης",
+      "transliteracion": "prophḗtēs",
+      "definicion": "profeta; portavoz; vidente",
+      "definicion_original": "a foreteller (\"prophet\"); by analogy, an inspired speaker; by extension, a poet",
+      "palabras_clave": [
+        "profeta",
+        "portavoz",
+        "vidente"
+      ]
+    },
+    {
+      "codigo": "G4434",
+      "idioma": "griego",
+      "lema": "πτωχός",
+      "transliteracion": "ptōchós",
+      "definicion": "pobre; mendigo; necesitado",
+      "definicion_original": "akin to G4422 (πτοέω) and the alternate of G4098 (πίπτω)); a beggar (as cringing), i.e. pauper (strictly denoting absolute or public mendicancy, although also used in a qualified or relative sense; whereas G3993 (πένης) properly means only straitened circumstances in private), literally (often as noun) or figuratively (distressed)",
+      "palabras_clave": [
+        "pobre",
+        "mendigo",
+        "necesitado"
+      ]
+    },
+    {
+      "codigo": "G4442",
+      "idioma": "griego",
+      "lema": "πῦρ",
+      "transliteracion": "pŷr",
+      "definicion": "fuego; llama",
+      "definicion_original": "\"fire\" (literally or figuratively, specially, lightning)",
+      "palabras_clave": [
+        "fuego",
+        "llama"
+      ]
+    },
+    {
+      "codigo": "G4455",
+      "idioma": "griego",
+      "lema": "πώποτε",
+      "transliteracion": "pṓpote",
+      "definicion": "nunca; jamás",
+      "definicion_original": "at any time, i.e. (with negative particle) at no time",
+      "palabras_clave": [
+        "nunca",
+        "jamás"
+      ]
+    },
+    {
+      "codigo": "G4561",
+      "idioma": "griego",
+      "lema": "σάρξ",
+      "transliteracion": "sárx",
+      "definicion": "carne; naturaleza humana; cuerpo",
+      "definicion_original": "flesh (as stripped of the skin), i.e. (strictly) the meat of an animal (as food), or (by extension) the body (as opposed to the soul (or spirit), or as the symbol of what is external, or as the means of kindred), or (by implication) human nature (with its frailties (physically or morally) and passions), or (specially), a human being (as such)",
+      "palabras_clave": [
+        "carne",
+        "naturaleza humana",
+        "cuerpo"
+      ]
+    },
+    {
+      "codigo": "G4678",
+      "idioma": "griego",
+      "lema": "σοφία",
+      "transliteracion": "sophía",
+      "definicion": "sabiduría; inteligencia; prudencia",
+      "definicion_original": "wisdom (higher or lower, worldly or spiritual)",
+      "palabras_clave": [
+        "sabiduría",
+        "inteligencia",
+        "prudencia"
+      ]
+    },
+    {
+      "codigo": "G4680",
+      "idioma": "griego",
+      "lema": "σοφός",
+      "transliteracion": "sophós",
+      "definicion": "sabio; entendido; prudente",
+      "definicion_original": "wise (in a most general application)",
+      "palabras_clave": [
+        "sabio",
+        "entendido",
+        "prudente"
+      ]
+    },
+    {
+      "codigo": "G4907",
+      "idioma": "griego",
+      "lema": "σύνεσις",
+      "transliteracion": "sýnesis",
+      "definicion": "entendimiento; inteligencia; sentido",
+      "definicion_original": "a mental putting together, i.e. intelligence or (concretely) the intellect",
+      "palabras_clave": [
+        "entendimiento",
+        "inteligencia",
+        "sentido"
+      ]
+    },
+    {
+      "codigo": "G4983",
+      "idioma": "griego",
+      "lema": "σῶμα",
+      "transliteracion": "sōma",
+      "definicion": "cuerpo; organismo; comunidad",
+      "definicion_original": "the body (as a sound whole), used in a very wide application, literally or figuratively",
+      "palabras_clave": [
+        "cuerpo",
+        "organismo",
+        "comunidad"
+      ]
+    },
+    {
+      "codigo": "G4990",
+      "idioma": "griego",
+      "lema": "σωτήρ",
+      "transliteracion": "sōtḗr",
+      "definicion": "salvador; libertador",
+      "definicion_original": "a deliverer, i.e. God or Christ",
+      "palabras_clave": [
+        "salvador",
+        "libertador"
+      ]
+    },
+    {
+      "codigo": "G4991",
+      "idioma": "griego",
+      "lema": "σωτηρία",
+      "transliteracion": "sōtēría",
+      "definicion": "salvación; liberación; sanidad",
+      "definicion_original": "rescue or safety (physically or morally)",
+      "palabras_clave": [
+        "salvación",
+        "liberación",
+        "sanidad"
+      ]
+    },
+    {
+      "codigo": "G5056",
+      "idioma": "griego",
+      "lema": "τέλος",
+      "transliteracion": "télos",
+      "definicion": "fin; término; cumplimiento",
+      "definicion_original": "properly, the point aimed at as a limit, i.e. (by implication) the conclusion of an act or state (termination (literally, figuratively or indefinitely), result (immediate, ultimate or prophetic), purpose); specially, an impost or levy (as paid)",
+      "palabras_clave": [
+        "fin",
+        "término",
+        "cumplimiento"
+      ]
+    }
+  ]
+}

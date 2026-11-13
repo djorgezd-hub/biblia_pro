@@ -5,14 +5,17 @@ Aplicación de escritorio de estudio bíblico basada en la Reina-Valera 1909
 
 ## Estado
 
-Fases 0 a 3 completadas: estructura, base de datos con FTS5, importación de
-textos, ventana principal de lectura y versículo diario. El avance detallado
-está en [PROYECTO.md](PROYECTO.md).
+Fases 0 a 4 completadas: estructura, base de datos con FTS5, importación de
+textos, ventana principal de lectura, versículo diario y búsqueda en tres
+niveles (palabras, sinónimos y significado). El avance detallado está en
+[PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
 - Python 3.11 o superior
 - Rust y maturin (solo para el módulo opcional `biblia_rust`)
+- `sentence-transformers` y `numpy` para la búsqueda por significado. La
+  primera ejecución descarga el modelo multilingüe (unos 470 MB).
 
 ## Instalación
 
@@ -45,6 +48,43 @@ el registro correspondiente en la tabla `versiculo_diario`.
 La tarjeta se puede desactivar al iniciar desde **Configuración** en la barra
 lateral. La preferencia se conserva en `data/preferencias.json`. El botón
 **Versículo del día** permite abrirla en cualquier momento.
+
+## Búsqueda
+
+Pulsa **Buscar** en la barra superior o escribe en la caja de búsqueda y pulsa
+`Enter`. El panel ofrece tres modos:
+
+- **Palabras**: FTS5 con frases entre comillas y operadores `AND`, `OR` y
+  `NOT`. Ejemplos: `"en el principio"`, `Dios AND luz`, `Dios OR pastor`,
+  `Dios NOT pastor`, `temer*`, `(fe OR paz) AND consuelo`.
+- **Significado (IA)**: similitud coseno con embeddings multilingües. Devuelve
+  los 20 versículos más parecidos con su puntuación, aunque no compartan
+  palabras con la consulta. Por ejemplo, `consuelo cuando tengo miedo`
+  encuentra **Salmos 23:4**.
+- **Ambos**: combina y deduplica los resultados de los dos niveles.
+
+El nivel de palabras también expande la consulta con los temas de
+`data/sinonimos.json` y las glosas de `data/concordancia.json`. Las frases y
+los operadores se respetan.
+
+La primera búsqueda por significado descarga el modelo
+`paraphrase-multilingual-MiniLM-L12-v2` y calcula los embeddings de todos los
+versículos. La matriz se guarda en `data/embeddings.npy` y los metadatos en
+`data/embeddings.meta.json`; las siguientes ejecuciones solo cargan la caché.
+Si cambia el modelo o el texto bíblico, la caché se recalcula automáticamente.
+
+Haz clic en cualquier resultado para abrir el capítulo en la ventana principal
+y resaltar el versículo.
+
+## Pruebas
+
+```bash
+python -m pytest -q
+```
+
+Las pruebas cubren FTS con palabras y frases, operadores, expansión de
+sinónimos, orden por similitud, reutilización de la caché y el caso semántico
+`consuelo cuando tengo miedo` → `Salmos 23:4`.
 
 ## Configuración
 

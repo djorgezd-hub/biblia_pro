@@ -21,6 +21,135 @@ mapas, una mascota animada y escenas tridimensionales.
 
 La versión base es la **Reina-Valera 1909**, de dominio público.
 
+## Búsqueda en tres niveles
+
+La búsqueda se abre con el botón **Buscar** de la barra superior o pulsando
+`Enter` en la caja de búsqueda. El panel permite elegir entre tres modos.
+
+### Nivel 1: palabras (FTS5)
+
+`core/busqueda.py` traduce la consulta a la sintaxis de FTS5:
+
+| Ejemplo | Significado |
+| --- | --- |
+| `principio` | Versículos que contienen la palabra |
+| `"en el principio"` | Frase exacta, en ese orden |
+| `Dios AND luz` | Ambas palabras presentes |
+| `Dios OR pastor` | Cualquiera de las dos |
+| `Dios NOT pastor` | `Dios` sin `pastor` |
+| `temer*` | Prefijo: `temer`, `temeré`, `temeroso`… |
+| `(fe OR paz) AND consuelo` | Agrupación con paréntesis |
+
+La tabla `versiculos_fts` usa `unicode61 remove_diacritics 2`, por lo que las
+tildes no afectan a la búsqueda. `Database.buscar` se mantiene compatible con
+las pruebas anteriores; el parser nuevo vive en `ServicioBusqueda`.
+
+### Nivel 2: sinónimos y concordancia
+
+- `data/sinonimos.json` contiene ocho temas: **miedo, consuelo, fe, perdón,
+  esperanza, paz, gozo y sabiduría**, cada uno con palabras relacionadas y
+  referencias de ejemplo.
+- `data/concordancia.json` contiene **200 entradas** de la concordancia de
+  Strong (100 hebreas y 100 griegas), con lema, transliteración, glosa en
+  español y palabras clave.
+- `core/expansion.py` detecta los temas presentes en la consulta y sustituye
+  cada palabra por un grupo `(palabra OR sinónimo1* OR sinónimo2*)`. Los
+  sinónimos se emiten como prefijos porque FTS5 no aplica *stemming*.
+- La expansión **no toca** las frases entre comillas ni los operadores. Una
+  consulta como `"santo temor" AND paz` conserva la frase literal.
+- La concordancia también aporta palabras relacionadas cuando una glosa
+  coincide con la consulta.
+
+Ejemplo real: `consuelo cuando tengo miedo` se expande a grupos de sinónimos
+(`consuelo`, `aliento`, `temor`, `temer`, …) y ya en el nivel 2 encuentra
+**Salmos 23:4** aunque el versículo no comparta las palabras originales.
+
+### Nivel 3: significado con IA
+
+`ai/embeddings.py` usa `sentence-transformers` con el modelo
+`paraphrase-multilingual-MiniLM-L12-v2`:
+
+1. La primera búsqueda semántica calcula los embeddings de todos los
+   versículos y los guarda en `data/embeddings.npy`.
+2. Los metadatos (`modelo`, dimensión, cantidad, huella del texto e ids) se
+   guardan en `data/embeddings.meta.json`.
+3. Las siguientes ejecuciones cargan la matriz si el modelo y el texto
+   bíblico no cambiaron.
+4. La consulta se codifica con el mismo modelo y se compara por similitud
+   coseno. Se devuelven los **20 resultados** más parecidos con su puntuación.
+5. El cálculo se ejecuta en un hilo aparte y el panel muestra una barra de
+   progreso.
+
+La primera ejecución necesita descargar el modelo (unos 470 MB) y puede
+tardar varios minutos. El modelo queda en `.cache/modelos/`, que está
+ignorado por Git.
+
+#### Referencia para el futuro módulo Rust
+
+La implementación NumPy es la referencia. Para que `biblia_rust` produzca
+exactamente los mismos resultados debe replicar este orden:
+
+1. Codificar los textos y la consulta con el mismo modelo y tokenizador.
+2. Convertir a `float32`.
+3. Normalizar cada fila con la norma L2.
+4. Calcular el producto punto matriz-vector.
+5. Ordenar por similitud descendente y desempatar por `versiculo_id`
+   ascendente.
+6. Aplicar el mismo límite (20 por defecto).
+
+Las funciones `normalizar_filas`, `similitud_coseno` e
+`indices_mas_similares` de `ai/embeddings.py` documentan cada paso.
+
+### Interfaz
+
+`ui/panel_busqueda.py` es una ventana `CTkToplevel` con:
+
+- caja de texto y selector **Palabras / Significado (IA) / Ambos**;
+- resultados clicables con referencia, texto resaltado y puntuación;
+- barra de progreso durante el cálculo de embeddings;
+- hilo de trabajo independiente y cola hacia el hilo de Tk.
+
+Al hacer clic en un resultado se abre el capítulo en la ventana principal y se
+resalta el versículo.
+
+## Cómo ampliar la concordancia
+
+`data/concordancia.json` es un JSON con esta forma:
+
+```json
+{
+  "version": "Strong's Exhaustive Concordance (1890), selección",
+  "total": 200,
+  "entradas": [
+    {
+      "codigo": "H430",
+      "idioma": "hebreo",
+      "lema": "אֱלֹהִים",
+      "transliteracion": "ʼĕlôhîym",
+      "definicion": "Dios; elohim; plenitud de poder",
+      "definicion_original": "gods in the ordinary sense; ...",
+      "palabras_clave": ["Dios", "elohim", "plenitud", "poder"]
+    }
+  ]
+}
+```
+
+Para ampliarla:
+
+1. Añade objetos al arreglo `entradas`. El campo `codigo` debe ser único
+   (`H` para hebreo, `G` para griego).
+2. Escribe en `palabras_clave` términos **en español** que aparezcan en el
+   texto bíblico; son los que `core/expansion.py` indexa. Evita frases largas:
+   el índice separa las palabras automáticamente.
+3. Actualiza `total` al número de entradas.
+4. Ejecuta las pruebas: `python -m pytest -q`.
+
+La selección actual de 200 entradas se generó a partir de la concordancia de
+Strong (1890, dominio público). Para disponer de la obra completa puede
+usarse el JSON de Open Scriptures (`openscriptures/strongs`, CC-BY-SA) y
+convertir sus campos `lemma`, `xlit`, `strongs_def` y `kjv_def` al formato
+anterior. Las glosas en español de esta selección son una adaptación propia.
+
 ## Reglas de código
 
 - Docstrings y anotaciones de tipo (*type hints*) en español.
@@ -61,7 +190,7 @@ biblia_pro/
 | 1 | Capa de datos: esquema SQLite, FTS5 e importación de la RV1909 | [x] |
 | 2 | Interfaz base: ventana principal, tema y navegación entre paneles | [x] |
 | 3 | Lectura bíblica: libros, capítulos, versículos, marcadores y versículo diario | [x] |
-| 4 | Búsqueda: FTS5, sinónimos y concordancia | [ ] |
+| 4 | Búsqueda: FTS5, sinónimos y concordancia | [x] |
 | 5 | Plan de lectura | [ ] |
 | 6 | Asistente con IA (Anthropic) y embeddings locales | [ ] |
 | 7 | Mapas bíblicos interactivos | [ ] |
