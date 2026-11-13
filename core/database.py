@@ -101,6 +101,14 @@ CREATE TABLE IF NOT EXISTS versiculo_diario (
 
 CREATE INDEX IF NOT EXISTS idx_versiculo_diario_versiculo
     ON versiculo_diario (versiculo_id);
+
+CREATE TABLE IF NOT EXISTS cache_asistente (
+    clave TEXT PRIMARY KEY,
+    tipo TEXT NOT NULL,
+    referencia TEXT NOT NULL DEFAULT '',
+    contenido TEXT NOT NULL,
+    fecha TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
 """
 
 

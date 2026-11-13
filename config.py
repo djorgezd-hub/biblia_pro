@@ -111,6 +111,11 @@ ANTHROPIC_API_KEY: Final[str | None] = os.environ.get("ANTHROPIC_API_KEY")
 ANTHROPIC_MODELO: Final[str] = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5")
 ANTHROPIC_MAX_TOKENS: Final[int] = 2048
 ANTHROPIC_URL_API: Final[str] = "https://api.anthropic.com/v1/messages"
+ANTHROPIC_VERSION_API: Final[str] = "2023-06-01"
+ANTHROPIC_TIMEOUT: Final[float] = float(
+    os.environ.get("ANTHROPIC_TIMEOUT", "30")
+)
+ASISTENTE_MAX_PALABRAS: Final[int] = 300
 
 # ---------------------------------------------------------------------------
 # Registro de eventos

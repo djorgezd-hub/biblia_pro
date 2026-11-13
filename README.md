@@ -10,8 +10,9 @@ textos, ventana principal de lectura, versículo diario y búsqueda en tres
 niveles (palabras, sinónimos y significado). El módulo nativo opcional
 `biblia_rust` para la búsqueda vectorial ya está implementado y probado, y las
 herramientas de estudio (notas, marcadores, referencias cruzadas, concordancia
-y comparación de traducciones) están operativas. El avance detallado está en
-[PROYECTO.md](PROYECTO.md).
+y comparación de traducciones) están operativas. El asistente bíblico con la
+API de Claude ya está integrado y se desactiva con un aviso claro cuando falta
+la clave. El avance detallado está en [PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -76,6 +77,31 @@ oculta al cambiar de capítulo y tiene cinco pestañas:
 Las notas y los marcadores se guardan en SQLite. La lógica está en
 `core/estudio.py` y `core/traducciones.py`, separada de la interfaz para poder
 probarla sin Tk.
+
+## Asistente bíblico (Claude)
+
+El botón **🤖 Asistente bíblico** de la barra lateral abre un chat sobre el
+versículo seleccionado. Ofrece tres acciones:
+
+- **Explicar pasaje**: contexto histórico, significado y aplicación, con un
+  máximo de 300 palabras.
+- **Temas relacionados**: temas y palabras clave en formato JSON validado.
+- **Preguntas**: respuestas breves usando el pasaje como contexto.
+
+Cada respuesta incluye un aviso que recuerda que es una ayuda de estudio y que
+debe contrastarse con la Biblia y con comentarios confiables. Las llamadas se
+ejecutan en un hilo secundario, con indicador de carga, y la ventana nunca
+cierra la aplicación ante un error.
+
+La clave se lee de `ANTHROPIC_API_KEY`. Si falta, el panel muestra un mensaje
+claro y desactiva sus controles, pero la aplicación sigue funcionando. También
+se informan sin bloquear la app los casos de falta de conexión, clave inválida,
+límite de uso y tiempo de espera.
+
+Las explicaciones se guardan en la tabla `cache_asistente` de SQLite. Al volver
+a pedir el mismo pasaje se reutiliza la respuesta y no se repite la llamada a la
+API. La lógica está en `ai/asistente.py` y la interfaz en
+`ui/panel_asistente.py`.
 
 ## Búsqueda
 
@@ -146,7 +172,9 @@ sinónimos, orden por similitud, reutilización de la caché, el caso semántico
 `consuelo cuando tengo miedo` → `Salmos 23:4`, la paridad entre el motor Rust y
 la referencia NumPy, y las herramientas de estudio: guardar y editar notas,
 marcar y desmarcar, exportar a texto y Markdown, referencias cruzadas en ambos
-sentidos, concordancia y comparación de traducciones.
+sentidos, concordancia y comparación de traducciones. El asistente se prueba
+con una sesión HTTP simulada: sin llamadas reales, cubre la caché, el JSON
+inválido y los errores de red, clave y límite de uso.
 
 ## Configuración
 

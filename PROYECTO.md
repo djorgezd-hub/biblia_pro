@@ -157,6 +157,44 @@ o referencia y exportación a `.txt` o `.md`.
 mientras solo exista la RV1909, la segunda columna indica que falta añadir otra
 traducción.
 
+## Asistente bíblico con Claude
+
+`ai/asistente.py` implementa `AsistenteBiblico`, un cliente de
+`https://api.anthropic.com/v1/messages` basado en `requests`:
+
+- **`explicar_pasaje(referencia, texto)`**: pide contexto histórico,
+  significado y aplicación, limita la explicación a 300 palabras y añade el
+  aviso de estudio.
+- **`sugerir_temas(texto)`**: pide un objeto JSON con `temas` y `palabras`.
+  `extraer_json` admite cercas de código y `validar_sugerencia` comprueba que
+  ambas listas existan y no estén vacías; si el JSON no es válido se lanza
+  `ErrorRespuestaInvalida`, que la interfaz muestra sin cerrar la app.
+- **`responder_pregunta(pregunta, contexto)`**: responde usando el pasaje como
+  contexto principal.
+
+La clave se lee de `ANTHROPIC_API_KEY` en el momento de crear el asistente. Si
+falta, `disponible` es `False` y `mensaje_disponibilidad` explica cómo
+configurarla. Los errores HTTP 401, 403, 429, 5xx, los tiempos de espera y la
+falta de conexión se traducen a mensajes claros mediante `ErrorAsistente`.
+
+Las explicaciones se guardan en la tabla `cache_asistente` (clave, tipo,
+referencia, contenido y fecha). La clave combina la referencia normalizada y una
+huella SHA-256 del texto, de modo que el mismo pasaje no vuelve a llamar a la
+API. La caché se puede abrir con una conexión propia por operación
+(`ruta_base_datos`) para usarla desde el hilo secundario de la interfaz.
+
+`ui/panel_asistente.py` es un `CTkToplevel` con:
+
+- botones **Explicar pasaje** y **Temas relacionados**;
+- caja de preguntas y botón **Enviar**;
+- indicador de carga y estado;
+- chat desplazable con etiquetas de usuario, asistente y avisos;
+- aviso permanente de ayuda de estudio y desactivación clara si falta la clave.
+
+Todo el trabajo de red se ejecuta en un `ThreadPoolExecutor` y los resultados
+llegan al hilo de Tk por una cola. Las pruebas inyectan una sesión HTTP simulada
+y no realizan llamadas reales.
+
 ## Cómo ampliar la concordancia
 
 `data/concordancia.json` es un JSON con esta forma:
@@ -216,7 +254,7 @@ biblia_pro/
 ├── core/          # lógica: base de datos, navegación, versículo diario y estudio
 ├── data/          # SQLite, textos fuente, JSON de sinónimos, concordancia, referencias y versículos diarios
 ├── ui/            # ventanas, paneles y componentes
-├── ai/            # embeddings y asistente con API
+├── ai/            # embeddings y asistente con la API de Claude
 ├── mapas/         # datos y vista de mapas
 ├── mascota/       # personaje animado 2D
 ├── escenas3d/     # launcher pywebview y archivos web
@@ -252,3 +290,7 @@ biblia_pro/
 > Las herramientas de estudio se desarrollaron como «Fase 6» del plan
 > solicitado y complementan este roadmap: notas, marcadores, referencias
 > cruzadas, concordancia y comparación de traducciones ya están operativas.
+>
+> El asistente con la API de Claude se desarrolló como «Fase 7» del plan
+> solicitado; en este roadmap corresponde a la fase 6. Incluye caché en SQLite,
+> manejo de errores sin cerrar la aplicación y pruebas con la API simulada.

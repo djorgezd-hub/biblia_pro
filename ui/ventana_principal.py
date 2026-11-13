@@ -30,6 +30,7 @@ from core.versiculo_diario import (
 )
 from ui.componentes import BotonSecundario
 from ui.configuracion import VentanaConfiguracion
+from ui.panel_asistente import PanelAsistente
 from ui.panel_busqueda import PanelBusqueda
 from ui.panel_estudio import PanelEstudio
 from ui.tarjeta_diaria import TarjetaDiaria
@@ -97,6 +98,8 @@ class VentanaPrincipal(ctk.CTk):
         self._ventana_configuracion: VentanaConfiguracion | None = None
         self._panel_busqueda: PanelBusqueda | None = None
         self._panel_estudio: PanelEstudio | None = None
+        self._panel_asistente: PanelAsistente | None = None
+        self._versiculo_seleccionado: sqlite3.Row | None = None
         self._versiculo_pendiente: int | None = None
         self._id_aviso: str | None = None
 
@@ -262,6 +265,13 @@ class VentanaPrincipal(ctk.CTk):
             height=34,
             command=self._abrir_estudio_capitulo,
         ).grid(row=2, column=0, sticky="ew", pady=(6, 0))
+
+        BotonSecundario(
+            pie,
+            text="🤖  Asistente bíblico",
+            height=34,
+            command=self._abrir_asistente,
+        ).grid(row=3, column=0, sticky="ew", pady=(6, 0))
 
     def _construir_barra_superior(self) -> None:
         """Crea el selector de capítulo, la navegación y la búsqueda."""
@@ -679,6 +689,7 @@ class VentanaPrincipal(ctk.CTk):
         referencia = navegacion.limitar_referencia(libro_id, capitulo)
         self._libro_actual = referencia.libro_id
         self._capitulo_actual = referencia.capitulo
+        self._versiculo_seleccionado = None
         if self._panel_estudio is not None:
             self._panel_estudio.ocultar()
         self._actualizar_controles()
@@ -770,6 +781,7 @@ class VentanaPrincipal(ctk.CTk):
 
     def _mostrar_panel_estudio(self, fila: sqlite3.Row) -> None:
         """Muestra el panel lateral con el versículo seleccionado."""
+        self._versiculo_seleccionado = fila
         if (
             self._panel_estudio is None
             or not self._panel_estudio.winfo_exists()
@@ -792,6 +804,37 @@ class VentanaPrincipal(ctk.CTk):
             )
             return
         self._mostrar_panel_estudio(self._versiculos_actuales[0])
+
+    def _abrir_asistente(self) -> None:
+        """Abre el asistente con el versículo seleccionado o el primero."""
+        if not self._versiculos_actuales:
+            self._mostrar_aviso(
+                "El capítulo todavía no tiene versículos", error=True
+            )
+            return
+
+        fila = self._versiculo_seleccionado
+        if fila is None or all(
+            int(actual["id"]) != int(fila["id"])
+            for actual in self._versiculos_actuales
+        ):
+            fila = self._versiculos_actuales[0]
+
+        referencia = (
+            f"{fila['libro']} {int(fila['capitulo'])}:"
+            f"{int(fila['numero'])}"
+        )
+        if (
+            self._panel_asistente is None
+            or not self._panel_asistente.winfo_exists()
+        ):
+            self._panel_asistente = PanelAsistente(
+                self,
+                self._ruta_bd,
+                referencia,
+                str(fila["texto"]),
+            )
+        self._panel_asistente.mostrar(referencia, str(fila["texto"]))
 
     def _rueda_raton(self, evento: tk.Event[Any]) -> str:
         """Desplaza el texto con incrementos suaves."""
@@ -1052,6 +1095,10 @@ class VentanaPrincipal(ctk.CTk):
         if self._panel_estudio is not None:
             self._panel_estudio.destroy()
             self._panel_estudio = None
+
+        if self._panel_asistente is not None:
+            self._panel_asistente.cerrar()
+            self._panel_asistente = None
 
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         self.destroy()

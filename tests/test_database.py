@@ -46,6 +46,7 @@ def test_creacion_de_tablas_y_disparadores(base_datos: Database) -> None:
         "marcadores",
         "historial_lectura",
         "versiculo_diario",
+        "cache_asistente",
     }
     assert esperadas <= tablas
 
