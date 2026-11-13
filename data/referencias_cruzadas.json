@@ -1,0 +1,948 @@
+{
+  "version": "1.0",
+  "descripcion": "Relaciones entre pasajes bíblicos para el panel de estudio. Las referencias se muestran en ambos sentidos.",
+  "fuente": "Elaboración propia a partir de temas y citas de la RV1909.",
+  "total": 188,
+  "relaciones": [
+    {
+      "origen": "Génesis 3:15",
+      "destino": "Apocalipsis 12:9",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 1:1",
+      "destino": "Juan 1:1",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 1:1",
+      "destino": "Hebreos 11:3",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 1:1",
+      "destino": "Apocalipsis 4:11",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 1:3",
+      "destino": "2 Corintios 4:6",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 1:26",
+      "destino": "Colosenses 1:16",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 1:27",
+      "destino": "Mateo 19:4",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 2:7",
+      "destino": "1 Corintios 15:45",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 2:24",
+      "destino": "Efesios 5:31",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 3:19",
+      "destino": "Romanos 5:12",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 6:8",
+      "destino": "Hebreos 11:7",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 12:3",
+      "destino": "Gálatas 3:8",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 15:6",
+      "destino": "Romanos 4:3",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 15:6",
+      "destino": "Santiago 2:23",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 22:18",
+      "destino": "Gálatas 3:16",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 28:12",
+      "destino": "Juan 1:51",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Génesis 50:20",
+      "destino": "Romanos 8:28",
+      "tema": "Creación y pacto"
+    },
+    {
+      "origen": "Éxodo 3:14",
+      "destino": "Juan 8:58",
+      "tema": "Liberación y ley"
+    },
+    {
+      "origen": "Éxodo 3:14",
+      "destino": "Hebreos 13:8",
+      "tema": "Liberación y ley"
+    },
+    {
+      "origen": "Éxodo 12:13",
+      "destino": "1 Corintios 5:7",
+      "tema": "Liberación y ley"
+    },
+    {
+      "origen": "Éxodo 20:3",
+      "destino": "Mateo 4:10",
+      "tema": "Liberación y ley"
+    },
+    {
+      "origen": "Éxodo 20:12",
+      "destino": "Efesios 6:2",
+      "tema": "Liberación y ley"
+    },
+    {
+      "origen": "Éxodo 33:18",
+      "destino": "2 Corintios 3:18",
+      "tema": "Liberación y ley"
+    },
+    {
+      "origen": "Levítico 19:18",
+      "destino": "Mateo 22:39",
+      "tema": "Santidad y sacrificio"
+    },
+    {
+      "origen": "Levítico 19:18",
+      "destino": "Romanos 13:9",
+      "tema": "Santidad y sacrificio"
+    },
+    {
+      "origen": "Levítico 19:18",
+      "destino": "Gálatas 5:14",
+      "tema": "Santidad y sacrificio"
+    },
+    {
+      "origen": "Números 21:9",
+      "destino": "Juan 3:14",
+      "tema": "Peregrinación y fe"
+    },
+    {
+      "origen": "Deuteronomio 6:5",
+      "destino": "Mateo 22:37",
+      "tema": "Pacto y obediencia"
+    },
+    {
+      "origen": "Deuteronomio 6:5",
+      "destino": "Marcos 12:30",
+      "tema": "Pacto y obediencia"
+    },
+    {
+      "origen": "Deuteronomio 8:3",
+      "destino": "Mateo 4:4",
+      "tema": "Pacto y obediencia"
+    },
+    {
+      "origen": "Deuteronomio 18:15",
+      "destino": "Hechos 3:22",
+      "tema": "Pacto y obediencia"
+    },
+    {
+      "origen": "Deuteronomio 30:19",
+      "destino": "Romanos 6:23",
+      "tema": "Pacto y obediencia"
+    },
+    {
+      "origen": "Josué 1:8",
+      "destino": "Salmos 1:2",
+      "tema": "Conquista y fidelidad"
+    },
+    {
+      "origen": "Josué 24:15",
+      "destino": "Mateo 6:24",
+      "tema": "Conquista y fidelidad"
+    },
+    {
+      "origen": "1 Samuel 16:7",
+      "destino": "1 Pedro 3:4",
+      "tema": "Reino y corazón"
+    },
+    {
+      "origen": "2 Samuel 7:12",
+      "destino": "Lucas 1:32",
+      "tema": "Reino y promesa"
+    },
+    {
+      "origen": "1 Reyes 8:27",
+      "destino": "Hechos 7:48",
+      "tema": "Templo y fidelidad"
+    },
+    {
+      "origen": "1 Reyes 18:21",
+      "destino": "Santiago 1:8",
+      "tema": "Templo y fidelidad"
+    },
+    {
+      "origen": "2 Reyes 17:13",
+      "destino": "Lucas 24:27",
+      "tema": "Exilio y llamado"
+    },
+    {
+      "origen": "1 Crónicas 16:11",
+      "destino": "Salmos 105:4",
+      "tema": "Alabanza y memoria"
+    },
+    {
+      "origen": "2 Crónicas 7:14",
+      "destino": "1 Juan 1:9",
+      "tema": "Humildad y restauración"
+    },
+    {
+      "origen": "Nehemías 8:10",
+      "destino": "Filipenses 4:4",
+      "tema": "Restauración"
+    },
+    {
+      "origen": "Job 19:25",
+      "destino": "Juan 5:28",
+      "tema": "Sufrimiento y esperanza"
+    },
+    {
+      "origen": "Salmos 1:1",
+      "destino": "Romanos 12:2",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 2:7",
+      "destino": "Hebreos 1:5",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 8:4",
+      "destino": "Hebreos 2:6",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 16:10",
+      "destino": "Hechos 2:27",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 19:1",
+      "destino": "Romanos 1:20",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 22:1",
+      "destino": "Mateo 27:46",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 22:18",
+      "destino": "Juan 19:24",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 23:1",
+      "destino": "Juan 10:11",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 23:1",
+      "destino": "1 Pedro 2:25",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 23:4",
+      "destino": "Isaías 43:2",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 23:4",
+      "destino": "2 Corintios 1:3",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 24:1",
+      "destino": "1 Corintios 10:26",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 27:1",
+      "destino": "Romanos 8:31",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 32:1",
+      "destino": "Romanos 4:7",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 34:8",
+      "destino": "1 Pedro 2:3",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 37:4",
+      "destino": "Mateo 6:33",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 40:7",
+      "destino": "Hebreos 10:7",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 46:10",
+      "destino": "Marcos 4:39",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 51:10",
+      "destino": "Ezequiel 36:26",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 68:18",
+      "destino": "Efesios 4:8",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 69:21",
+      "destino": "Juan 19:29",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 78:2",
+      "destino": "Mateo 13:35",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 90:12",
+      "destino": "Efesios 5:15",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 91:1",
+      "destino": "Lucas 1:35",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 95:7",
+      "destino": "Hebreos 3:7",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 110:1",
+      "destino": "Mateo 22:44",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 110:1",
+      "destino": "Hechos 2:34",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 118:22",
+      "destino": "Mateo 21:42",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 118:22",
+      "destino": "1 Pedro 2:7",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 118:26",
+      "destino": "Juan 12:13",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 119:105",
+      "destino": "Proverbios 6:23",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 130:8",
+      "destino": "Mateo 1:21",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Salmos 145:18",
+      "destino": "Santiago 4:8",
+      "tema": "Alabanza y confianza"
+    },
+    {
+      "origen": "Proverbios 1:7",
+      "destino": "Salmos 111:10",
+      "tema": "Sabiduría"
+    },
+    {
+      "origen": "Proverbios 3:5",
+      "destino": "Jeremías 17:7",
+      "tema": "Sabiduría"
+    },
+    {
+      "origen": "Proverbios 11:2",
+      "destino": "Santiago 4:6",
+      "tema": "Sabiduría"
+    },
+    {
+      "origen": "Proverbios 16:18",
+      "destino": "Daniel 4:30",
+      "tema": "Sabiduría"
+    },
+    {
+      "origen": "Proverbios 18:10",
+      "destino": "Salmos 61:3",
+      "tema": "Sabiduría"
+    },
+    {
+      "origen": "Proverbios 22:6",
+      "destino": "Efesios 6:4",
+      "tema": "Sabiduría"
+    },
+    {
+      "origen": "Proverbios 31:30",
+      "destino": "1 Pedro 3:3",
+      "tema": "Sabiduría"
+    },
+    {
+      "origen": "Eclesiastés 3:1",
+      "destino": "Efesios 5:16",
+      "tema": "Sentido de la vida"
+    },
+    {
+      "origen": "Eclesiastés 12:13",
+      "destino": "Miqueas 6:8",
+      "tema": "Sentido de la vida"
+    },
+    {
+      "origen": "Isaías 1:18",
+      "destino": "Salmos 51:7",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 6:8",
+      "destino": "Romanos 10:14",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 7:14",
+      "destino": "Mateo 1:23",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 9:6",
+      "destino": "Lucas 2:11",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 11:1",
+      "destino": "Romanos 15:12",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 25:8",
+      "destino": "1 Corintios 15:54",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 25:8",
+      "destino": "Apocalipsis 21:4",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 26:3",
+      "destino": "Filipenses 4:7",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 40:3",
+      "destino": "Mateo 3:3",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 40:8",
+      "destino": "1 Pedro 1:25",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 40:31",
+      "destino": "Salmos 27:14",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 41:10",
+      "destino": "Hebreos 13:5",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 43:2",
+      "destino": "Daniel 3:25",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 53:3",
+      "destino": "Juan 1:11",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 53:5",
+      "destino": "1 Pedro 2:24",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 53:7",
+      "destino": "Juan 1:29",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 53:12",
+      "destino": "Lucas 22:37",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 55:1",
+      "destino": "Juan 4:14",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 55:11",
+      "destino": "Hebreos 4:12",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 60:1",
+      "destino": "Efesios 5:14",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Isaías 61:1",
+      "destino": "Lucas 4:18",
+      "tema": "Profecía y consuelo"
+    },
+    {
+      "origen": "Jeremías 1:5",
+      "destino": "Salmos 139:13",
+      "tema": "Pacto nuevo"
+    },
+    {
+      "origen": "Jeremías 29:11",
+      "destino": "Romanos 8:28",
+      "tema": "Pacto nuevo"
+    },
+    {
+      "origen": "Jeremías 31:31",
+      "destino": "Hebreos 8:8",
+      "tema": "Pacto nuevo"
+    },
+    {
+      "origen": "Jeremías 31:33",
+      "destino": "Hebreos 10:16",
+      "tema": "Pacto nuevo"
+    },
+    {
+      "origen": "Ezequiel 36:26",
+      "destino": "2 Corintios 5:17",
+      "tema": "Nueva creación"
+    },
+    {
+      "origen": "Daniel 2:44",
+      "destino": "Apocalipsis 11:15",
+      "tema": "Reino de Dios"
+    },
+    {
+      "origen": "Daniel 7:13",
+      "destino": "Mateo 26:64",
+      "tema": "Reino de Dios"
+    },
+    {
+      "origen": "Daniel 12:2",
+      "destino": "Juan 5:28",
+      "tema": "Reino de Dios"
+    },
+    {
+      "origen": "Oseas 6:6",
+      "destino": "Mateo 9:13",
+      "tema": "Amor fiel"
+    },
+    {
+      "origen": "Joel 2:28",
+      "destino": "Hechos 2:17",
+      "tema": "Espíritu y restauración"
+    },
+    {
+      "origen": "Miqueas 6:8",
+      "destino": "Deuteronomio 10:12",
+      "tema": "Justicia y humildad"
+    },
+    {
+      "origen": "Habacuc 2:4",
+      "destino": "Romanos 1:17",
+      "tema": "Fe y justicia"
+    },
+    {
+      "origen": "Zacarías 9:9",
+      "destino": "Mateo 21:5",
+      "tema": "Mesías y restauración"
+    },
+    {
+      "origen": "Malaquías 3:1",
+      "destino": "Mateo 11:10",
+      "tema": "Pacto y mensajero"
+    },
+    {
+      "origen": "Mateo 1:21",
+      "destino": "Hechos 4:12",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 2:6",
+      "destino": "Miqueas 5:2",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 3:17",
+      "destino": "Juan 1:34",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 5:3",
+      "destino": "Isaías 66:2",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 5:14",
+      "destino": "Juan 8:12",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 5:17",
+      "destino": "Romanos 3:31",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 6:9",
+      "destino": "Lucas 11:2",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 6:33",
+      "destino": "Filipenses 4:19",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 7:7",
+      "destino": "Santiago 1:5",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 11:28",
+      "destino": "Hebreos 4:9",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 16:16",
+      "destino": "Juan 6:69",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 24:35",
+      "destino": "Isaías 40:8",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Mateo 28:19",
+      "destino": "Hechos 1:8",
+      "tema": "Reino y cumplimiento"
+    },
+    {
+      "origen": "Marcos 10:45",
+      "destino": "1 Timoteo 2:6",
+      "tema": "Servicio y cruz"
+    },
+    {
+      "origen": "Lucas 24:27",
+      "destino": "Hechos 3:22",
+      "tema": "Salvación y misericordia"
+    },
+    {
+      "origen": "Juan 1:1",
+      "destino": "1 Juan 1:1",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 1:14",
+      "destino": "Hebreos 1:3",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 3:16",
+      "destino": "Romanos 5:8",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 3:16",
+      "destino": "1 Juan 4:9",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 3:36",
+      "destino": "1 Juan 5:12",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 5:24",
+      "destino": "Romanos 8:1",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 6:35",
+      "destino": "Isaías 55:1",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 8:12",
+      "destino": "Isaías 60:1",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 8:32",
+      "destino": "Gálatas 5:1",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 10:11",
+      "destino": "Ezequiel 34:11",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 11:25",
+      "destino": "1 Corintios 15:20",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 14:6",
+      "destino": "Hechos 4:12",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 14:27",
+      "destino": "Isaías 26:3",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Juan 15:5",
+      "destino": "Gálatas 2:20",
+      "tema": "Vida y luz"
+    },
+    {
+      "origen": "Hechos 1:8",
+      "destino": "Marcos 16:15",
+      "tema": "Espíritu e iglesia"
+    },
+    {
+      "origen": "Hechos 2:21",
+      "destino": "Romanos 10:13",
+      "tema": "Espíritu e iglesia"
+    },
+    {
+      "origen": "Hechos 16:31",
+      "destino": "Romanos 10:9",
+      "tema": "Espíritu e iglesia"
+    },
+    {
+      "origen": "Romanos 1:16",
+      "destino": "1 Corintios 1:18",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 1:17",
+      "destino": "Gálatas 3:11",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 3:23",
+      "destino": "1 Juan 1:8",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 5:8",
+      "destino": "1 Juan 4:10",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 6:23",
+      "destino": "Juan 3:16",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 8:1",
+      "destino": "Gálatas 5:1",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 8:38",
+      "destino": "Juan 10:28",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 10:9",
+      "destino": "Mateo 10:32",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "Romanos 12:2",
+      "destino": "Efesios 4:23",
+      "tema": "Justicia por la fe"
+    },
+    {
+      "origen": "1 Corintios 10:13",
+      "destino": "Hebreos 4:15",
+      "tema": "Cruz y comunidad"
+    },
+    {
+      "origen": "1 Corintios 13:4",
+      "destino": "Gálatas 5:22",
+      "tema": "Cruz y comunidad"
+    },
+    {
+      "origen": "1 Corintios 15:3",
+      "destino": "Isaías 53:5",
+      "tema": "Cruz y comunidad"
+    },
+    {
+      "origen": "1 Corintios 15:55",
+      "destino": "Oseas 13:14",
+      "tema": "Cruz y comunidad"
+    },
+    {
+      "origen": "2 Corintios 5:17",
+      "destino": "Gálatas 6:15",
+      "tema": "Consuelo y ministerio"
+    },
+    {
+      "origen": "2 Corintios 12:9",
+      "destino": "Filipenses 4:13",
+      "tema": "Consuelo y ministerio"
+    },
+    {
+      "origen": "Gálatas 2:20",
+      "destino": "Colosenses 3:3",
+      "tema": "Libertad en Cristo"
+    },
+    {
+      "origen": "Gálatas 5:22",
+      "destino": "Efesios 5:9",
+      "tema": "Libertad en Cristo"
+    },
+    {
+      "origen": "Efesios 2:8",
+      "destino": "Tito 3:5",
+      "tema": "Unidad y gracia"
+    },
+    {
+      "origen": "Efesios 6:11",
+      "destino": "1 Pedro 5:8",
+      "tema": "Unidad y gracia"
+    },
+    {
+      "origen": "Filipenses 2:5",
+      "destino": "1 Pedro 2:21",
+      "tema": "Gozo y humildad"
+    },
+    {
+      "origen": "Filipenses 4:6",
+      "destino": "1 Pedro 5:7",
+      "tema": "Gozo y humildad"
+    },
+    {
+      "origen": "Filipenses 4:13",
+      "destino": "Isaías 40:31",
+      "tema": "Gozo y humildad"
+    },
+    {
+      "origen": "Colosenses 3:16",
+      "destino": "Efesios 5:19",
+      "tema": "Supremacía de Cristo"
+    },
+    {
+      "origen": "1 Tesalonicenses 5:17",
+      "destino": "Lucas 18:1",
+      "tema": "Esperanza y oración"
+    },
+    {
+      "origen": "2 Timoteo 3:16",
+      "destino": "Hebreos 4:12",
+      "tema": "Palabra y fidelidad"
+    },
+    {
+      "origen": "Hebreos 4:12",
+      "destino": "Jeremías 23:29",
+      "tema": "Nuevo pacto"
+    },
+    {
+      "origen": "Hebreos 11:1",
+      "destino": "2 Corintios 4:18",
+      "tema": "Nuevo pacto"
+    },
+    {
+      "origen": "Hebreos 12:2",
+      "destino": "Filipenses 2:8",
+      "tema": "Nuevo pacto"
+    },
+    {
+      "origen": "Santiago 1:5",
+      "destino": "Proverbios 2:6",
+      "tema": "Fe en acción"
+    },
+    {
+      "origen": "Santiago 4:7",
+      "destino": "1 Pedro 5:8",
+      "tema": "Fe en acción"
+    },
+    {
+      "origen": "1 Pedro 5:7",
+      "destino": "Salmos 55:22",
+      "tema": "Esperanza en el sufrimiento"
+    },
+    {
+      "origen": "1 Juan 1:9",
+      "destino": "Salmos 32:5",
+      "tema": "Amor y comunión"
+    },
+    {
+      "origen": "1 Juan 4:8",
+      "destino": "Romanos 5:8",
+      "tema": "Amor y comunión"
+    },
+    {
+      "origen": "Apocalipsis 1:8",
+      "destino": "Éxodo 3:14",
+      "tema": "Esperanza y consumación"
+    },
+    {
+      "origen": "Apocalipsis 3:20",
+      "destino": "Juan 14:23",
+      "tema": "Esperanza y consumación"
+    },
+    {
+      "origen": "Apocalipsis 22:13",
+      "destino": "Isaías 44:6",
+      "tema": "Esperanza y consumación"
+    }
+  ]
+}

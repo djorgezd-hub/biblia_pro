@@ -31,6 +31,7 @@ from core.versiculo_diario import (
 from ui.componentes import BotonSecundario
 from ui.configuracion import VentanaConfiguracion
 from ui.panel_busqueda import PanelBusqueda
+from ui.panel_estudio import PanelEstudio
 from ui.tarjeta_diaria import TarjetaDiaria
 from ui.tema import TEMA, aplicar_tema
 
@@ -95,6 +96,7 @@ class VentanaPrincipal(ctk.CTk):
         self._tarjeta_diaria: TarjetaDiaria | None = None
         self._ventana_configuracion: VentanaConfiguracion | None = None
         self._panel_busqueda: PanelBusqueda | None = None
+        self._panel_estudio: PanelEstudio | None = None
         self._versiculo_pendiente: int | None = None
         self._id_aviso: str | None = None
 
@@ -158,6 +160,7 @@ class VentanaPrincipal(ctk.CTk):
         self.grid_rowconfigure(1, weight=1)
         self.grid_columnconfigure(0, minsize=260, weight=0)
         self.grid_columnconfigure(1, weight=1)
+        self.grid_columnconfigure(2, weight=0)
 
         self._construir_barra_lateral()
         self._construir_barra_superior()
@@ -252,6 +255,13 @@ class VentanaPrincipal(ctk.CTk):
             height=34,
             command=self._abrir_configuracion,
         ).grid(row=1, column=0, sticky="ew")
+
+        BotonSecundario(
+            pie,
+            text="📝  Notas y estudio",
+            height=34,
+            command=self._abrir_estudio_capitulo,
+        ).grid(row=2, column=0, sticky="ew", pady=(6, 0))
 
     def _construir_barra_superior(self) -> None:
         """Crea el selector de capítulo, la navegación y la búsqueda."""
@@ -669,6 +679,8 @@ class VentanaPrincipal(ctk.CTk):
         referencia = navegacion.limitar_referencia(libro_id, capitulo)
         self._libro_actual = referencia.libro_id
         self._capitulo_actual = referencia.capitulo
+        if self._panel_estudio is not None:
+            self._panel_estudio.ocultar()
         self._actualizar_controles()
         self._cargar_capitulo_actual()
 
@@ -730,7 +742,7 @@ class VentanaPrincipal(ctk.CTk):
     # ------------------------------------------------------------------
 
     def _al_clic_versiculo(self, evento: tk.Event[Any]) -> str:
-        """Resalta el versículo sobre el que se hizo clic."""
+        """Resalta el versículo pulsado y abre el panel de estudio."""
         indice = self._texto.index(f"@{evento.x},{evento.y}")
         for etiqueta in self._texto.tag_names(indice):
             if not etiqueta.startswith("versiculo_"):
@@ -739,8 +751,47 @@ class VentanaPrincipal(ctk.CTk):
             if len(rangos) == 2:
                 self._texto.tag_remove("resaltado", "1.0", "end")
                 self._texto.tag_add("resaltado", rangos[0], rangos[1])
+            try:
+                versiculo_id = int(etiqueta.split("_", 1)[1])
+            except (IndexError, ValueError):
+                break
+            fila = next(
+                (
+                    actual
+                    for actual in self._versiculos_actuales
+                    if int(actual["id"]) == versiculo_id
+                ),
+                None,
+            )
+            if fila is not None:
+                self._mostrar_panel_estudio(fila)
             break
         return "break"
+
+    def _mostrar_panel_estudio(self, fila: sqlite3.Row) -> None:
+        """Muestra el panel lateral con el versículo seleccionado."""
+        if (
+            self._panel_estudio is None
+            or not self._panel_estudio.winfo_exists()
+        ):
+            self._panel_estudio = PanelEstudio(
+                self,
+                self._base_datos,
+                al_abrir_referencia=self.abrir_referencia,
+            )
+        self._panel_estudio.grid(
+            row=0, column=2, rowspan=3, sticky="nsew"
+        )
+        self._panel_estudio.mostrar_versiculo(fila)
+
+    def _abrir_estudio_capitulo(self) -> None:
+        """Abre el panel de estudio con el primer versículo del capítulo."""
+        if not self._versiculos_actuales:
+            self._mostrar_aviso(
+                "El capítulo todavía no tiene versículos", error=True
+            )
+            return
+        self._mostrar_panel_estudio(self._versiculos_actuales[0])
 
     def _rueda_raton(self, evento: tk.Event[Any]) -> str:
         """Desplaza el texto con incrementos suaves."""
@@ -997,6 +1048,10 @@ class VentanaPrincipal(ctk.CTk):
         if self._panel_busqueda is not None:
             self._panel_busqueda.cerrar()
             self._panel_busqueda = None
+
+        if self._panel_estudio is not None:
+            self._panel_estudio.destroy()
+            self._panel_estudio = None
 
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         self.destroy()

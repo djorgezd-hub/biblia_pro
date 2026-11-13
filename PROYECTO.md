@@ -124,6 +124,39 @@ compilado, el archivo se omite con instrucciones claras.
 Al hacer clic en un resultado se abre el capítulo en la ventana principal y se
 resalta el versículo.
 
+## Herramientas de estudio
+
+Al seleccionar un versículo se abre un panel lateral (`ui/panel_estudio.py`)
+con cinco pestañas:
+
+| Pestaña | Contenido |
+| --- | --- |
+| **Notas** | Notas del versículo: crear, editar, guardar y eliminar. |
+| **Marcas** | Marcadores de cuatro colores y lista de todos los marcados. |
+| **Refs** | Referencias cruzadas del pasaje, en ambos sentidos. |
+| **Original** | Entrada de la concordancia para una palabra clave. |
+| **Trad.** | Comparación de traducciones lado a lado. |
+
+La lógica está separada de Tk en `core/estudio.py`:
+
+- `ServicioEstudio` administra notas y marcadores en SQLite, carga
+  `data/referencias_cruzadas.json` y consulta `data/concordancia.json`.
+- `exportar_notas` escribe `.txt` o `.md`, crea los directorios que falten y
+  devuelve la ruta final.
+- Las referencias cruzadas se indexan por sus dos extremos, de modo que
+  `Génesis 3:15` encuentra `Apocalipsis 12:9` y viceversa. El archivo incluye
+  188 relaciones.
+- La búsqueda en la concordancia prioriza coincidencias exactas de palabra
+  clave y luego revisa lema, transliteración, definición y código.
+
+`ui/notas_vista.py` es una ventana con todas las notas, búsqueda por contenido
+o referencia y exportación a `.txt` o `.md`.
+
+`core/traducciones.py` define el modelo `Traduccion` y la función
+`comparar_versiculos`. `ui/comparador_traducciones.py` muestra dos columnas;
+mientras solo exista la RV1909, la segunda columna indica que falta añadir otra
+traducción.
+
 ## Cómo ampliar la concordancia
 
 `data/concordancia.json` es un JSON con esta forma:
@@ -180,8 +213,8 @@ biblia_pro/
 ├── requirements.txt
 ├── PROYECTO.md
 ├── README.md
-├── core/          # lógica: base de datos, navegación, versículo diario
-├── data/          # SQLite, textos fuente, JSON de sinónimos, concordancia y versículos diarios
+├── core/          # lógica: base de datos, navegación, versículo diario y estudio
+├── data/          # SQLite, textos fuente, JSON de sinónimos, concordancia, referencias y versículos diarios
 ├── ui/            # ventanas, paneles y componentes
 ├── ai/            # embeddings y asistente con API
 ├── mapas/         # datos y vista de mapas
@@ -215,3 +248,7 @@ biblia_pro/
 > solicitado; en este roadmap corresponde a la fase 10. La búsqueda semántica
 > local de la fase 6 ya está operativa y usa el motor Rust cuando está
 > compilado, con NumPy como respaldo.
+>
+> Las herramientas de estudio se desarrollaron como «Fase 6» del plan
+> solicitado y complementan este roadmap: notas, marcadores, referencias
+> cruzadas, concordancia y comparación de traducciones ya están operativas.

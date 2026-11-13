@@ -8,8 +8,10 @@ Aplicación de escritorio de estudio bíblico basada en la Reina-Valera 1909
 Fases 0 a 4 completadas: estructura, base de datos con FTS5, importación de
 textos, ventana principal de lectura, versículo diario y búsqueda en tres
 niveles (palabras, sinónimos y significado). El módulo nativo opcional
-`biblia_rust` para la búsqueda vectorial ya está implementado y probado. El
-avance detallado está en [PROYECTO.md](PROYECTO.md).
+`biblia_rust` para la búsqueda vectorial ya está implementado y probado, y las
+herramientas de estudio (notas, marcadores, referencias cruzadas, concordancia
+y comparación de traducciones) están operativas. El avance detallado está en
+[PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -49,6 +51,31 @@ el registro correspondiente en la tabla `versiculo_diario`.
 La tarjeta se puede desactivar al iniciar desde **Configuración** en la barra
 lateral. La preferencia se conserva en `data/preferencias.json`. El botón
 **Versículo del día** permite abrirla en cualquier momento.
+
+## Herramientas de estudio
+
+Haz clic en cualquier versículo del lector para abrir el panel lateral de
+estudio, o usa el botón **📝 Notas y estudio** de la barra lateral. El panel se
+oculta al cambiar de capítulo y tiene cinco pestañas:
+
+- **Notas**: crea, edita, guarda y elimina notas del versículo. El botón
+  **Todas** abre la ventana de notas con búsqueda por texto o referencia y
+  exportación a `.txt` o `.md`.
+- **Marcas**: cuatro colores (dorado, azul, verde y rojo). Volver a marcar un
+  versículo actualiza su color; **Quitar marcador** lo elimina. La lista
+  muestra todos los versículos marcados y permite abrirlos.
+- **Refs**: referencias cruzadas del versículo, consultadas en ambos sentidos
+  desde `data/referencias_cruzadas.json` (188 relaciones). Por ejemplo,
+  **Génesis 3:15** enlaza con **Apocalipsis 12:9**.
+- **Original**: elige una palabra clave y consulta su entrada de
+  `data/concordancia.json` (lema, transliteración y definición).
+- **Trad.**: comparación de traducciones lado a lado. La estructura admite
+  varias versiones; por ahora solo la Reina-Valera 1909 tiene texto y la
+  segunda columna muestra un marcador de posición.
+
+Las notas y los marcadores se guardan en SQLite. La lógica está en
+`core/estudio.py` y `core/traducciones.py`, separada de la interfaz para poder
+probarla sin Tk.
 
 ## Búsqueda
 
@@ -116,8 +143,10 @@ python -m pytest -q
 
 Las pruebas cubren FTS con palabras y frases, operadores, expansión de
 sinónimos, orden por similitud, reutilización de la caché, el caso semántico
-`consuelo cuando tengo miedo` → `Salmos 23:4` y la paridad entre el motor Rust
-y la referencia NumPy.
+`consuelo cuando tengo miedo` → `Salmos 23:4`, la paridad entre el motor Rust y
+la referencia NumPy, y las herramientas de estudio: guardar y editar notas,
+marcar y desmarcar, exportar a texto y Markdown, referencias cruzadas en ambos
+sentidos, concordancia y comparación de traducciones.
 
 ## Configuración
 
