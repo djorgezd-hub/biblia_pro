@@ -3,13 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BibliaPro · Escenas bíblicas</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="color-scheme" content="dark">
+  <title>BibliaPro · Escenas 3D</title>
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-  <main id="escena" aria-label="Escena bíblica tridimensional">
-    <p class="aviso">Las escenas 3D se incorporarán en la fase 9.</p>
+  <main class="aplicacion">
+    <header class="cabecera">
+      <div class="marca">
+        <p class="marca__sobretitulo">BibliaPro</p>
+        <h1 class="marca__titulo">Escenas 3D</h1>
+      </div>
+
+      <div class="selector">
+        <label class="selector__etiqueta" for="selector-escena">Escena</label>
+        <select id="selector-escena" class="selector__campo" aria-label="Elige una escena bíblica"></select>
+      </div>
+    </header>
+
+    <section id="visor" class="visor" aria-label="Escena bíblica tridimensional" aria-busy="true">
+      <canvas id="lienzo" class="visor__lienzo"></canvas>
+
+      <div class="ficha" aria-live="polite">
+        <p id="pasaje-escena" class="ficha__pasaje"></p>
+        <h2 id="titulo-escena" class="ficha__titulo"></h2>
+        <p id="descripcion-escena" class="ficha__descripcion"></p>
+      </div>
+
+      <p id="rendimiento" class="rendimiento" aria-hidden="true"></p>
+
+      <p id="cargando" class="estado estado--cargando" role="status">
+        Preparando la escena…
+      </p>
+
+      <p id="error" class="estado estado--error" role="alert" hidden></p>
+
+      <p class="ayuda">
+        Arrastra con el botón izquierdo para girar · rueda para acercar ·
+        botón derecho para desplazar
+      </p>
+    </section>
   </main>
-  <script src="app.js"></script>
+
+  <script src="vendor/three/three.min.js"></script>
+  <script src="js/controles.js"></script>
+  <script src="js/utilidades.js"></script>
+  <script src="js/escenas/registro.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

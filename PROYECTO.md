@@ -318,6 +318,78 @@ La preferencia `mostrar_mascota` (por defecto `True`) se guarda en
 que aplica el cambio de inmediato; el menú contextual también puede ocultarla y
 sincroniza el interruptor si la configuración está abierta.
 
+## Escenas 3D
+
+Las escenas 3D se abren desde el botón **🎬 Ver escena 3D** de la barra lateral.
+La aplicación principal no carga Three.js ni abre la ventana: inicia
+`escenas3d/lanzador.py` con `subprocess.Popen`, de modo que Tkinter nunca se
+bloquea. El lanzador intenta pywebview y, si la dependencia falta o la ventana
+falla, abre la misma página en el navegador predeterminado y lo registra en
+`data/logs/bibliapro.log`.
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `escenas3d/lanzador.py` | Localiza `index.html`, abre pywebview, aplica el respaldo al navegador y lanza el proceso independiente. |
+| `escenas3d/web/index.html` | Cabecera, selector de escenas, canvas, ficha del pasaje y estados de carga y error. |
+| `escenas3d/web/js/main.js` | Renderizador, carga dinámica de la escena, bucle de animación, resize y liberación de recursos. |
+| `escenas3d/web/js/controles.js` | Controles orbitales propios: arrastre, rueda y desplazamiento con el botón derecho. |
+| `escenas3d/web/js/utilidades.js` | Texturas de cielo y agua, etiquetas y generador aleatorio con semilla. |
+| `escenas3d/web/js/escenas/registro.js` | Registro de escenas con nombre, pasaje, descripción y archivo. |
+| `escenas3d/web/js/escenas/eden.js` | Edén: terreno deformado, árboles instanciados, rocas y cuatro ramales de río. |
+| `escenas3d/web/js/escenas/arca.js` | Arca: casco extruido, cubierta, ventanas, agua animada, nubes y colinas. |
+| `escenas3d/web/css/estilo.css` | Estilo sobrio en azul marino y dorado. |
+| `escenas3d/web/vendor/three/` | Three.js r149 UMD y licencia MIT, para uso sin conexión. |
+
+### Lanzador y respaldo
+
+`ruta_index()` comprueba que la página exista y `construir_url()` genera una URL
+`file://` con la escena opcional en `?escena=`. `lanzar()` usa
+`modulo.create_window(...)` y `modulo.start()` de pywebview. Cualquier excepción
+—falta de dependencia, backend nativo o error al crear la ventana— se registra y
+se resuelve con `webbrowser.open`. El proceso se inicia con el directorio raíz
+como `cwd`, sin consola en Windows (`CREATE_NO_WINDOW`) y con la salida estándar
+redirigida; los mensajes quedan en el archivo de log.
+
+### Three.js local
+
+La versión está fijada en **r149** y se carga como build UMD
+(`vendor/three/three.min.js`) para que funcione desde `file://` sin el bloqueo
+CORS de los módulos ES. La licencia MIT está en `vendor/three/LICENSE` y la
+procedencia en `vendor/three/LEEME.md`. Los controles orbitales son propios y no
+dependen de los *addons* de `examples/`.
+
+### Escenas y geometrías
+
+Todas las escenas usan geometrías básicas de Three.js y texturas generadas en
+un canvas; no hay modelos, imágenes ni peticiones de red.
+
+- **El Edén** (`Génesis 2:10-14`): un `PlaneGeometry` de 64 × 64 segmentos se
+  deforma con una función de altura que mantiene un valle junto a los ríos. Los
+  48 árboles y las rocas se dibujan con `InstancedMesh`. Los ramales —Pisón,
+  Gihón, Hidekel y Éufrates— son `TubeGeometry` construidos sobre curvas
+  `CatmullRomCurve3`, con etiquetas `Sprite` y una fuente circular en el centro.
+- **El arca de Noé** (`Génesis 6–9`): el casco se extruye a partir de una forma
+  trapezoidal y el techo usa un cilindro de tres lados. El agua es una malla de
+  48 × 48 segmentos cuyos vértices se animan a 30 Hz; las nubes son esferas
+  escaladas y las colinas, conos lejanos.
+
+La escena del Edén ronda las **15 llamadas de dibujo y 21 000 triángulos**; la
+del arca, **49 llamadas y 6 000 triángulos**. Ambas mantienen 60 fps en un equipo
+de escritorio, pero la actualización del agua en la CPU y el recálculo de
+normales son el principal coste del arca. En equipos modestos o con pantallas
+HiDPI conviene reducir la resolución del agua o el `pixelRatio` máximo.
+
+### Añadir una escena
+
+1. Crea `escenas3d/web/js/escenas/mi_escena.js`. El archivo debe registrar su
+   función como `window.ESCENAS_3D.mi_escena.crear = crear`.
+2. Añade una entrada en `registro.js` con `nombre`, `pasaje`, `descripcion` y
+   `archivo: "js/escenas/mi_escena.js"`.
+3. La escena recibe `{ancho, alto, domElement}` y devuelve `{escena, camara,
+   actualizar, destruir}`. `main.js` se encarga del renderizador, el bucle, el
+   tamaño y la liberación de geometrías, materiales y texturas al cambiar.
+4. Comprueba la sintaxis con `node --check` y ejecuta `python -m pytest -q`.
+
 ## Cómo ampliar la concordancia
 
 `data/concordancia.json` es un JSON con esta forma:
@@ -401,7 +473,7 @@ biblia_pro/
 | 6 | Asistente con IA (Anthropic) y embeddings locales | [ ] |
 | 7 | Mapas bíblicos interactivos | [x] |
 | 8 | Mascota animada 2D | [x] |
-| 9 | Escenas 3D con Three.js y pywebview | [ ] |
+| 9 | Escenas 3D con Three.js y pywebview | [x] |
 | 10 | Módulo Rust `biblia_rust` para búsqueda vectorial (opcional) | [x] |
 | 11 | Pruebas, empaquetado y documentación final | [ ] |
 
@@ -428,3 +500,8 @@ biblia_pro/
 > parpadea, cambia de ánimo y escribe frases bíblicas letra por letra con un
 > bucle `after` limitado a 30 cuadros por segundo. Su visibilidad se controla
 > desde la configuración y se guarda en `data/preferencias.json`.
+>
+> Las escenas 3D se desarrollaron como «Fase 10» del plan solicitado; en este
+> roadmap corresponden a la fase 9. Usan Three.js r149 local, pywebview con
+> respaldo al navegador y geometrías básicas para el Edén y el arca de Noé. El
+> lanzador se ejecuta en un proceso separado para no bloquear Tkinter.

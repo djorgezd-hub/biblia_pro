@@ -28,6 +28,7 @@ from core.versiculo_diario import (
     ServicioVersiculoDiario,
     VersiculoDiario,
 )
+from escenas3d.lanzador import lanzar_en_proceso
 from mapas.geografia import ErrorMapas
 from mascota.personaje import Mascota
 from ui.componentes import BotonSecundario
@@ -288,6 +289,13 @@ class VentanaPrincipal(ctk.CTk):
             height=34,
             command=self._abrir_mapa,
         ).grid(row=4, column=0, sticky="ew", pady=(6, 0))
+
+        BotonSecundario(
+            pie,
+            text="🎬  Ver escena 3D",
+            height=34,
+            command=self._abrir_escena_3d,
+        ).grid(row=5, column=0, sticky="ew", pady=(6, 0))
 
     def _construir_barra_superior(self) -> None:
         """Crea el selector de capítulo, la navegación y la búsqueda."""
@@ -867,6 +875,22 @@ class VentanaPrincipal(ctk.CTk):
                 )
                 return
         self._vista_mapa.mostrar()
+
+    def _abrir_escena_3d(self) -> None:
+        """Abre las escenas 3D en un proceso separado.
+
+        pywebview necesita su propio bucle de eventos y el navegador de
+        respaldo debe abrirse sin congelar la ventana de Tkinter.
+        """
+        try:
+            lanzar_en_proceso()
+        except OSError as exc:
+            logger.exception("No se pudieron abrir las escenas 3D")
+            self._mostrar_aviso(
+                f"No se pudieron abrir las escenas 3D: {exc}", error=True
+            )
+            return
+        self._mostrar_aviso("Abriendo las escenas 3D…")
 
     def _rueda_raton(self, evento: tk.Event[Any]) -> str:
         """Desplaza el texto con incrementos suaves."""

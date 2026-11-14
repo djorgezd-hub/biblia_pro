@@ -1,0 +1,233 @@
+:root {
+  --fondo: #0a192f;
+  --fondo-secundario: #112240;
+  --fondo-terciario: #172a45;
+  --dorado: #d4af37;
+  --dorado-claro: #f0d77b;
+  --texto: #e6edf3;
+  --texto-secundario: #9fb3c8;
+  --error: #ff8a80;
+  --borde: rgba(212, 175, 55, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, var(--fondo-secundario), var(--fondo));
+  color: var(--texto);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+.aplicacion {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 28px 14px;
+  border-bottom: 1px solid var(--borde);
+  background: rgba(10, 25, 47, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.marca__sobretitulo {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.marca__titulo {
+  margin: 2px 0 0;
+  color: var(--dorado);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selector__etiqueta {
+  color: var(--texto-secundario);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.selector__campo {
+  min-width: 240px;
+  padding: 9px 34px 9px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--fondo-terciario)
+    url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23d4af37' d='M0 0h12L6 8z'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.selector__campo:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.selector__campo:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.visor {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.visor__lienzo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.ficha {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  max-width: 340px;
+  padding: 16px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: rgba(7, 18, 31, 0.72);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.ficha__pasaje {
+  margin: 0 0 4px;
+  color: var(--dorado);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ficha__titulo {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.ficha__descripcion {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rendimiento {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: rgba(7, 18, 31, 0.68);
+  color: var(--texto-secundario);
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.estado {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: rgba(7, 18, 31, 0.85);
+  color: var(--dorado-claro);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.estado[hidden] {
+  display: none;
+}
+
+.estado--error {
+  border-color: rgba(255, 138, 128, 0.5);
+  color: var(--error);
+  max-width: min(560px, 80vw);
+  text-align: center;
+  border-radius: 12px;
+}
+
+.ayuda {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  color: rgba(230, 237, 243, 0.55);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .cabecera {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  .selector__campo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ficha {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    max-width: none;
+  }
+
+  .rendimiento {
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .ayuda {
+    display: none;
+  }
+}

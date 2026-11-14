@@ -5,17 +5,12 @@ Aplicación de escritorio de estudio bíblico basada en la Reina-Valera 1909
 
 ## Estado
 
-Fases 0 a 4 completadas: estructura, base de datos con FTS5, importación de
-textos, ventana principal de lectura, versículo diario y búsqueda en tres
-niveles (palabras, sinónimos y significado). El módulo nativo opcional
-`biblia_rust` para la búsqueda vectorial ya está implementado y probado, y las
-herramientas de estudio (notas, marcadores, referencias cruzadas, concordancia
-y comparación de traducciones) están operativas. El asistente bíblico con la
-API de Claude ya está integrado y se desactiva con un aviso claro cuando falta
-la clave. Los mapas interactivos de Israel y la región muestran 48 lugares y
-las seis etapas de la vida de Jesús. La mascota animada, un libro con ojos y
-boca, acompaña la lectura y puede ocultarse desde la configuración. El avance
-detallado está en [PROYECTO.md](PROYECTO.md).
+Fases 0 a 9 completadas: estructura, base de datos con FTS5, importación de
+textos, ventana principal de lectura, versículo diario, búsqueda en tres
+niveles (palabras, sinónimos y significado), herramientas de estudio, asistente
+bíblico, mapas interactivos, mascota animada y escenas 3D. El módulo nativo
+opcional `biblia_rust` para la búsqueda vectorial también está implementado y
+probado. El avance detallado está en [PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -23,6 +18,9 @@ detallado está en [PROYECTO.md](PROYECTO.md).
 - Rust y maturin (solo para el módulo opcional `biblia_rust`)
 - `sentence-transformers` y `numpy` para la búsqueda por significado. La
   primera ejecución descarga el modelo multilingüe (unos 470 MB).
+- `pywebview` para las escenas 3D. Es opcional: si no está instalado, el
+  lanzador abre la misma página en el navegador predeterminado y lo registra
+  en `data/logs/bibliapro.log`.
 
 ## Instalación
 
@@ -158,6 +156,40 @@ La mascota se puede ocultar desde **Configuración → Mascota**; la preferencia
 se guarda en `data/preferencias.json` y se aplica al instante. La lógica de
 estados y tiempos vive en `mascota/personaje.py`.
 
+## Escenas 3D
+
+El botón **🎬 Ver escena 3D** de la barra lateral abre una ventana independiente
+con escenas tridimensionales de pasajes bíblicos. La aplicación principal lanza
+el proceso en segundo plano, así que Tkinter sigue respondiendo aunque la
+ventana 3D tarde en abrirse.
+
+- **El Edén** (Génesis 2:10-14): terreno ondulado, árboles, rocas y el río que
+  nace en el centro y se divide en cuatro ramales etiquetados: Pisón, Gihón,
+  Hidekel y Éufrates.
+- **El arca de Noé** (Génesis 6–9): el arca de madera sobre un mar animado, con
+  cielo cálido, nubes y colinas lejanas.
+
+La cámara se controla con el ratón: arrastra con el botón izquierdo para girar,
+usa la rueda para acercar o alejar y el botón derecho para desplazar el punto de
+mira. Una ficha superior muestra el pasaje y la descripción, y un contador
+discreto indica los fotogramas por segundo, las llamadas de dibujo y los
+triángulos.
+
+La ventana usa `pywebview` cuando está instalado. Si falta o falla, el lanzador
+abre la misma página en el navegador predeterminado y deja constancia en
+`data/logs/bibliapro.log`. Three.js está guardado localmente en
+`escenas3d/web/vendor/three/` (versión fija r149, licencia MIT), de modo que las
+escenas funcionan sin conexión. Todas las geometrías son básicas y las texturas
+se generan en un canvas: no se descargan modelos ni imágenes externas.
+
+Para añadir una escena:
+
+1. Crea `escenas3d/web/js/escenas/mi_escena.js` y asigna su función a
+   `window.ESCENAS_3D.mi_escena.crear`.
+2. Añade una entrada con `nombre`, `pasaje`, `descripcion` y `archivo` en
+   `escenas3d/web/js/escenas/registro.js`.
+3. Ejecuta las pruebas y comprueba la escena con `node --check`.
+
 ## Búsqueda
 
 Pulsa **Buscar** en la barra superior o escribe en la caja de búsqueda y pulsa
@@ -233,7 +265,11 @@ inválido y los errores de red, clave y límite de uso. Los mapas se prueban con
 la conversión de coordenadas a píxeles, los límites del lienzo, el zoom, el
 arrastre y la selección de lugares y rutas por etapa. La mascota se prueba con
 los cuatro estados, los intervalos de parpadeo, la duración del habla, los
-saludos por hora, la selección de frases y la preferencia de visibilidad.
+saludos por hora, la selección de frases y la preferencia de visibilidad. Las
+escenas 3D se prueban con casos reales y simulados del lanzador: ruta de
+`index.html`, respaldo al navegador, ventana pywebview simulada, proceso
+separado, archivos del registro y sintaxis de todos los scripts con
+`node --check` cuando Node está instalado.
 
 ## Configuración
 
