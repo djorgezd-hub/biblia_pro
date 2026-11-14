@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "etapas": [
+    {
+      "id": "nacimiento",
+      "nombre": "Nacimiento",
+      "orden": 1,
+      "color": "#F0D77B",
+      "pasaje": "Lucas 2:4-7",
+      "descripcion": "María y José viajan de Nazaret a Belén, donde nace Jesús.",
+      "lugares": ["nazaret", "belen"],
+      "ruta": ["nazaret", "belen"]
+    },
+    {
+      "id": "bautismo",
+      "nombre": "Bautismo",
+      "orden": 2,
+      "color": "#5FB3D4",
+      "pasaje": "Mateo 3:13-17",
+      "descripcion": "Jesús es bautizado por Juan en el Jordán y comienza su ministerio público.",
+      "lugares": ["nazaret", "betabara", "rio_jordan"],
+      "ruta": ["nazaret", "betabara", "rio_jordan"]
+    },
+    {
+      "id": "ministerio_galilea",
+      "nombre": "Ministerio en Galilea",
+      "orden": 3,
+      "color": "#4CAF7D",
+      "pasaje": "Mateo 4:12-25",
+      "descripcion": "Desde el Jordán, Jesús enseña y sana por toda Galilea, con Capernaum como centro.",
+      "lugares": [
+        "rio_jordan",
+        "cana",
+        "nazaret",
+        "capernaum",
+        "corazin",
+        "betsida",
+        "mar_galilea",
+        "magdala",
+        "tiberiades",
+        "nain",
+        "tabor",
+        "cesarea_filipo"
+      ],
+      "ruta": [
+        "rio_jordan",
+        "cana",
+        "nazaret",
+        "capernaum",
+        "corazin",
+        "betsida",
+        "mar_galilea",
+        "magdala",
+        "tiberiades",
+        "nain",
+        "tabor",
+        "cesarea_filipo"
+      ]
+    },
+    {
+      "id": "camino_jerusalen",
+      "nombre": "Camino a Jerusalén",
+      "orden": 4,
+      "color": "#E0A75C",
+      "pasaje": "Lucas 9:51; 19:28",
+      "descripcion": "Jesús sube a Jerusalén atravesando Samaria y el valle del Jordán.",
+      "lugares": [
+        "capernaum",
+        "sicar",
+        "samaria",
+        "jerico",
+        "betania",
+        "betfage",
+        "jerusalen"
+      ],
+      "ruta": [
+        "capernaum",
+        "sicar",
+        "samaria",
+        "jerico",
+        "betania",
+        "betfage",
+        "jerusalen"
+      ]
+    },
+    {
+      "id": "pasion",
+      "nombre": "Pasión",
+      "orden": 5,
+      "color": "#E05C5C",
+      "pasaje": "Mateo 26-27",
+      "descripcion": "Entrada en Jerusalén, oración en Getsemaní, arresto, juicio y crucifixión.",
+      "lugares": ["betania", "jerusalen", "getsemani"],
+      "ruta": ["betania", "jerusalen", "getsemani", "jerusalen"]
+    },
+    {
+      "id": "resurreccion",
+      "nombre": "Resurrección",
+      "orden": 6,
+      "color": "#B48EAD",
+      "pasaje": "Lucas 24; Juan 21; Hechos 1",
+      "descripcion": "El sepulcro vacío, las apariciones en Emaús y Galilea, y la ascensión desde Betania.",
+      "lugares": ["jerusalen", "emaus", "mar_galilea", "betania"],
+      "ruta": ["jerusalen", "emaus", "jerusalen", "mar_galilea", "betania"]
+    }
+  ]
+}

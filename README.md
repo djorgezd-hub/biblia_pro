@@ -12,7 +12,9 @@ niveles (palabras, sinónimos y significado). El módulo nativo opcional
 herramientas de estudio (notas, marcadores, referencias cruzadas, concordancia
 y comparación de traducciones) están operativas. El asistente bíblico con la
 API de Claude ya está integrado y se desactiva con un aviso claro cuando falta
-la clave. El avance detallado está en [PROYECTO.md](PROYECTO.md).
+la clave. Los mapas interactivos de Israel y la región muestran 48 lugares y
+las seis etapas de la vida de Jesús. El avance detallado está en
+[PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -103,6 +105,34 @@ a pedir el mismo pasaje se reutiliza la respuesta y no se repite la llamada a la
 API. La lógica está en `ai/asistente.py` y la interfaz en
 `ui/panel_asistente.py`.
 
+## Mapas bíblicos
+
+El botón **🗺 Mapas bíblicos** de la barra lateral abre una ventana con un mapa
+plano de Israel y la región. Los datos están en `mapas/datos_lugares.json`
+(48 lugares con nombre, región, latitud, longitud, pasaje y descripción) y en
+`mapas/datos_viajes.json` (las seis etapas de la vida de Jesús y sus rutas).
+
+- **Marcadores**: cada lugar aparece con su etiqueta. Al pasar el ratón se
+  resalta y al hacer clic el panel lateral muestra su descripción, su pasaje y
+  sus coordenadas.
+- **Línea de tiempo**: el control deslizante recorre las etapas en orden
+  (nacimiento, bautismo, ministerio en Galilea, camino a Jerusalén, pasión y
+  resurrección). El panel indica la etapa, su pasaje y sus lugares, y los
+  botones **Anterior** y **Siguiente** permiten avanzar paso a paso.
+- **Rutas animadas**: el recorrido de cada etapa se dibuja como guía punteada y
+  luego se anima segmento a segmento. **Reproducir** recorre todas las etapas
+  automáticamente y **Pausar** detiene la secuencia.
+- **Zoom y arrastre**: la rueda del ratón acerca y aleja alrededor del cursor;
+  arrastrar mueve el mapa sin dejar bordes vacíos. **Restablecer vista** vuelve
+  al encuadre completo.
+
+El fondo se toma de `assets/mapa_base.png` cuando existe. Si falta, la vista
+dibuja un mapa esquemático (costa, mar de Galilea, mar Muerto, Jordán, grilla y
+rótulos) para seguir siendo utilizable. La lógica geográfica y la selección de
+lugares viven en `mapas/geografia.py`, sin Tkinter, y la interfaz en
+`ui/vista_mapa.py`. Consulta [PROYECTO.md](PROYECTO.md) para colocar un mapa de
+dominio público y ajustar sus límites.
+
 ## Búsqueda
 
 Pulsa **Buscar** en la barra superior o escribe en la caja de búsqueda y pulsa
@@ -174,7 +204,9 @@ la referencia NumPy, y las herramientas de estudio: guardar y editar notas,
 marcar y desmarcar, exportar a texto y Markdown, referencias cruzadas en ambos
 sentidos, concordancia y comparación de traducciones. El asistente se prueba
 con una sesión HTTP simulada: sin llamadas reales, cubre la caché, el JSON
-inválido y los errores de red, clave y límite de uso.
+inválido y los errores de red, clave y límite de uso. Los mapas se prueban con
+la conversión de coordenadas a píxeles, los límites del lienzo, el zoom, el
+arrastre y la selección de lugares y rutas por etapa.
 
 ## Configuración
 

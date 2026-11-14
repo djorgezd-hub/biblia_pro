@@ -1,0 +1,443 @@
+{
+  "version": 1,
+  "limites": {
+    "lat_min": 30.8,
+    "lat_max": 33.7,
+    "lon_min": 34.0,
+    "lon_max": 36.6
+  },
+  "lugares": [
+    {
+      "id": "belen",
+      "nombre": "Belén",
+      "region": "Judea",
+      "latitud": 31.7054,
+      "longitud": 35.2024,
+      "pasaje": "Mateo 2:1",
+      "descripcion": "Ciudad de David, al sur de Jerusalén. Allí nació Jesús y fue visitado por los magos."
+    },
+    {
+      "id": "nazaret",
+      "nombre": "Nazaret",
+      "region": "Galilea",
+      "latitud": 32.6996,
+      "longitud": 35.3035,
+      "pasaje": "Lucas 1:26",
+      "descripcion": "Pueblo de Galilea donde el ángel Gabriel anunció a María el nacimiento de Jesús."
+    },
+    {
+      "id": "capernaum",
+      "nombre": "Capernaum",
+      "region": "Galilea",
+      "latitud": 32.8804,
+      "longitud": 35.575,
+      "pasaje": "Mateo 4:13",
+      "descripcion": "Puerto de pescadores junto al mar de Galilea; centro del ministerio de Jesús."
+    },
+    {
+      "id": "cana",
+      "nombre": "Caná",
+      "region": "Galilea",
+      "latitud": 32.747,
+      "longitud": 35.339,
+      "pasaje": "Juan 2:1",
+      "descripcion": "Aldea de Galilea donde Jesús realizó su primer milagro en una boda."
+    },
+    {
+      "id": "betania",
+      "nombre": "Betania",
+      "region": "Judea",
+      "latitud": 31.7714,
+      "longitud": 35.262,
+      "pasaje": "Juan 11:1",
+      "descripcion": "Aldea cercana a Jerusalén, hogar de Marta, María y Lázaro."
+    },
+    {
+      "id": "jerusalen",
+      "nombre": "Jerusalén",
+      "region": "Judea",
+      "latitud": 31.7683,
+      "longitud": 35.2137,
+      "pasaje": "Lucas 19:28",
+      "descripcion": "Ciudad santa, sede del templo; escenario de la pasión y la resurrección."
+    },
+    {
+      "id": "getsemani",
+      "nombre": "Getsemaní",
+      "region": "Judea",
+      "latitud": 31.7794,
+      "longitud": 35.2397,
+      "pasaje": "Mateo 26:36",
+      "descripcion": "Huerto al pie del monte de los Olivos donde Jesús oró antes de ser arrestado."
+    },
+    {
+      "id": "rio_jordan",
+      "nombre": "Río Jordán",
+      "region": "Valle del Jordán",
+      "latitud": 31.837,
+      "longitud": 35.535,
+      "pasaje": "Mateo 3:13",
+      "descripcion": "Río donde Juan bautizó a Jesús y comenzó su ministerio público."
+    },
+    {
+      "id": "mar_galilea",
+      "nombre": "Mar de Galilea",
+      "region": "Galilea",
+      "latitud": 32.8,
+      "longitud": 35.59,
+      "pasaje": "Mateo 4:18",
+      "descripcion": "Lago de agua dulce donde Jesús llamó a sus primeros discípulos."
+    },
+    {
+      "id": "cesarea_filipo",
+      "nombre": "Cesarea de Filipo",
+      "region": "Alta Galilea",
+      "latitud": 33.248,
+      "longitud": 35.694,
+      "pasaje": "Mateo 16:13",
+      "descripcion": "Ciudad al norte de Galilea; allí Pedro confesó a Jesús como el Cristo."
+    },
+    {
+      "id": "jerico",
+      "nombre": "Jericó",
+      "region": "Valle del Jordán",
+      "latitud": 31.87,
+      "longitud": 35.444,
+      "pasaje": "Lucas 19:1",
+      "descripcion": "Oasis en el valle del Jordán; Jesús sanó a Bartimeo y visitó a Zaqueo."
+    },
+    {
+      "id": "emaus",
+      "nombre": "Emaús",
+      "region": "Judea",
+      "latitud": 31.839,
+      "longitud": 34.995,
+      "pasaje": "Lucas 24:13",
+      "descripcion": "Aldea a unos once kilómetros de Jerusalén donde Jesús resucitado se apareció."
+    },
+    {
+      "id": "sicar",
+      "nombre": "Sicar",
+      "region": "Samaria",
+      "latitud": 32.203,
+      "longitud": 35.28,
+      "pasaje": "Juan 4:5",
+      "descripcion": "Población samaritana junto al pozo de Jacob, donde Jesús habló con la mujer samaritana."
+    },
+    {
+      "id": "samaria",
+      "nombre": "Samaria",
+      "region": "Samaria",
+      "latitud": 32.276,
+      "longitud": 35.195,
+      "pasaje": "Juan 4:4",
+      "descripcion": "Región central entre Galilea y Judea; Jesús atravesó Samaria camino a Jerusalén."
+    },
+    {
+      "id": "cesarea_maritima",
+      "nombre": "Cesarea Marítima",
+      "region": "Costa",
+      "latitud": 32.5,
+      "longitud": 34.891,
+      "pasaje": "Hechos 10:1",
+      "descripcion": "Ciudad portuaria romana donde Cornelio recibió el evangelio."
+    },
+    {
+      "id": "jope",
+      "nombre": "Jope",
+      "region": "Costa",
+      "latitud": 32.054,
+      "longitud": 34.752,
+      "pasaje": "Hechos 9:36",
+      "descripcion": "Puerto mediterráneo donde Pedro resucitó a Tabita."
+    },
+    {
+      "id": "lida",
+      "nombre": "Lida",
+      "region": "Costa",
+      "latitud": 31.95,
+      "longitud": 34.89,
+      "pasaje": "Hechos 9:32",
+      "descripcion": "Ciudad de la llanura costera donde Pedro sanó a Eneas."
+    },
+    {
+      "id": "betel",
+      "nombre": "Betel",
+      "region": "Judea",
+      "latitud": 31.93,
+      "longitud": 35.22,
+      "pasaje": "Génesis 12:8",
+      "descripcion": "Lugar de altar y revelación en la ruta de los patriarcas."
+    },
+    {
+      "id": "hebron",
+      "nombre": "Hebrón",
+      "region": "Judea",
+      "latitud": 31.5326,
+      "longitud": 35.0998,
+      "pasaje": "Génesis 13:18",
+      "descripcion": "Ciudad de los patriarcas, asociada a Abraham, Isaac y Jacob."
+    },
+    {
+      "id": "beerseba",
+      "nombre": "Beerseba",
+      "region": "Néguev",
+      "latitud": 31.252,
+      "longitud": 34.791,
+      "pasaje": "Génesis 21:31",
+      "descripcion": "Pozo del juramento en el límite sur de la tierra prometida."
+    },
+    {
+      "id": "gaza",
+      "nombre": "Gaza",
+      "region": "Costa",
+      "latitud": 31.5017,
+      "longitud": 34.4668,
+      "pasaje": "Hechos 8:26",
+      "descripcion": "Ciudad filistea del sur; camino donde Felipe se encontró con el eunuco etíope."
+    },
+    {
+      "id": "ascalon",
+      "nombre": "Ascalón",
+      "region": "Costa",
+      "latitud": 31.6693,
+      "longitud": 34.5715,
+      "pasaje": "Jueces 14:19",
+      "descripcion": "Ciudad filistea de la costa, mencionada en las guerras de Sansón."
+    },
+    {
+      "id": "ashdod",
+      "nombre": "Asdod",
+      "region": "Costa",
+      "latitud": 31.8014,
+      "longitud": 34.6435,
+      "pasaje": "1 Samuel 5:1",
+      "descripcion": "Ciudad filistea donde el arca fue llevada tras su captura."
+    },
+    {
+      "id": "ecron",
+      "nombre": "Ecrón",
+      "region": "Costa",
+      "latitud": 31.778,
+      "longitud": 34.7,
+      "pasaje": "1 Samuel 5:10",
+      "descripcion": "Ciudad filistea que recibió el arca y sufrió sus consecuencias."
+    },
+    {
+      "id": "gat",
+      "nombre": "Gat",
+      "region": "Costa",
+      "latitud": 31.699,
+      "longitud": 34.847,
+      "pasaje": "1 Samuel 17:4",
+      "descripcion": "Ciudad natal del gigante Goliat, en la llanura filistea."
+    },
+    {
+      "id": "corazin",
+      "nombre": "Corazín",
+      "region": "Galilea",
+      "latitud": 32.91,
+      "longitud": 35.564,
+      "pasaje": "Mateo 11:21",
+      "descripcion": "Pueblo de Galilea reprendido por Jesús junto a Betsaida."
+    },
+    {
+      "id": "betsida",
+      "nombre": "Betsaida",
+      "region": "Galilea",
+      "latitud": 32.91,
+      "longitud": 35.63,
+      "pasaje": "Juan 1:44",
+      "descripcion": "Pueblo natal de Pedro, Andrés y Felipe, junto al mar de Galilea."
+    },
+    {
+      "id": "magdala",
+      "nombre": "Magdala",
+      "region": "Galilea",
+      "latitud": 32.825,
+      "longitud": 35.515,
+      "pasaje": "Mateo 15:39",
+      "descripcion": "Pueblo de pescadores en la orilla occidental del mar de Galilea."
+    },
+    {
+      "id": "tiberiades",
+      "nombre": "Tiberíades",
+      "region": "Galilea",
+      "latitud": 32.795,
+      "longitud": 35.531,
+      "pasaje": "Juan 6:23",
+      "descripcion": "Ciudad fundada por Herodes Antipas a orillas del mar de Galilea."
+    },
+    {
+      "id": "arimatea",
+      "nombre": "Arimatea",
+      "region": "Samaria",
+      "latitud": 31.93,
+      "longitud": 35.05,
+      "pasaje": "Mateo 27:57",
+      "descripcion": "Ciudad de José de Arimatea, quien pidió el cuerpo de Jesús."
+    },
+    {
+      "id": "efrain",
+      "nombre": "Efraín",
+      "region": "Judea",
+      "latitud": 31.953,
+      "longitud": 35.317,
+      "pasaje": "Juan 11:54",
+      "descripcion": "Población donde Jesús se retiró con sus discípulos antes de la pasión."
+    },
+    {
+      "id": "betfage",
+      "nombre": "Betfagé",
+      "region": "Judea",
+      "latitud": 31.778,
+      "longitud": 35.25,
+      "pasaje": "Mateo 21:1",
+      "descripcion": "Aldea junto al monte de los Olivos, punto de partida de la entrada triunfal."
+    },
+    {
+      "id": "betabara",
+      "nombre": "Betábara",
+      "region": "Valle del Jordán",
+      "latitud": 31.835,
+      "longitud": 35.545,
+      "pasaje": "Juan 1:28",
+      "descripcion": "Lugar al otro lado del Jordán donde Juan bautizaba."
+    },
+    {
+      "id": "gilgal",
+      "nombre": "Gilgal",
+      "region": "Valle del Jordán",
+      "latitud": 31.87,
+      "longitud": 35.45,
+      "pasaje": "Josué 4:19",
+      "descripcion": "Campamento de Israel tras cruzar el Jordán; lugar de memorial."
+    },
+    {
+      "id": "dotan",
+      "nombre": "Dotán",
+      "region": "Samaria",
+      "latitud": 32.41,
+      "longitud": 35.24,
+      "pasaje": "Génesis 37:17",
+      "descripcion": "Lugar donde José encontró a sus hermanos y fue vendido."
+    },
+    {
+      "id": "meguido",
+      "nombre": "Meguido",
+      "region": "Valle de Jezreel",
+      "latitud": 32.585,
+      "longitud": 35.184,
+      "pasaje": "Apocalipsis 16:16",
+      "descripcion": "Ciudad estratégica del valle de Jezreel, asociada a Armagedón."
+    },
+    {
+      "id": "carmelo",
+      "nombre": "Monte Carmelo",
+      "region": "Costa",
+      "latitud": 32.73,
+      "longitud": 35.02,
+      "pasaje": "1 Reyes 18:19",
+      "descripcion": "Monte donde Elías desafió a los profetas de Baal."
+    },
+    {
+      "id": "tabor",
+      "nombre": "Monte Tabor",
+      "region": "Galilea",
+      "latitud": 32.687,
+      "longitud": 35.39,
+      "pasaje": "Jueces 4:6",
+      "descripcion": "Monte de Galilea asociado a la transfiguración de Jesús."
+    },
+    {
+      "id": "hermon",
+      "nombre": "Monte Hermón",
+      "region": "Alta Galilea",
+      "latitud": 33.416,
+      "longitud": 35.857,
+      "pasaje": "Salmos 89:12",
+      "descripcion": "Montaña nevada al norte de Israel, fuente de agua del Jordán."
+    },
+    {
+      "id": "dan",
+      "nombre": "Dan",
+      "region": "Alta Galilea",
+      "latitud": 33.249,
+      "longitud": 35.652,
+      "pasaje": "Jueces 18:29",
+      "descripcion": "Ciudad del extremo norte de Israel, antigua sede de un santuario."
+    },
+    {
+      "id": "sidon",
+      "nombre": "Sidón",
+      "region": "Fenicia",
+      "latitud": 33.5606,
+      "longitud": 35.3758,
+      "pasaje": "Mateo 15:21",
+      "descripcion": "Ciudad fenicia de la costa; Jesús visitó sus alrededores."
+    },
+    {
+      "id": "tiro",
+      "nombre": "Tiro",
+      "region": "Fenicia",
+      "latitud": 33.2705,
+      "longitud": 35.2038,
+      "pasaje": "Mateo 15:21",
+      "descripcion": "Ciudad fenicia donde Jesús sanó a la hija de una mujer cananea."
+    },
+    {
+      "id": "damasco",
+      "nombre": "Damasco",
+      "region": "Siria",
+      "latitud": 33.5138,
+      "longitud": 36.2765,
+      "pasaje": "Hechos 9:3",
+      "descripcion": "Ciudad siria donde Saulo fue llamado y Ananías lo visitó."
+    },
+    {
+      "id": "ptolemaida",
+      "nombre": "Ptolemaida",
+      "region": "Fenicia",
+      "latitud": 32.928,
+      "longitud": 35.082,
+      "pasaje": "Hechos 21:7",
+      "descripcion": "Puerto fenicio, la antigua Aco, visitado por Pablo."
+    },
+    {
+      "id": "nain",
+      "nombre": "Naín",
+      "region": "Galilea",
+      "latitud": 32.63,
+      "longitud": 35.35,
+      "pasaje": "Lucas 7:11",
+      "descripcion": "Aldea de Galilea donde Jesús resucitó al hijo de una viuda."
+    },
+    {
+      "id": "sunem",
+      "nombre": "Sunem",
+      "region": "Valle de Jezreel",
+      "latitud": 32.605,
+      "longitud": 35.335,
+      "pasaje": "2 Reyes 4:8",
+      "descripcion": "Pueblo de Jezreel donde Eliseo se hospedó con la sunamita."
+    },
+    {
+      "id": "engadi",
+      "nombre": "En-Gadi",
+      "region": "Judea",
+      "latitud": 31.46,
+      "longitud": 35.39,
+      "pasaje": "1 Samuel 24:1",
+      "descripcion": "Oasis junto al mar Muerto donde David perdonó a Saúl."
+    },
+    {
+      "id": "mar_muerto",
+      "nombre": "Mar Muerto",
+      "region": "Valle del Jordán",
+      "latitud": 31.5,
+      "longitud": 35.5,
+      "pasaje": "Génesis 14:3",
+      "descripcion": "Lago salado en el extremo sur del Jordán, llamado mar Salado en la Biblia."
+    }
+  ]
+}

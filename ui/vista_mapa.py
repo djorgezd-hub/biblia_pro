@@ -1,0 +1,1366 @@
+"""Vista interactiva de los mapas bíblicos.
+
+La ventana combina un lienzo con los lugares y las rutas de la vida de Jesús,
+una línea de tiempo por etapas y un panel de detalle. El fondo se toma de
+``assets/mapa_base.png`` cuando existe; si no, se dibuja un mapa esquemático de
+Israel y la región para que la vista siga siendo utilizable.
+
+La lógica geográfica y la selección de lugares viven en ``mapas/geografia.py``
+para poder probarlas sin Tkinter.
+"""
+
+from __future__ import annotations
+
+import logging
+import math
+import tkinter as tk
+from pathlib import Path
+from typing import Any, Final
+
+import customtkinter as ctk
+from PIL import Image, ImageTk
+
+from config import (
+    NOMBRE_APP,
+    RUTA_DATOS_LUGARES,
+    RUTA_DATOS_VIAJES,
+    RUTA_MAPA_BASE,
+)
+from mapas.geografia import (
+    DatosMapa,
+    Etapa,
+    TransformacionMapa,
+    cargar_datos,
+    seleccionar_lugares_por_etapa,
+    seleccionar_ruta_por_etapa,
+)
+from ui.componentes import BotonDorado, BotonSecundario, mostrar_centrada
+from ui.tema import TEMA
+
+logger = logging.getLogger(__name__)
+
+ANCHO_VENTANA: Final[int] = 1200
+ALTO_VENTANA: Final[int] = 840
+ANCHO_MINIMO: Final[int] = 900
+ALTO_MINIMO: Final[int] = 620
+ANCHO_PANEL: Final[int] = 310
+
+INTERVALO_REDIBUJO_MS: Final[int] = 16
+INTERVALO_ANIMACION_MS: Final[int] = 55
+INTERVALO_REPRODUCCION_MS: Final[int] = 3400
+
+RADIO_ETAPA: Final[int] = 7
+RADIO_OTRO: Final[int] = 5
+FACTOR_RUEDA: Final[float] = 1.15
+
+COLOR_FONDO_MAPA: Final[str] = "#0B1F33"
+COLOR_TIERRA: Final[str] = "#1C3326"
+COLOR_TIERRA_SECA: Final[str] = "#243A2C"
+COLOR_AGUA: Final[str] = "#123B5A"
+COLOR_AGUA_CLARA: Final[str] = "#2E6F92"
+COLOR_COSTA: Final[str] = "#5B7A63"
+COLOR_GRILLA: Final[str] = "#2A4A63"
+COLOR_MARCADOR: Final[str] = "#5A7088"
+COLOR_ETIQUETA: Final[str] = "#8AA0B4"
+
+# Costa mediterránea aproximada, de norte a sur.
+COSTA_MEDITERRANEA: Final[tuple[tuple[float, float], ...]] = (
+    (33.10, 35.10),
+    (32.95, 35.06),
+    (32.83, 34.97),
+    (32.60, 34.90),
+    (32.45, 34.88),
+    (32.10, 34.74),
+    (31.90, 34.66),
+    (31.67, 34.56),
+    (31.50, 34.45),
+    (31.30, 34.35),
+)
+
+# Contorno esquemático del mar Muerto.
+CONTORNO_MAR_MUERTO: Final[tuple[tuple[float, float], ...]] = (
+    (31.79, 35.55),
+    (31.65, 35.55),
+    (31.50, 35.52),
+    (31.35, 35.47),
+    (31.20, 35.42),
+    (31.18, 35.38),
+    (31.32, 35.40),
+    (31.48, 35.43),
+    (31.65, 35.47),
+    (31.78, 35.50),
+)
+
+# Cauce aproximado del Jordán.
+CAUCE_JORDAN: Final[tuple[tuple[float, float], ...]] = (
+    (33.25, 35.62),
+    (33.00, 35.60),
+    (32.85, 35.60),
+    (32.75, 35.59),
+    (32.55, 35.57),
+    (32.30, 35.56),
+    (32.00, 35.55),
+    (31.80, 35.55),
+    (31.60, 35.52),
+    (31.45, 35.48),
+    (31.25, 35.43),
+)
+
+
+class VistaMapa(ctk.CTkToplevel):
+    """Ventana con el mapa interactivo de Israel y la región."""
+
+    def __init__(
+        self,
+        maestro: ctk.CTk,
+        *,
+        ruta_lugares: str | Path = RUTA_DATOS_LUGARES,
+        ruta_viajes: str | Path = RUTA_DATOS_VIAJES,
+        ruta_fondo: str | Path = RUTA_MAPA_BASE,
+        datos: DatosMapa | None = None,
+    ) -> None:
+        """Crea la vista y carga los datos geográficos.
+
+        Args:
+            maestro: Ventana principal.
+            ruta_lugares: JSON con los lugares bíblicos.
+            ruta_viajes: JSON con las etapas de la vida de Jesús.
+            ruta_fondo: Imagen opcional usada como fondo del mapa.
+            datos: Datos ya cargados. Se usa en pruebas para evitar leer
+                archivos o para inyectar un conjunto controlado.
+
+        Raises:
+            ErrorMapas: Si los archivos de datos no son válidos.
+        """
+        super().__init__(maestro)
+        self._maestro = maestro
+        self._datos = datos or cargar_datos(ruta_lugares, ruta_viajes)
+        if not self._datos.etapas:
+            raise ErrorMapas("No hay etapas para mostrar en el mapa.")
+
+        self._transformacion = TransformacionMapa()
+        self._fondo_original = self._cargar_fondo(ruta_fondo)
+        self._fondo_photo: ImageTk.PhotoImage | None = None
+        self._cache_fondo: (
+            tuple[tuple[int, int, int, int, int, int], ImageTk.PhotoImage]
+            | None
+        ) = None
+
+        self._indice_etapa = 0
+        self._lugar_seleccionado: str | None = None
+        self._items_lugar: dict[str, tuple[int, int]] = {}
+        self._hover_id: str | None = None
+
+        self._arrastrando = False
+        self._ultimo_punto = (0, 0)
+        self._movido = False
+
+        self._id_redibujo: str | None = None
+        self._id_animacion: str | None = None
+        self._id_reproduccion: str | None = None
+        self._animacion: dict[str, Any] | None = None
+        self._reproduciendo = False
+        self._actualizando_slider = False
+        self._posicionada = False
+        self._cerrada = False
+
+        self._configurar_ventana()
+        self._construir_interfaz()
+        self._conectar_eventos()
+        self._actualizar_etapa(0, animar=False)
+        self.withdraw()
+
+    # ------------------------------------------------------------------
+    # Construcción
+    # ------------------------------------------------------------------
+
+    def _configurar_ventana(self) -> None:
+        """Aplica título, tamaño y colores de la ventana."""
+        self.title(f"Mapas bíblicos · {NOMBRE_APP}")
+        self.geometry(f"{ANCHO_VENTANA}x{ALTO_VENTANA}")
+        self.minsize(ANCHO_MINIMO, ALTO_MINIMO)
+        self.configure(fg_color=TEMA.fondo)
+        try:
+            self.transient(self._maestro)
+        except tk.TclError:
+            pass
+
+    def _construir_interfaz(self) -> None:
+        """Crea la cabecera, el lienzo, el panel y la línea de tiempo."""
+        self.grid_rowconfigure(1, weight=1)
+        self.grid_columnconfigure(0, weight=1)
+
+        cabecera = ctk.CTkFrame(self, fg_color="transparent")
+        cabecera.grid(row=0, column=0, sticky="ew", padx=22, pady=(16, 8))
+        cabecera.grid_columnconfigure(0, weight=1)
+
+        ctk.CTkLabel(
+            cabecera,
+            text="Mapas bíblicos",
+            font=(TEMA.fuente_titulo, 25, "bold"),
+            text_color=TEMA.dorado,
+            anchor="w",
+        ).grid(row=0, column=0, sticky="w")
+
+        ctk.CTkLabel(
+            cabecera,
+            text="Lugares y recorridos de la vida de Jesús",
+            font=(TEMA.fuente_cuerpo, 11),
+            text_color=TEMA.texto_secundario,
+            anchor="w",
+        ).grid(row=1, column=0, sticky="w", pady=(2, 0))
+
+        BotonSecundario(
+            cabecera,
+            text="⟲  Restablecer vista",
+            height=32,
+            command=self._restablecer_vista,
+        ).grid(row=0, column=1, rowspan=2, sticky="e")
+
+        cuerpo = ctk.CTkFrame(self, fg_color="transparent")
+        cuerpo.grid(row=1, column=0, sticky="nsew", padx=22)
+        cuerpo.grid_rowconfigure(0, weight=1)
+        cuerpo.grid_columnconfigure(0, weight=1)
+
+        marco_lienzo = ctk.CTkFrame(
+            cuerpo,
+            fg_color=TEMA.fondo_secundario,
+            corner_radius=12,
+            border_width=1,
+            border_color=TEMA.borde,
+        )
+        marco_lienzo.grid(row=0, column=0, sticky="nsew")
+        marco_lienzo.grid_rowconfigure(0, weight=1)
+        marco_lienzo.grid_columnconfigure(0, weight=1)
+
+        self._lienzo = ctk.CTkCanvas(
+            marco_lienzo,
+            background=COLOR_FONDO_MAPA,
+            highlightthickness=0,
+            bd=0,
+        )
+        self._lienzo.grid(row=0, column=0, sticky="nsew", padx=2, pady=2)
+
+        self._panel = ctk.CTkScrollableFrame(
+            cuerpo,
+            width=ANCHO_PANEL,
+            fg_color=TEMA.fondo_secundario,
+            corner_radius=12,
+            border_width=1,
+            border_color=TEMA.borde,
+            scrollbar_button_color=TEMA.borde,
+            scrollbar_button_hover_color=TEMA.dorado_oscuro,
+        )
+        self._panel.grid(row=0, column=1, sticky="nsew", padx=(10, 0))
+        self._panel.grid_columnconfigure(0, weight=1)
+
+        self._construir_panel_detalle()
+        self._construir_linea_tiempo()
+
+        pie = ctk.CTkFrame(self, fg_color="transparent")
+        pie.grid(row=3, column=0, sticky="ew", padx=22, pady=(6, 12))
+        pie.grid_columnconfigure(0, weight=1)
+
+        self._estado = ctk.CTkLabel(
+            pie,
+            text="Rueda del ratón: zoom · Arrastrar: mover · Clic: detalle",
+            font=(TEMA.fuente_cuerpo, 10),
+            text_color=TEMA.texto_secundario,
+            anchor="w",
+        )
+        self._estado.grid(row=0, column=0, sticky="ew")
+
+    def _construir_panel_detalle(self) -> None:
+        """Crea el panel lateral con el lugar y la etapa actual."""
+        ctk.CTkLabel(
+            self._panel,
+            text="Lugar seleccionado",
+            font=(TEMA.fuente_cuerpo, 11, "bold"),
+            text_color=TEMA.dorado,
+            anchor="w",
+        ).grid(row=0, column=0, sticky="ew", padx=14, pady=(14, 4))
+
+        self._nombre_lugar = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_cuerpo, 18, "bold"),
+            text_color=TEMA.texto,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_PANEL - 40,
+        )
+        self._nombre_lugar.grid(row=1, column=0, sticky="ew", padx=14)
+
+        self._pasaje_lugar = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_lectura, 12, "italic"),
+            text_color=TEMA.dorado_claro,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_PANEL - 40,
+        )
+        self._pasaje_lugar.grid(row=2, column=0, sticky="ew", padx=14, pady=(2, 0))
+
+        self._region_lugar = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_cuerpo, 10),
+            text_color=TEMA.texto_secundario,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_PANEL - 40,
+        )
+        self._region_lugar.grid(row=3, column=0, sticky="ew", padx=14, pady=(2, 0))
+
+        self._descripcion_lugar = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_cuerpo, 12),
+            text_color=TEMA.texto,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_PANEL - 40,
+        )
+        self._descripcion_lugar.grid(
+            row=4, column=0, sticky="ew", padx=14, pady=(8, 0)
+        )
+
+        self._coordenadas = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_cuerpo, 9),
+            text_color=TEMA.texto_secundario,
+            anchor="w",
+        )
+        self._coordenadas.grid(row=5, column=0, sticky="ew", padx=14, pady=(4, 0))
+
+        ctk.CTkFrame(
+            self._panel, height=1, fg_color=TEMA.borde
+        ).grid(row=6, column=0, sticky="ew", padx=14, pady=12)
+
+        ctk.CTkLabel(
+            self._panel,
+            text="Etapa actual",
+            font=(TEMA.fuente_cuerpo, 11, "bold"),
+            text_color=TEMA.dorado,
+            anchor="w",
+        ).grid(row=7, column=0, sticky="ew", padx=14)
+
+        self._nombre_etapa = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_cuerpo, 16, "bold"),
+            text_color=TEMA.texto,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_PANEL - 40,
+        )
+        self._nombre_etapa.grid(row=8, column=0, sticky="ew", padx=14, pady=(2, 0))
+
+        self._pasaje_etapa = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_lectura, 11, "italic"),
+            text_color=TEMA.dorado_claro,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_PANEL - 40,
+        )
+        self._pasaje_etapa.grid(row=9, column=0, sticky="ew", padx=14)
+
+        self._descripcion_etapa = ctk.CTkLabel(
+            self._panel,
+            text="",
+            font=(TEMA.fuente_cuerpo, 11),
+            text_color=TEMA.texto_secundario,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_PANEL - 40,
+        )
+        self._descripcion_etapa.grid(
+            row=10, column=0, sticky="ew", padx=14, pady=(6, 0)
+        )
+
+        ctk.CTkLabel(
+            self._panel,
+            text="Lugares de la etapa",
+            font=(TEMA.fuente_cuerpo, 11, "bold"),
+            text_color=TEMA.dorado,
+            anchor="w",
+        ).grid(row=11, column=0, sticky="ew", padx=14, pady=(12, 4))
+
+        self._marco_lugares = ctk.CTkFrame(
+            self._panel, fg_color="transparent"
+        )
+        self._marco_lugares.grid(row=12, column=0, sticky="ew", padx=10, pady=(0, 14))
+        self._marco_lugares.grid_columnconfigure(0, weight=1)
+
+    def _construir_linea_tiempo(self) -> None:
+        """Crea el control deslizante y los botones de reproducción."""
+        linea = ctk.CTkFrame(
+            self,
+            fg_color=TEMA.fondo_secundario,
+            corner_radius=12,
+            border_width=1,
+            border_color=TEMA.borde,
+        )
+        linea.grid(row=2, column=0, sticky="ew", padx=22, pady=(10, 0))
+        linea.grid_columnconfigure(0, weight=1)
+
+        self._etiqueta_etapa = ctk.CTkLabel(
+            linea,
+            text="",
+            font=(TEMA.fuente_cuerpo, 12, "bold"),
+            text_color=TEMA.texto,
+            anchor="w",
+        )
+        self._etiqueta_etapa.grid(
+            row=0, column=0, sticky="ew", padx=14, pady=(10, 0)
+        )
+
+        controles = ctk.CTkFrame(linea, fg_color="transparent")
+        controles.grid(row=1, column=0, sticky="ew", padx=14, pady=(6, 10))
+        controles.grid_columnconfigure(3, weight=1)
+
+        BotonSecundario(
+            controles,
+            text="◀  Anterior",
+            width=92,
+            height=30,
+            command=lambda: self._ir_a_etapa(self._indice_etapa - 1),
+        ).grid(row=0, column=0, padx=(0, 6))
+
+        self._boton_reproducir = BotonDorado(
+            controles,
+            text="▶  Reproducir",
+            width=126,
+            height=30,
+            command=self._alternar_reproduccion,
+        )
+        self._boton_reproducir.grid(row=0, column=1, padx=(0, 6))
+
+        BotonSecundario(
+            controles,
+            text="Siguiente  ▶",
+            width=92,
+            height=30,
+            command=lambda: self._ir_a_etapa(self._indice_etapa + 1),
+        ).grid(row=0, column=2, padx=(0, 10))
+
+        self._slider = ctk.CTkSlider(
+            controles,
+            from_=0,
+            to=max(1, len(self._datos.etapas) - 1),
+            number_of_steps=max(1, len(self._datos.etapas) - 1),
+            command=self._al_mover_slider,
+            progress_color=TEMA.dorado,
+            button_color=TEMA.dorado,
+            button_hover_color=TEMA.dorado_claro,
+            fg_color=TEMA.fondo_terciario,
+            height=18,
+        )
+        self._slider.grid(row=0, column=3, sticky="ew", padx=(0, 10))
+        self._slider.set(0)
+
+        self._contador = ctk.CTkLabel(
+            controles,
+            text="",
+            font=(TEMA.fuente_cuerpo, 11, "bold"),
+            text_color=TEMA.dorado,
+            width=48,
+        )
+        self._contador.grid(row=0, column=4)
+
+    def _conectar_eventos(self) -> None:
+        """Asocia el zoom, el arrastre y el cierre con el lienzo."""
+        self._lienzo.bind("<Configure>", self._al_redimensionar)
+        self._lienzo.bind("<MouseWheel>", self._al_rueda)
+        self._lienzo.bind("<Button-4>", self._al_rueda_linux)
+        self._lienzo.bind("<Button-5>", self._al_rueda_linux)
+        self._lienzo.bind("<ButtonPress-1>", self._iniciar_arrastre)
+        self._lienzo.bind("<B1-Motion>", self._mover_arrastre)
+        self._lienzo.bind("<ButtonRelease-1>", self._terminar_arrastre)
+        self.protocol("WM_DELETE_WINDOW", self._cerrar)
+        self.bind("<Escape>", lambda _evento: self._cerrar())
+
+    # ------------------------------------------------------------------
+    # API pública
+    # ------------------------------------------------------------------
+
+    def mostrar(self) -> None:
+        """Muestra la ventana y le da el foco."""
+        if not self._posicionada:
+            self._posicionada = True
+            mostrar_centrada(self, self._maestro, ANCHO_VENTANA, ALTO_VENTANA)
+        else:
+            self.deiconify()
+        self.lift()
+        try:
+            self.focus_force()
+        except tk.TclError:
+            pass
+
+    def cerrar(self) -> None:
+        """Detiene las animaciones y cierra la ventana."""
+        self._cerrada = True
+        self._detener_reproduccion()
+        self._detener_animacion()
+        if self._id_redibujo is not None:
+            try:
+                self.after_cancel(self._id_redibujo)
+            except tk.TclError:
+                pass
+            self._id_redibujo = None
+        try:
+            self.destroy()
+        except tk.TclError:
+            pass
+
+    # ------------------------------------------------------------------
+    # Fondo
+    # ------------------------------------------------------------------
+
+    def _cargar_fondo(self, ruta: str | Path) -> Image.Image | None:
+        """Carga la imagen de fondo si existe; si falla, usa el generado."""
+        camino = Path(ruta)
+        if not camino.is_file():
+            logger.info(
+                "No se encontró %s; se usará el fondo esquemático.",
+                camino,
+            )
+            return None
+        try:
+            return Image.open(camino).convert("RGB")
+        except (OSError, ValueError):
+            logger.exception("No se pudo abrir la imagen de fondo %s", camino)
+            return None
+
+    def _dibujar_fondo(self) -> None:
+        """Dibuja la imagen o el fondo esquemático y los rótulos fijos."""
+        if self._fondo_original is not None:
+            self._dibujar_fondo_imagen()
+        else:
+            self._dibujar_fondo_generado()
+        self._dibujar_rotulos_fijos()
+
+    def _dibujar_fondo_imagen(self) -> None:
+        """Dibuja solo la porción visible de la imagen de fondo."""
+        transformacion = self._transformacion
+        x0, y0 = transformacion.a_mundo(0, 0)
+        x1, y1 = transformacion.a_mundo(
+            transformacion.ancho, transformacion.alto
+        )
+        x0 = max(0.0, min(transformacion.ancho, x0))
+        y0 = max(0.0, min(transformacion.alto, y0))
+        x1 = max(0.0, min(transformacion.ancho, x1))
+        y1 = max(0.0, min(transformacion.alto, y1))
+        if x1 <= x0 or y1 <= y0:
+            return
+
+        imagen = self._fondo_original
+        assert imagen is not None
+        escala_x = imagen.width / transformacion.ancho
+        escala_y = imagen.height / transformacion.alto
+        caja = (
+            int(math.floor(x0 * escala_x)),
+            int(math.floor(y0 * escala_y)),
+            int(math.ceil(x1 * escala_x)),
+            int(math.ceil(y1 * escala_y)),
+        )
+        caja = (
+            max(0, caja[0]),
+            max(0, caja[1]),
+            min(imagen.width, caja[2]),
+            min(imagen.height, caja[3]),
+        )
+        if caja[2] <= caja[0] or caja[3] <= caja[1]:
+            return
+
+        destino_x, destino_y = transformacion.a_pantalla(x0, y0)
+        destino_x2, destino_y2 = transformacion.a_pantalla(x1, y1)
+        ancho = max(1, int(round(destino_x2 - destino_x)))
+        alto = max(1, int(round(destino_y2 - destino_y)))
+
+        clave = (caja[0], caja[1], caja[2], caja[3], ancho, alto)
+        if self._cache_fondo is not None and self._cache_fondo[0] == clave:
+            foto = self._cache_fondo[1]
+        else:
+            recorte = imagen.crop(caja)
+            recorte = recorte.resize((ancho, alto), Image.Resampling.BILINEAR)
+            foto = ImageTk.PhotoImage(recorte)
+            self._cache_fondo = (clave, foto)
+        self._fondo_photo = foto
+        self._lienzo.create_image(
+            destino_x,
+            destino_y,
+            image=foto,
+            anchor="nw",
+            tags=("mapa", "fondo"),
+        )
+
+    def _dibujar_fondo_generado(self) -> None:
+        """Dibuja un mapa esquemático cuando no hay imagen de fondo."""
+        transformacion = self._transformacion
+
+        def punto(latitud: float, longitud: float) -> tuple[float, float]:
+            return transformacion.proyectar(latitud, longitud)
+
+        self._lienzo.create_rectangle(
+            0,
+            0,
+            transformacion.ancho,
+            transformacion.alto,
+            fill=COLOR_FONDO_MAPA,
+            outline="",
+            tags=("mapa", "fondo"),
+        )
+
+        costa = [punto(lat, lon) for lat, lon in COSTA_MEDITERRANEA]
+        tierra = costa + [
+            transformacion.a_pantalla(
+                transformacion.ancho + 600, transformacion.alto + 600
+            ),
+            transformacion.a_pantalla(transformacion.ancho + 600, -600),
+        ]
+        self._lienzo.create_polygon(
+            *self._aplanar(tierra),
+            fill=COLOR_TIERRA,
+            outline=COLOR_COSTA,
+            width=1,
+            tags=("mapa", "fondo"),
+        )
+
+        # Franja más seca al este del Jordán y en el Néguev.
+        desierto = [
+            punto(33.20, 35.65),
+            punto(32.90, 35.75),
+            punto(32.45, 35.70),
+            punto(32.00, 35.65),
+            punto(31.60, 35.60),
+            punto(31.20, 35.50),
+            punto(30.85, 35.10),
+            punto(30.85, 36.55),
+            punto(33.20, 36.55),
+        ]
+        self._lienzo.create_polygon(
+            *self._aplanar(desierto),
+            fill=COLOR_TIERRA_SECA,
+            outline="",
+            tags=("mapa", "fondo"),
+        )
+
+        self._dibujar_grilla(punto)
+
+        galilea_x1, galilea_y1 = punto(32.86, 35.53)
+        galilea_x2, galilea_y2 = punto(32.74, 35.65)
+        self._lienzo.create_oval(
+            min(galilea_x1, galilea_x2),
+            min(galilea_y1, galilea_y2),
+            max(galilea_x1, galilea_x2),
+            max(galilea_y1, galilea_y2),
+            fill=COLOR_AGUA,
+            outline=COLOR_AGUA_CLARA,
+            width=1,
+            tags=("mapa", "fondo"),
+        )
+        self._lienzo.create_polygon(
+            *self._aplanar(
+                [punto(lat, lon) for lat, lon in CONTORNO_MAR_MUERTO]
+            ),
+            fill=COLOR_AGUA,
+            outline=COLOR_AGUA_CLARA,
+            width=1,
+            tags=("mapa", "fondo"),
+        )
+
+        jordan = [punto(lat, lon) for lat, lon in CAUCE_JORDAN]
+        self._lienzo.create_line(
+            *self._aplanar(jordan),
+            fill=COLOR_AGUA_CLARA,
+            width=3,
+            smooth=True,
+            tags=("mapa", "fondo"),
+        )
+        self._lienzo.create_line(
+            *self._aplanar(costa),
+            fill=COLOR_COSTA,
+            width=2,
+            smooth=True,
+            tags=("mapa", "fondo"),
+        )
+
+        etiquetas = (
+            ("Mar Mediterráneo", 32.35, 34.25, 12, "#5F87A8"),
+            ("Galilea", 32.93, 35.30, 14, "#6F8F7A"),
+            ("Samaria", 32.20, 35.10, 13, "#6F8F7A"),
+            ("Judea", 31.58, 35.00, 13, "#6F8F7A"),
+            ("Néguev", 30.98, 34.92, 12, "#7C8C75"),
+            ("Fenicia", 33.33, 35.10, 11, "#7C8C75"),
+            ("Siria", 33.42, 36.10, 12, "#7C8C75"),
+            ("Desierto de Judea", 31.62, 35.36, 10, "#7C8C75"),
+            ("Río Jordán", 32.15, 35.66, 10, "#5F87A8"),
+            ("Mar de Galilea", 32.66, 35.68, 10, "#5F87A8"),
+            ("Mar Muerto", 31.28, 35.62, 10, "#5F87A8"),
+        )
+        for texto, lat, lon, tamano, color in etiquetas:
+            x, y = punto(lat, lon)
+            self._lienzo.create_text(
+                x,
+                y,
+                text=texto,
+                fill=color,
+                font=("Georgia", tamano, "italic"),
+                tags=("mapa", "fondo"),
+            )
+
+    def _dibujar_grilla(self, punto: Any) -> None:
+        """Dibuja una grilla de referencia con latitudes y longitudes."""
+        transformacion = self._transformacion
+        limites = transformacion.limites
+        for longitud in (
+            34.0,
+            34.5,
+            35.0,
+            35.5,
+            36.0,
+            36.5,
+        ):
+            x, y0 = punto(limites.lat_max, longitud)
+            _, y1 = punto(limites.lat_min, longitud)
+            self._lienzo.create_line(
+                x,
+                y0,
+                x,
+                y1,
+                fill=COLOR_GRILLA,
+                dash=(2, 6),
+                tags=("mapa", "fondo"),
+            )
+            self._lienzo.create_text(
+                x,
+                min(transformacion.alto - 4, y1 + 10),
+                text=f"{longitud:.1f}°E",
+                fill="#6B8299",
+                font=("Segoe UI", 8),
+                tags=("mapa", "fondo"),
+            )
+        for latitud in (
+            31.0,
+            31.5,
+            32.0,
+            32.5,
+            33.0,
+            33.5,
+        ):
+            x0, y = punto(latitud, limites.lon_min)
+            x1, _ = punto(latitud, limites.lon_max)
+            self._lienzo.create_line(
+                x0,
+                y,
+                x1,
+                y,
+                fill=COLOR_GRILLA,
+                dash=(2, 6),
+                tags=("mapa", "fondo"),
+            )
+            self._lienzo.create_text(
+                6,
+                y,
+                text=f"{latitud:.1f}°N",
+                anchor="w",
+                fill="#6B8299",
+                font=("Segoe UI", 8),
+                tags=("mapa", "fondo"),
+            )
+
+    def _dibujar_rotulos_fijos(self) -> None:
+        """Añade el título, la rosa de los vientos y la nota del fondo."""
+        transformacion = self._transformacion
+        self._lienzo.create_text(
+            18,
+            16,
+            text="Israel y la región",
+            anchor="nw",
+            fill=TEMA.dorado,
+            font=("Georgia", 16, "bold"),
+            tags=("mapa", "fondo"),
+        )
+
+        centro_x = transformacion.ancho - 42
+        centro_y = 46
+        self._lienzo.create_oval(
+            centro_x - 18,
+            centro_y - 18,
+            centro_x + 18,
+            centro_y + 18,
+            outline=TEMA.borde,
+            width=1,
+            tags=("mapa", "fondo"),
+        )
+        self._lienzo.create_line(
+            centro_x,
+            centro_y + 12,
+            centro_x,
+            centro_y - 12,
+            fill=TEMA.dorado,
+            width=2,
+            arrow="last",
+            tags=("mapa", "fondo"),
+        )
+        self._lienzo.create_text(
+            centro_x,
+            centro_y - 27,
+            text="N",
+            fill=TEMA.dorado_claro,
+            font=("Segoe UI", 9, "bold"),
+            tags=("mapa", "fondo"),
+        )
+
+        nota = (
+            "Fondo: assets/mapa_base.png"
+            if self._fondo_original is not None
+            else "Fondo generado · coloca assets/mapa_base.png para usar un mapa propio"
+        )
+        self._lienzo.create_text(
+            18,
+            transformacion.alto - 14,
+            text=nota,
+            anchor="sw",
+            fill="#7C93A8",
+            font=("Segoe UI", 9),
+            tags=("mapa", "fondo"),
+        )
+
+    # ------------------------------------------------------------------
+    # Rutas y marcadores
+    # ------------------------------------------------------------------
+
+    @property
+    def _etapa_actual(self) -> Etapa:
+        """Etapa seleccionada en la línea de tiempo."""
+        return self._datos.etapas[self._indice_etapa]
+
+    def _dibujar_rutas(self) -> None:
+        """Dibuja el recorrido completo de la etapa como guía punteada."""
+        etapa = self._etapa_actual
+        ruta = seleccionar_ruta_por_etapa(etapa, self._datos.lugares)
+        if len(ruta) < 2:
+            return
+        puntos = [
+            self._transformacion.proyectar(lugar.latitud, lugar.longitud)
+            for lugar in ruta
+        ]
+        self._lienzo.create_line(
+            *self._aplanar(puntos),
+            fill="#07121F",
+            width=5,
+            smooth=True,
+            tags=("mapa", "ruta_fondo"),
+        )
+        self._lienzo.create_line(
+            *self._aplanar(puntos),
+            fill=etapa.color,
+            width=2,
+            dash=(7, 5),
+            smooth=True,
+            tags=("mapa", "ruta_fondo"),
+        )
+
+    def _dibujar_marcadores(self) -> None:
+        """Dibuja todos los lugares y resalta los de la etapa actual."""
+        etapa = self._etapa_actual
+        lugares_etapa = set(etapa.lugares)
+        seleccionado = self._lugar_seleccionado
+
+        for indice, lugar in enumerate(self._datos.lugares.values()):
+            x, y = self._transformacion.proyectar(
+                lugar.latitud, lugar.longitud
+            )
+            es_etapa = lugar.id in lugares_etapa
+            es_seleccionado = lugar.id == seleccionado
+            radio = RADIO_ETAPA if es_etapa else RADIO_OTRO
+            relleno = etapa.color if es_etapa else COLOR_MARCADOR
+            borde = (
+                TEMA.dorado_claro
+                if es_seleccionado
+                else (TEMA.texto if es_etapa else TEMA.borde)
+            )
+            grosor = 2 if es_seleccionado else 1
+
+            oval = self._lienzo.create_oval(
+                x - radio,
+                y - radio,
+                x + radio,
+                y + radio,
+                fill=relleno,
+                outline=borde,
+                width=grosor,
+                tags=("mapa", "marcador", f"lugar:{lugar.id}"),
+            )
+
+            if x > self._transformacion.ancho - 150:
+                texto_x, ancla = x - 10, "e"
+            else:
+                texto_x, ancla = x + 10, "w"
+            texto_y = y - 9 if indice % 2 == 0 else y + 9
+            color_texto = (
+                TEMA.texto
+                if es_etapa or es_seleccionado
+                else COLOR_ETIQUETA
+            )
+            texto = self._lienzo.create_text(
+                texto_x,
+                texto_y,
+                text=lugar.nombre,
+                anchor=ancla,
+                fill=color_texto,
+                font=(
+                    TEMA.fuente_cuerpo,
+                    9,
+                    "bold" if es_etapa or es_seleccionado else "normal",
+                ),
+                tags=("mapa", "marcador", f"lugar:{lugar.id}"),
+            )
+            self._items_lugar[lugar.id] = (oval, texto)
+
+            etiqueta = f"lugar:{lugar.id}"
+            self._lienzo.tag_bind(
+                etiqueta,
+                "<Enter>",
+                lambda _evento, lid=lugar.id: self._al_entrar(lid),
+            )
+            self._lienzo.tag_bind(
+                etiqueta,
+                "<Leave>",
+                lambda _evento, lid=lugar.id: self._al_salir(lid),
+            )
+            self._lienzo.tag_bind(
+                etiqueta,
+                "<Button-1>",
+                lambda _evento, lid=lugar.id: self._seleccionar_lugar(lid),
+            )
+
+        if seleccionado in self._items_lugar:
+            oval, _ = self._items_lugar[seleccionado]
+            x1, y1, x2, y2 = self._lienzo.coords(oval)
+            centro_x = (x1 + x2) / 2
+            centro_y = (y1 + y2) / 2
+            self._lienzo.create_oval(
+                centro_x - 13,
+                centro_y - 13,
+                centro_x + 13,
+                centro_y + 13,
+                outline=TEMA.dorado,
+                width=2,
+                tags=("mapa", "seleccion"),
+            )
+
+    def _al_entrar(self, lugar_id: str) -> None:
+        """Resalta un marcador cuando el cursor pasa por encima."""
+        if lugar_id == self._hover_id:
+            return
+        self._al_salir(self._hover_id or "")
+        self._hover_id = lugar_id
+        lugar = self._datos.lugares.get(lugar_id)
+        items = self._items_lugar.get(lugar_id)
+        if lugar is None or items is None:
+            return
+        oval, texto = items
+        try:
+            x1, y1, x2, y2 = self._lienzo.coords(oval)
+            centro_x = (x1 + x2) / 2
+            centro_y = (y1 + y2) / 2
+            self._lienzo.create_oval(
+                centro_x - 12,
+                centro_y - 12,
+                centro_x + 12,
+                centro_y + 12,
+                outline=TEMA.dorado_claro,
+                width=2,
+                tags=("mapa", "hover"),
+            )
+            self._lienzo.itemconfigure(oval, fill=TEMA.dorado_claro)
+            self._lienzo.itemconfigure(
+                texto,
+                fill=TEMA.texto,
+                font=(TEMA.fuente_cuerpo, 9, "bold"),
+            )
+            self._lienzo.tag_raise("hover")
+            self._lienzo.configure(cursor="hand2")
+            self._estado.configure(
+                text=f"{lugar.nombre} · {lugar.pasaje}"
+            )
+        except tk.TclError:
+            pass
+
+    def _al_salir(self, lugar_id: str) -> None:
+        """Restaura el marcador al quitar el cursor."""
+        if lugar_id and lugar_id == self._hover_id:
+            self._hover_id = None
+            self._lienzo.delete("hover")
+            lugar = self._datos.lugares.get(lugar_id)
+            items = self._items_lugar.get(lugar_id)
+            if lugar is not None and items is not None:
+                etapa = self._etapa_actual
+                es_etapa = lugar.id in etapa.lugares
+                seleccionado = lugar.id == self._lugar_seleccionado
+                oval, texto = items
+                try:
+                    self._lienzo.itemconfigure(
+                        oval,
+                        fill=etapa.color if es_etapa else COLOR_MARCADOR,
+                    )
+                    self._lienzo.itemconfigure(
+                        texto,
+                        fill=(
+                            TEMA.texto
+                            if es_etapa or seleccionado
+                            else COLOR_ETIQUETA
+                        ),
+                        font=(
+                            TEMA.fuente_cuerpo,
+                            9,
+                            "bold" if es_etapa or seleccionado else "normal",
+                        ),
+                    )
+                except tk.TclError:
+                    pass
+            self._lienzo.configure(cursor="fleur" if self._arrastrando else "")
+            self._estado.configure(
+                text="Rueda del ratón: zoom · Arrastrar: mover · Clic: detalle"
+            )
+
+    def _seleccionar_lugar(self, lugar_id: str) -> None:
+        """Muestra la descripción y el pasaje del lugar elegido."""
+        if lugar_id not in self._datos.lugares:
+            return
+        self._lugar_seleccionado = lugar_id
+        self._actualizar_detalle()
+        self._redibujar()
+        lugar = self._datos.lugares[lugar_id]
+        self._estado.configure(text=f"Seleccionado: {lugar.nombre}")
+
+    # ------------------------------------------------------------------
+    # Etapas, animación y reproducción
+    # ------------------------------------------------------------------
+
+    def _actualizar_etapa(self, indice: int, *, animar: bool = True) -> None:
+        """Cambia la etapa visible y actualiza el panel y la línea de tiempo."""
+        total = len(self._datos.etapas)
+        indice = max(0, min(total - 1, int(indice)))
+        self._indice_etapa = indice
+        etapa = self._etapa_actual
+
+        self._actualizando_slider = True
+        try:
+            self._slider.set(indice)
+        finally:
+            self._actualizando_slider = False
+
+        self._contador.configure(text=f"{indice + 1} / {total}")
+        self._etiqueta_etapa.configure(
+            text=f"Etapa {indice + 1} de {total} · {etapa.nombre}"
+        )
+        self._nombre_etapa.configure(text=etapa.nombre)
+        self._pasaje_etapa.configure(text=etapa.pasaje)
+        self._descripcion_etapa.configure(text=etapa.descripcion)
+
+        if etapa.lugares:
+            self._lugar_seleccionado = etapa.lugares[0]
+        elif self._lugar_seleccionado not in self._datos.lugares:
+            self._lugar_seleccionado = None
+        self._actualizar_detalle()
+        self._reconstruir_lugares_etapa()
+        self._redibujar()
+        if animar:
+            self._animar_ruta(etapa)
+
+    def _reconstruir_lugares_etapa(self) -> None:
+        """Vuelve a crear los botones de los lugares de la etapa."""
+        for hijo in self._marco_lugares.winfo_children():
+            hijo.destroy()
+        etapa = self._etapa_actual
+        lugares = seleccionar_lugares_por_etapa(etapa, self._datos.lugares)
+        for fila, lugar in enumerate(lugares):
+            boton = BotonSecundario(
+                self._marco_lugares,
+                text=f"●  {lugar.nombre}",
+                height=27,
+                font=(TEMA.fuente_cuerpo, 11),
+                anchor="w",
+                command=lambda lid=lugar.id: self._seleccionar_lugar(lid),
+            )
+            boton.grid(row=fila, column=0, sticky="ew", pady=1)
+
+    def _actualizar_detalle(self) -> None:
+        """Actualiza la ficha del lugar seleccionado."""
+        lugar = self._datos.lugares.get(self._lugar_seleccionado or "")
+        if lugar is None:
+            self._nombre_lugar.configure(text="Sin selección")
+            self._pasaje_lugar.configure(text="")
+            self._region_lugar.configure(text="")
+            self._descripcion_lugar.configure(
+                text="Haz clic en un marcador del mapa para ver su descripción."
+            )
+            self._coordenadas.configure(text="")
+            return
+        self._nombre_lugar.configure(text=lugar.nombre)
+        self._pasaje_lugar.configure(text=f"📖 {lugar.pasaje}")
+        self._region_lugar.configure(
+            text=lugar.region or "Región no indicada"
+        )
+        self._descripcion_lugar.configure(text=lugar.descripcion)
+        self._coordenadas.configure(
+            text=f"{lugar.latitud:.4f}° N · {lugar.longitud:.4f}° E"
+        )
+
+    def _animar_ruta(self, etapa: Etapa) -> None:
+        """Anima el recorrido de la etapa segmento a segmento."""
+        self._detener_animacion()
+        self._lienzo.delete("ruta_animada")
+        ruta = seleccionar_ruta_por_etapa(etapa, self._datos.lugares)
+        if len(ruta) < 2:
+            return
+        puntos = [
+            self._transformacion.proyectar(lugar.latitud, lugar.longitud)
+            for lugar in ruta
+        ]
+        self._animacion = {
+            "puntos": puntos,
+            "indice": 1,
+            "color": etapa.color,
+        }
+        self._id_animacion = self.after(
+            INTERVALO_ANIMACION_MS, self._paso_animacion
+        )
+
+    def _paso_animacion(self) -> None:
+        """Dibuja el siguiente segmento de la ruta animada."""
+        self._id_animacion = None
+        if self._cerrada or self._animacion is None:
+            return
+        datos = self._animacion
+        puntos = datos["puntos"]
+        indice = int(datos["indice"])
+        if indice >= len(puntos):
+            self._animacion = None
+            self._lienzo.delete("ruta_cabeza")
+            return
+
+        inicio = puntos[indice - 1]
+        fin = puntos[indice]
+        self._lienzo.create_line(
+            *inicio,
+            *fin,
+            fill=datos["color"],
+            width=4,
+            capstyle="round",
+            tags=("mapa", "ruta_animada"),
+        )
+        self._lienzo.delete("ruta_cabeza")
+        self._lienzo.create_oval(
+            fin[0] - 5,
+            fin[1] - 5,
+            fin[0] + 5,
+            fin[1] + 5,
+            fill=TEMA.dorado_claro,
+            outline=TEMA.fondo,
+            width=1,
+            tags=("mapa", "ruta_cabeza"),
+        )
+        datos["indice"] = indice + 1
+        self._id_animacion = self.after(
+            INTERVALO_ANIMACION_MS, self._paso_animacion
+        )
+
+    def _detener_animacion(self) -> None:
+        """Cancela la animación pendiente y borra la cabeza móvil."""
+        if self._id_animacion is not None:
+            try:
+                self.after_cancel(self._id_animacion)
+            except tk.TclError:
+                pass
+            self._id_animacion = None
+        self._animacion = None
+        try:
+            self._lienzo.delete("ruta_cabeza")
+        except tk.TclError:
+            pass
+
+    def _ir_a_etapa(self, indice: int) -> None:
+        """Salta a otra etapa y detiene la reproducción automática."""
+        self._detener_reproduccion()
+        self._actualizar_etapa(indice)
+
+    def _al_mover_slider(self, valor: float) -> None:
+        """Responde al movimiento manual de la línea de tiempo."""
+        if self._actualizando_slider:
+            return
+        indice = int(round(float(valor)))
+        if indice == self._indice_etapa:
+            return
+        self._detener_reproduccion()
+        self._actualizar_etapa(indice)
+
+    def _alternar_reproduccion(self) -> None:
+        """Inicia o pausa el recorrido cronológico de todas las etapas."""
+        if self._reproduciendo:
+            self._detener_reproduccion()
+        else:
+            self._iniciar_reproduccion()
+
+    def _iniciar_reproduccion(self) -> None:
+        """Comienza la reproducción desde la etapa actual."""
+        self._reproduciendo = True
+        self._boton_reproducir.configure(text="⏸  Pausar")
+        if self._indice_etapa >= len(self._datos.etapas) - 1:
+            self._actualizar_etapa(0)
+        else:
+            self._animar_ruta(self._etapa_actual)
+        self._id_reproduccion = self.after(
+            INTERVALO_REPRODUCCION_MS, self._avanzar_reproduccion
+        )
+
+    def _avanzar_reproduccion(self) -> None:
+        """Avanza a la siguiente etapa mientras la reproducción está activa."""
+        self._id_reproduccion = None
+        if self._cerrada or not self._reproduciendo:
+            return
+        if self._indice_etapa >= len(self._datos.etapas) - 1:
+            self._detener_reproduccion()
+            return
+        self._actualizar_etapa(self._indice_etapa + 1)
+        self._id_reproduccion = self.after(
+            INTERVALO_REPRODUCCION_MS, self._avanzar_reproduccion
+        )
+
+    def _detener_reproduccion(self) -> None:
+        """Detiene la reproducción automática y restaura el botón."""
+        self._reproduciendo = False
+        if self._id_reproduccion is not None:
+            try:
+                self.after_cancel(self._id_reproduccion)
+            except tk.TclError:
+                pass
+            self._id_reproduccion = None
+        try:
+            self._boton_reproducir.configure(text="▶  Reproducir")
+        except tk.TclError:
+            pass
+
+    # ------------------------------------------------------------------
+    # Zoom, arrastre y redibujo
+    # ------------------------------------------------------------------
+
+    def _al_redimensionar(self, evento: tk.Event[Any]) -> None:
+        """Adapta la proyección al tamaño actual del lienzo."""
+        ancho = int(evento.width)
+        alto = int(evento.height)
+        if ancho < 10 or alto < 10:
+            return
+        if (
+            abs(ancho - self._transformacion.ancho) < 2
+            and abs(alto - self._transformacion.alto) < 2
+        ):
+            return
+        self._transformacion.redimensionar(ancho, alto)
+        self._solicitar_redibujo()
+
+    def _al_rueda(self, evento: tk.Event[Any]) -> str:
+        """Acerca o aleja el mapa con la rueda del ratón."""
+        delta = int(getattr(evento, "delta", 0))
+        if delta == 0:
+            return "break"
+        factor = FACTOR_RUEDA if delta > 0 else 1 / FACTOR_RUEDA
+        self._zoom_en(evento.x, evento.y, factor)
+        return "break"
+
+    def _al_rueda_linux(self, evento: tk.Event[Any]) -> str:
+        """Gestiona los botones 4 y 5 de la rueda en Linux."""
+        factor = FACTOR_RUEDA if evento.num == 4 else 1 / FACTOR_RUEDA
+        self._zoom_en(evento.x, evento.y, factor)
+        return "break"
+
+    def _zoom_en(self, x: int, y: int, factor: float) -> None:
+        """Aplica el zoom manteniendo el punto del cursor."""
+        self._transformacion.zoom(x, y, factor)
+        self._solicitar_redibujo()
+        self._estado.configure(
+            text=f"Zoom {self._transformacion.escala * 100:.0f} %"
+        )
+
+    def _iniciar_arrastre(self, evento: tk.Event[Any]) -> None:
+        """Registra el inicio de un arrastre del mapa."""
+        self._arrastrando = True
+        self._ultimo_punto = (evento.x, evento.y)
+        self._movido = False
+        self._lienzo.configure(cursor="fleur")
+
+    def _mover_arrastre(self, evento: tk.Event[Any]) -> None:
+        """Desplaza el mapa mientras se arrastra con el ratón."""
+        if not self._arrastrando:
+            return
+        dx = evento.x - self._ultimo_punto[0]
+        dy = evento.y - self._ultimo_punto[1]
+        if abs(dx) + abs(dy) > 1:
+            self._movido = True
+        self._ultimo_punto = (evento.x, evento.y)
+        self._transformacion.arrastrar(dx, dy)
+        self._solicitar_redibujo()
+
+    def _terminar_arrastre(self, _evento: tk.Event[Any]) -> None:
+        """Finaliza el arrastre y restaura el cursor."""
+        self._arrastrando = False
+        self._lienzo.configure(cursor="")
+        if self._movido:
+            self._estado.configure(
+                text="Rueda del ratón: zoom · Arrastrar: mover · Clic: detalle"
+            )
+
+    def _restablecer_vista(self) -> None:
+        """Vuelve al encuadre completo del mapa."""
+        self._transformacion.restablecer()
+        self._solicitar_redibujo()
+        self._estado.configure(text="Vista restablecida")
+
+    def _solicitar_redibujo(self) -> None:
+        """Agrupa varias peticiones de redibujo en un solo ciclo de Tk."""
+        if self._id_redibujo is not None or self._cerrada:
+            return
+        self._id_redibujo = self.after(
+            INTERVALO_REDIBUJO_MS, self._redibujar
+        )
+
+    def _redibujar(self) -> None:
+        """Redibuja el fondo, la ruta y los marcadores."""
+        self._id_redibujo = None
+        if self._cerrada:
+            return
+        self._detener_animacion()
+        self._lienzo.delete("mapa")
+        self._items_lugar.clear()
+        self._hover_id = None
+        self._dibujar_fondo()
+        self._dibujar_rutas()
+        self._dibujar_marcadores()
+
+    def _aplanar(
+        self, puntos: list[tuple[float, float]] | tuple[tuple[float, float], ...]
+    ) -> list[float]:
+        """Convierte una lista de puntos en la secuencia que espera Tk."""
+        plano: list[float] = []
+        for x, y in puntos:
+            plano.extend((x, y))
+        return plano
+
+    # ------------------------------------------------------------------
+    # Cierre
+    # ------------------------------------------------------------------
+
+    def _cerrar(self) -> None:
+        """Cierra la vista desde el botón de la ventana o Escape."""
+        self.cerrar()
+
+
+__all__ = ["VistaMapa"]

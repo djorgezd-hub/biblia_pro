@@ -195,6 +195,75 @@ Todo el trabajo de red se ejecuta en un `ThreadPoolExecutor` y los resultados
 llegan al hilo de Tk por una cola. Las pruebas inyectan una sesión HTTP simulada
 y no realizan llamadas reales.
 
+## Mapas bíblicos interactivos
+
+La fase de mapas se separa en dos capas para poder probar la geografía sin
+Tkinter:
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `mapas/datos_lugares.json` | 48 lugares con `id`, `nombre`, `region`, `latitud`, `longitud`, `pasaje` y `descripcion`, más los límites del mapa. |
+| `mapas/datos_viajes.json` | Seis etapas ordenadas con `id`, `nombre`, `orden`, `color`, `pasaje`, `descripcion`, `lugares` y `ruta`. |
+| `mapas/geografia.py` | Carga y validación (`ErrorMapas`), modelos `Lugar`, `Etapa` y `DatosMapa`, proyección, zoom y selección por etapa. |
+| `ui/vista_mapa.py` | `CTkToplevel` con el lienzo, el panel de detalle, la línea de tiempo, la animación y el fondo. |
+
+### Proyección y coordenadas
+
+El mapa es plano y usa una proyección equirectangular: la latitud se convierte
+en la coordenada vertical y la longitud en la horizontal. Los límites por
+defecto (`LIMITES_ISRAEL`) son:
+
+- latitud: `30.8` a `33.7`
+- longitud: `34.0` a `36.6`
+
+`proyectar_coordenadas(latitud, longitud, ancho, alto, limites)` devuelve la
+esquina noroeste en `(0, 0)` y la sureste en `(ancho, alto)`. Los límites se
+leen del campo `limites` de `datos_lugares.json`; si falta, se usan los valores
+anteriores. Todos los lugares deben caer dentro de ese rectángulo.
+
+`TransformacionMapa` añade la escala (`1` a `10`), el desplazamiento y las
+conversiones entre píxeles de pantalla y coordenadas base. El zoom conserva el
+punto geográfico bajo el cursor y `limitar_desplazamiento` impide que el mapa
+deje huecos vacíos al arrastrarlo.
+
+### Interfaz
+
+`ui/vista_mapa.py` dibuja todos los lugares con etiquetas y resalta los de la
+etapa activa. El ratón resalta un marcador al pasar por encima y el clic abre su
+ficha en el panel lateral. La línea de tiempo usa un `CTkSlider` con una parada
+por etapa; **Anterior**, **Siguiente**, **Reproducir** y **Pausar** controlan la
+secuencia. La ruta se dibuja como guía punteada y se anima segmento a segmento
+con `after`; cada cambio de etapa reinicia la animación. La rueda del ratón hace
+zoom y el arrastre mueve el mapa. **Restablecer vista** vuelve al encuadre
+completo.
+
+La ventana se abre desde el botón **🗺 Mapas bíblicos** de la barra lateral. Si
+los datos no son válidos, `ErrorMapas` se captura en `ui/ventana_principal.py` y
+se muestra un aviso sin cerrar la aplicación.
+
+### Fondo del mapa
+
+La vista usa `assets/mapa_base.png` como fondo cuando el archivo existe. Si no
+existe, genera un mapa esquemático con la costa mediterránea, el mar de Galilea,
+el mar Muerto, el cauce del Jordán, una grilla de referencia y los rótulos de
+las regiones. En ese caso la esquina inferior izquierda lo indica.
+
+Para usar un mapa propio:
+
+1. Consigue una imagen de **dominio público** o con licencia compatible. Por
+   ejemplo, los mapas históricos de Wikimedia Commons marcados como *public
+   domain* o los del *Perry-Castañeda Library Map Collection* de la Universidad
+   de Texas, que indica la licencia de cada mapa.
+2. Guarda la imagen como `assets/mapa_base.png`. La vista la redimensiona, así
+   que conviene usar una resolución de al menos 1200 × 1400 píxeles.
+3. Ajusta el encuadre a los límites de `datos_lugares.json`: la imagen debe
+   cubrir Israel y la región entre las latitudes `30.8`–`33.7` y las longitudes
+   `34.0`–`36.6`, con el norte arriba. Si tu mapa cubre otro rectángulo,
+   actualiza el campo `limites` del JSON para que los marcadores coincidan.
+4. Anota la fuente y la licencia en el pie del mapa o en la documentación del
+   proyecto. La aplicación no incluye una imagen con derechos: el fondo
+   generado evita depender de un archivo externo.
+
 ## Cómo ampliar la concordancia
 
 `data/concordancia.json` es un JSON con esta forma:
@@ -255,12 +324,12 @@ biblia_pro/
 ├── data/          # SQLite, textos fuente, JSON de sinónimos, concordancia, referencias y versículos diarios
 ├── ui/            # ventanas, paneles y componentes
 ├── ai/            # embeddings y asistente con la API de Claude
-├── mapas/         # datos y vista de mapas
+├── mapas/         # datos JSON, geografía y vista de mapas interactivos
 ├── mascota/       # personaje animado 2D
 ├── escenas3d/     # launcher pywebview y archivos web
 │   └── web/       # index.html, JS, CSS, vendor/three
 ├── rust_biblia/   # crate de Rust (PyO3 + maturin)
-├── assets/
+├── assets/        # recursos; mapa_base.png opcional para el fondo del mapa
 ├── tests/
 └── docs/
 ```
@@ -276,7 +345,7 @@ biblia_pro/
 | 4 | Búsqueda: FTS5, sinónimos y concordancia | [x] |
 | 5 | Plan de lectura | [ ] |
 | 6 | Asistente con IA (Anthropic) y embeddings locales | [ ] |
-| 7 | Mapas bíblicos interactivos | [ ] |
+| 7 | Mapas bíblicos interactivos | [x] |
 | 8 | Mascota animada 2D | [ ] |
 | 9 | Escenas 3D con Three.js y pywebview | [ ] |
 | 10 | Módulo Rust `biblia_rust` para búsqueda vectorial (opcional) | [x] |
@@ -294,3 +363,8 @@ biblia_pro/
 > El asistente con la API de Claude se desarrolló como «Fase 7» del plan
 > solicitado; en este roadmap corresponde a la fase 6. Incluye caché en SQLite,
 > manejo de errores sin cerrar la aplicación y pruebas con la API simulada.
+>
+> Los mapas interactivos se desarrollaron como «Fase 8» del plan solicitado; en
+> este roadmap corresponden a la fase 7. Incluyen 48 lugares, seis etapas de la
+> vida de Jesús, rutas animadas, línea de tiempo, zoom y arrastre, con un fondo
+> generado cuando falta `assets/mapa_base.png`.

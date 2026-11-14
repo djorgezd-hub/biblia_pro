@@ -55,6 +55,11 @@ RUTA_PREFERENCIAS: Final[Path] = DIRECTORIO_DATOS / "preferencias.json"
 RUTA_EMBEDDINGS: Final[Path] = DIRECTORIO_DATOS / "embeddings.npy"
 RUTA_METADATOS_EMBEDDINGS: Final[Path] = DIRECTORIO_DATOS / "embeddings.meta.json"
 
+# Mapas bíblicos
+RUTA_DATOS_LUGARES: Final[Path] = DIRECTORIO_MAPAS / "datos_lugares.json"
+RUTA_DATOS_VIAJES: Final[Path] = DIRECTORIO_MAPAS / "datos_viajes.json"
+RUTA_MAPA_BASE: Final[Path] = DIRECTORIO_ASSETS / "mapa_base.png"
+
 # Directorios que la aplicación puede crear en tiempo de ejecución
 DIRECTORIOS_REQUERIDOS: Final[tuple[Path, ...]] = (
     DIRECTORIO_DATOS,

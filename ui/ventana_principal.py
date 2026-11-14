@@ -28,6 +28,7 @@ from core.versiculo_diario import (
     ServicioVersiculoDiario,
     VersiculoDiario,
 )
+from mapas.geografia import ErrorMapas
 from ui.componentes import BotonSecundario
 from ui.configuracion import VentanaConfiguracion
 from ui.panel_asistente import PanelAsistente
@@ -35,6 +36,7 @@ from ui.panel_busqueda import PanelBusqueda
 from ui.panel_estudio import PanelEstudio
 from ui.tarjeta_diaria import TarjetaDiaria
 from ui.tema import TEMA, aplicar_tema
+from ui.vista_mapa import VistaMapa
 
 logger = logging.getLogger(__name__)
 
@@ -99,6 +101,7 @@ class VentanaPrincipal(ctk.CTk):
         self._panel_busqueda: PanelBusqueda | None = None
         self._panel_estudio: PanelEstudio | None = None
         self._panel_asistente: PanelAsistente | None = None
+        self._vista_mapa: VistaMapa | None = None
         self._versiculo_seleccionado: sqlite3.Row | None = None
         self._versiculo_pendiente: int | None = None
         self._id_aviso: str | None = None
@@ -272,6 +275,13 @@ class VentanaPrincipal(ctk.CTk):
             height=34,
             command=self._abrir_asistente,
         ).grid(row=3, column=0, sticky="ew", pady=(6, 0))
+
+        BotonSecundario(
+            pie,
+            text="🗺  Mapas bíblicos",
+            height=34,
+            command=self._abrir_mapa,
+        ).grid(row=4, column=0, sticky="ew", pady=(6, 0))
 
     def _construir_barra_superior(self) -> None:
         """Crea el selector de capítulo, la navegación y la búsqueda."""
@@ -836,6 +846,22 @@ class VentanaPrincipal(ctk.CTk):
             )
         self._panel_asistente.mostrar(referencia, str(fila["texto"]))
 
+    def _abrir_mapa(self) -> None:
+        """Abre la vista interactiva de los mapas bíblicos."""
+        if (
+            self._vista_mapa is None
+            or not self._vista_mapa.winfo_exists()
+        ):
+            try:
+                self._vista_mapa = VistaMapa(self)
+            except ErrorMapas as exc:
+                logger.exception("No se pudieron cargar los mapas bíblicos")
+                self._mostrar_aviso(
+                    f"No se pudieron cargar los mapas: {exc}", error=True
+                )
+                return
+        self._vista_mapa.mostrar()
+
     def _rueda_raton(self, evento: tk.Event[Any]) -> str:
         """Desplaza el texto con incrementos suaves."""
         if getattr(evento, "num", None) == 4:
@@ -1099,6 +1125,10 @@ class VentanaPrincipal(ctk.CTk):
         if self._panel_asistente is not None:
             self._panel_asistente.cerrar()
             self._panel_asistente = None
+
+        if self._vista_mapa is not None:
+            self._vista_mapa.cerrar()
+            self._vista_mapa = None
 
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         self.destroy()
