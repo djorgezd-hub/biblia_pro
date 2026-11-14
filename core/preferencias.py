@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 
 PREFERENCIAS_PREDETERMINADAS: Final[dict[str, Any]] = {
     "mostrar_tarjeta_diaria": True,
+    "mostrar_mascota": True,
 }
 
 
@@ -106,3 +107,12 @@ class Preferencias:
     def establecer_mostrar_tarjeta_diaria(self, valor: bool) -> None:
         """Activa o desactiva la tarjeta del versículo al iniciar."""
         self.establecer("mostrar_tarjeta_diaria", bool(valor))
+
+    @property
+    def mostrar_mascota(self) -> bool:
+        """Indica si la mascota debe mostrarse en la ventana principal."""
+        return bool(self.obtener("mostrar_mascota", True))
+
+    def establecer_mostrar_mascota(self, valor: bool) -> None:
+        """Activa o desactiva la mascota en la ventana principal."""
+        self.establecer("mostrar_mascota", bool(valor))

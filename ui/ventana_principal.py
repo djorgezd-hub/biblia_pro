@@ -22,13 +22,14 @@ from config import (
 )
 from core import navegacion
 from core.database import Database, ErrorBaseDatos
-from core.preferencias import Preferencias
+from core.preferencias import ErrorPreferencias, Preferencias
 from core.versiculo_diario import (
     ErrorVersiculoDiario,
     ServicioVersiculoDiario,
     VersiculoDiario,
 )
 from mapas.geografia import ErrorMapas
+from mascota.personaje import Mascota
 from ui.componentes import BotonSecundario
 from ui.configuracion import VentanaConfiguracion
 from ui.panel_asistente import PanelAsistente
@@ -102,6 +103,7 @@ class VentanaPrincipal(ctk.CTk):
         self._panel_estudio: PanelEstudio | None = None
         self._panel_asistente: PanelAsistente | None = None
         self._vista_mapa: VistaMapa | None = None
+        self._mascota: Mascota | None = None
         self._versiculo_seleccionado: sqlite3.Row | None = None
         self._versiculo_pendiente: int | None = None
         self._id_aviso: str | None = None
@@ -124,6 +126,10 @@ class VentanaPrincipal(ctk.CTk):
         self._actualizar_controles()
         self._cargar_capitulo_actual()
         self._id_sondeo = self.after(INTERVALO_COLA_MS, self._procesar_resultados)
+
+        if self._preferencias is None or self._preferencias.mostrar_mascota:
+            self._crear_mascota().mostrar()
+            self.after(900, self._saludar_mascota)
 
         if (
             self._servicio_diario is not None
@@ -918,8 +924,63 @@ class VentanaPrincipal(ctk.CTk):
         self._fuente_numero.configure(size=nuevo)
 
     # ------------------------------------------------------------------
-    # Versículo diario y configuración
+    # Mascota y versículo diario
     # ------------------------------------------------------------------
+
+    def _crear_mascota(self) -> Mascota:
+        """Crea la mascota si todavía no existe y la devuelve."""
+        if self._mascota is None or not self._mascota.winfo_exists():
+            self._mascota = Mascota(
+                self,
+                al_pedir_versiculo=self._versiculo_para_mascota,
+                al_ocultar=self._ocultar_mascota,
+            )
+        return self._mascota
+
+    def _saludar_mascota(self) -> None:
+        """Muestra el saludo inicial según la hora del día."""
+        if self._mascota is None:
+            return
+        try:
+            if not self._mascota.winfo_exists() or not self._mascota.place_info():
+                return
+            if self._mascota.hablando or self._mascota.texto_visible:
+                return
+            self._mascota.saludar()
+        except tk.TclError:
+            logger.debug("La mascota se cerró antes de saludar")
+
+    def _versiculo_para_mascota(self) -> tuple[str, str] | None:
+        """Devuelve el versículo del día para el globo de la mascota."""
+        if self._servicio_diario is None:
+            return None
+        try:
+            versiculo = self._servicio_diario.obtener()
+        except ErrorVersiculoDiario:
+            logger.exception("No se pudo obtener el versículo para la mascota")
+            return None
+        return versiculo.texto, versiculo.referencia
+
+    def _establecer_mascota_visible(self, visible: bool) -> None:
+        """Muestra u oculta la mascota desde la configuración."""
+        if visible:
+            self._crear_mascota().mostrar()
+            self._saludar_mascota()
+        elif self._mascota is not None:
+            self._mascota.ocultar()
+
+    def _ocultar_mascota(self) -> None:
+        """Oculta la mascota desde su menú y guarda la preferencia."""
+        if self._preferencias is not None:
+            try:
+                self._preferencias.establecer_mostrar_mascota(False)
+            except ErrorPreferencias:
+                logger.exception("No se pudo guardar la mascota oculta")
+        if (
+            self._ventana_configuracion is not None
+            and self._ventana_configuracion.winfo_exists()
+        ):
+            self._ventana_configuracion.sincronizar_mascota(False)
 
     def _mostrar_tarjeta_diaria(self, forzar: bool = False) -> None:
         """Abre la tarjeta del versículo del día.
@@ -1024,6 +1085,7 @@ class VentanaPrincipal(ctk.CTk):
             self,
             self._preferencias,
             al_ver_versiculo=lambda: self._mostrar_tarjeta_diaria(forzar=True),
+            al_cambiar_mascota=self._establecer_mascota_visible,
         )
 
     def _leer_en_contexto(self, versiculo: VersiculoDiario) -> None:
@@ -1129,6 +1191,10 @@ class VentanaPrincipal(ctk.CTk):
         if self._vista_mapa is not None:
             self._vista_mapa.cerrar()
             self._vista_mapa = None
+
+        if self._mascota is not None:
+            self._mascota.detener()
+            self._mascota = None
 
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         self.destroy()

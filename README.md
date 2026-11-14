@@ -13,8 +13,9 @@ herramientas de estudio (notas, marcadores, referencias cruzadas, concordancia
 y comparación de traducciones) están operativas. El asistente bíblico con la
 API de Claude ya está integrado y se desactiva con un aviso claro cuando falta
 la clave. Los mapas interactivos de Israel y la región muestran 48 lugares y
-las seis etapas de la vida de Jesús. El avance detallado está en
-[PROYECTO.md](PROYECTO.md).
+las seis etapas de la vida de Jesús. La mascota animada, un libro con ojos y
+boca, acompaña la lectura y puede ocultarse desde la configuración. El avance
+detallado está en [PROYECTO.md](PROYECTO.md).
 
 ## Requisitos
 
@@ -133,6 +134,30 @@ lugares viven en `mapas/geografia.py`, sin Tkinter, y la interfaz en
 `ui/vista_mapa.py`. Consulta [PROYECTO.md](PROYECTO.md) para colocar un mapa de
 dominio público y ajustar sus límites.
 
+## Mascota animada
+
+En la esquina inferior derecha de la ventana principal vive un libro antiguo
+con cubierta dorada, lomo, páginas, ojos y boca. La mascota:
+
+- **Flota** suavemente y **parpadea** en intervalos aleatorios.
+- **Habla** con la boca animada mientras escribe las frases letra por letra en
+  un globo de texto. La duración del movimiento depende de la longitud de la
+  frase.
+- Cambia de **estado de ánimo**: feliz, sorprendido, pensativo y orando. Cada
+  estado modifica los ojos, las cejas y la boca.
+- **Reacciona al clic** con un pequeño salto, otra expresión y una frase breve.
+- Muestra el **versículo del día** al elegirlo en su menú contextual (clic
+  derecho), junto con la opción de ocultarla.
+
+Los saludos cambian según la hora: «Buenos días», «Buenas tardes» o «Buenas
+noches». Las frases bíblicas son de la Reina-Valera 1909, de dominio público, y
+están en `mascota/dialogos.py`. La animación usa `after` con un máximo de 30
+cuadros por segundo, así que nunca bloquea la ventana.
+
+La mascota se puede ocultar desde **Configuración → Mascota**; la preferencia
+se guarda en `data/preferencias.json` y se aplica al instante. La lógica de
+estados y tiempos vive en `mascota/personaje.py`.
+
 ## Búsqueda
 
 Pulsa **Buscar** en la barra superior o escribe en la caja de búsqueda y pulsa
@@ -206,7 +231,9 @@ sentidos, concordancia y comparación de traducciones. El asistente se prueba
 con una sesión HTTP simulada: sin llamadas reales, cubre la caché, el JSON
 inválido y los errores de red, clave y límite de uso. Los mapas se prueban con
 la conversión de coordenadas a píxeles, los límites del lienzo, el zoom, el
-arrastre y la selección de lugares y rutas por etapa.
+arrastre y la selección de lugares y rutas por etapa. La mascota se prueba con
+los cuatro estados, los intervalos de parpadeo, la duración del habla, los
+saludos por hora, la selección de frases y la preferencia de visibilidad.
 
 ## Configuración
 

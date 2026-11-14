@@ -264,6 +264,60 @@ Para usar un mapa propio:
    proyecto. La aplicación no incluye una imagen con derechos: el fondo
    generado evita depender de un archivo externo.
 
+## Mascota animada
+
+La mascota es un libro antiguo dibujado únicamente con formas de Tkinter. Se
+divide en dos módulos sin dependencia de la ventana principal:
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `mascota/dialogos.py` | Frases bíblicas de la RV1909, reacciones, saludos por hora y selección aleatoria. |
+| `mascota/personaje.py` | `Mascota` (Canvas), estados, parpadeo, habla, flotación, globo y menú contextual. |
+
+### Estados y animación
+
+`ESTADOS` define cuatro ánimos: `feliz`, `sorprendido`, `pensativo` y `orando`.
+`normalizar_estado` valida el nombre y `Mascota.establecer_estado` cambia ojos,
+cejas y boca. El clic izquierdo avanza al siguiente estado, da un pequeño salto
+y muestra una frase de reacción.
+
+La animación se ejecuta en un solo bucle con `after`. `INTERVALO_FOTOGRAMA_MS`
+es de 34 ms y `FPS_MAXIMO` de 30, de modo que el límite se respeta incluso si
+Tk tarda en dibujar. El bucle actualiza:
+
+- **flotación**: una onda sinusoidal de 4 px de amplitud y 3,2 s de periodo;
+- **parpadeo**: `CicloParpadeo` cierra los ojos 0,16 s cada 2,5–6,5 s;
+- **habla**: `duracion_habla` calcula el tiempo de boca entre 1,2 y 8 s según
+  la cantidad de letras;
+- **escritura**: el globo avanza una letra cada 38 ms y se cierra solo.
+
+`CicloParpadeo`, `programar_parpadeo` y `duracion_habla` son puros y se prueban
+sin abrir una ventana. El estado `orando` mantiene los ojos cerrados y no
+consume parpadeos.
+
+### Frases y globo
+
+`dialogos.py` contiene 16 frases con su referencia, entre ellas
+**Salmos 119:105**, **Juan 3:16** y **Filipenses 4:13**. Los textos son de la
+Reina-Valera 1909, de dominio público. `saludo_para_hora` devuelve «Buenos
+días» de 5 a 11, «Buenas tardes» de 12 a 19 y «Buenas noches» en el resto.
+
+El globo se dibuja con un rectángulo y una cola sobre el lienzo. El texto se
+escribe letra por letra y la referencia aparece en cursiva dorada. El menú
+contextual (clic derecho) permite pedir el **versículo del día**, cambiar de
+frase u ocultar la mascota. El versículo se obtiene del
+`ServicioVersiculoDiario` de la ventana principal; si no está disponible, se
+usa una frase del repertorio.
+
+### Integración y preferencia
+
+`ui/ventana_principal.py` crea la mascota en la esquina inferior derecha con
+`place`, la saluda a los 900 ms y detiene su animación al cerrar la aplicación.
+La preferencia `mostrar_mascota` (por defecto `True`) se guarda en
+`data/preferencias.json`. La ventana de configuración incluye un interruptor
+que aplica el cambio de inmediato; el menú contextual también puede ocultarla y
+sincroniza el interruptor si la configuración está abierta.
+
 ## Cómo ampliar la concordancia
 
 `data/concordancia.json` es un JSON con esta forma:
@@ -346,7 +400,7 @@ biblia_pro/
 | 5 | Plan de lectura | [ ] |
 | 6 | Asistente con IA (Anthropic) y embeddings locales | [ ] |
 | 7 | Mapas bíblicos interactivos | [x] |
-| 8 | Mascota animada 2D | [ ] |
+| 8 | Mascota animada 2D | [x] |
 | 9 | Escenas 3D con Three.js y pywebview | [ ] |
 | 10 | Módulo Rust `biblia_rust` para búsqueda vectorial (opcional) | [x] |
 | 11 | Pruebas, empaquetado y documentación final | [ ] |
@@ -368,3 +422,9 @@ biblia_pro/
 > este roadmap corresponden a la fase 7. Incluyen 48 lugares, seis etapas de la
 > vida de Jesús, rutas animadas, línea de tiempo, zoom y arrastre, con un fondo
 > generado cuando falta `assets/mapa_base.png`.
+>
+> La mascota animada se desarrolló como «Fase 9» del plan solicitado; en este
+> roadmap corresponde a la fase 8. Es un libro con ojos y boca que flota,
+> parpadea, cambia de ánimo y escribe frases bíblicas letra por letra con un
+> bucle `after` limitado a 30 cuadros por segundo. Su visibilidad se controla
+> desde la configuración y se guarda en `data/preferencias.json`.

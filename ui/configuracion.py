@@ -15,7 +15,7 @@ from ui.tema import TEMA
 logger = logging.getLogger(__name__)
 
 ANCHO_CONFIGURACION: int = 500
-ALTO_CONFIGURACION: int = 330
+ALTO_CONFIGURACION: int = 470
 
 
 class VentanaConfiguracion(ctk.CTkToplevel):
@@ -26,6 +26,7 @@ class VentanaConfiguracion(ctk.CTkToplevel):
         maestro: ctk.CTk | ctk.CTkToplevel,
         preferencias: Preferencias,
         al_ver_versiculo: Callable[[], None] | None = None,
+        al_cambiar_mascota: Callable[[bool], None] | None = None,
     ) -> None:
         """Crea la ventana de configuración.
 
@@ -33,11 +34,14 @@ class VentanaConfiguracion(ctk.CTkToplevel):
             maestro: Ventana principal sobre la que se centra.
             preferencias: Almacén de preferencias que se editará.
             al_ver_versiculo: Acción opcional para abrir el versículo de hoy.
+            al_cambiar_mascota: Acción opcional que muestra u oculta la
+                mascota cuando cambia la preferencia.
         """
         super().__init__(maestro)
 
         self._preferencias = preferencias
         self._al_ver_versiculo = al_ver_versiculo
+        self._al_cambiar_mascota = al_cambiar_mascota
         self._cerrada = False
 
         self.withdraw()
@@ -120,6 +124,57 @@ class VentanaConfiguracion(ctk.CTkToplevel):
             button_hover_color=TEMA.dorado,
         ).grid(row=3, column=0, sticky="w", padx=26, pady=(20, 0))
 
+        ctk.CTkFrame(
+            marco, height=1, fg_color=TEMA.borde
+        ).grid(row=4, column=0, sticky="ew", padx=26, pady=(16, 0))
+
+        ctk.CTkLabel(
+            marco,
+            text="MASCOTA",
+            font=(TEMA.fuente_cuerpo, 11, "bold"),
+            text_color=TEMA.dorado,
+            anchor="w",
+        ).grid(row=5, column=0, sticky="w", padx=26, pady=(16, 0))
+
+        ctk.CTkLabel(
+            marco,
+            text="Mascota acompañante",
+            font=(TEMA.fuente_titulo, 18, "bold"),
+            text_color=TEMA.texto,
+            anchor="w",
+        ).grid(row=6, column=0, sticky="w", padx=26, pady=(6, 0))
+
+        ctk.CTkLabel(
+            marco,
+            text=(
+                "El libro animado aparece en la esquina inferior derecha. "
+                "Puedes ocultarlo aquí o desde su menú contextual."
+            ),
+            font=(TEMA.fuente_cuerpo, 12),
+            text_color=TEMA.texto_secundario,
+            wraplength=420,
+            justify="left",
+            anchor="w",
+        ).grid(row=7, column=0, sticky="w", padx=26, pady=(6, 0))
+
+        self._variable_mascota = tk.BooleanVar(
+            value=self._preferencias.mostrar_mascota
+        )
+        ctk.CTkSwitch(
+            marco,
+            text="Mostrar la mascota",
+            variable=self._variable_mascota,
+            command=self._guardar_mascota,
+            onvalue=True,
+            offvalue=False,
+            font=(TEMA.fuente_cuerpo, 13),
+            text_color=TEMA.texto,
+            fg_color=TEMA.fondo_terciario,
+            progress_color=TEMA.dorado,
+            button_color=TEMA.dorado_claro,
+            button_hover_color=TEMA.dorado,
+        ).grid(row=8, column=0, sticky="w", padx=26, pady=(16, 0))
+
         self._etiqueta_estado = ctk.CTkLabel(
             marco,
             text="",
@@ -127,10 +182,10 @@ class VentanaConfiguracion(ctk.CTkToplevel):
             text_color=TEMA.exito,
             anchor="w",
         )
-        self._etiqueta_estado.grid(row=4, column=0, sticky="w", padx=26, pady=(10, 0))
+        self._etiqueta_estado.grid(row=9, column=0, sticky="w", padx=26, pady=(10, 0))
 
         acciones = ctk.CTkFrame(marco, fg_color="transparent")
-        acciones.grid(row=5, column=0, sticky="ew", padx=22, pady=(14, 22))
+        acciones.grid(row=10, column=0, sticky="ew", padx=22, pady=(14, 22))
         acciones.grid_columnconfigure(0, weight=1)
         acciones.grid_columnconfigure(1, weight=1)
 
@@ -179,6 +234,43 @@ class VentanaConfiguracion(ctk.CTkToplevel):
             text=f"Tarjeta {estado} al iniciar",
             text_color=TEMA.exito,
         )
+
+    def _guardar_mascota(self) -> None:
+        """Guarda la preferencia de la mascota y aplica el cambio al instante."""
+        visible = bool(self._variable_mascota.get())
+        try:
+            self._preferencias.establecer_mostrar_mascota(visible)
+        except ErrorPreferencias:
+            logger.exception("No se pudo guardar la preferencia de la mascota")
+            self._etiqueta_estado.configure(
+                text="No se pudo guardar la preferencia",
+                text_color=TEMA.error,
+            )
+            return
+
+        if self._al_cambiar_mascota is not None:
+            try:
+                self._al_cambiar_mascota(visible)
+            except Exception:  # noqa: BLE001 - la ventana no debe cerrarse
+                logger.exception("No se pudo aplicar la visibilidad de la mascota")
+                self._etiqueta_estado.configure(
+                    text="No se pudo mostrar u ocultar la mascota",
+                    text_color=TEMA.error,
+                )
+                return
+
+        estado = "visible" if visible else "oculta"
+        self._etiqueta_estado.configure(
+            text=f"Mascota {estado}",
+            text_color=TEMA.exito,
+        )
+
+    def sincronizar_mascota(self, visible: bool) -> None:
+        """Actualiza el interruptor cuando la mascota se oculta desde su menú."""
+        try:
+            self._variable_mascota.set(bool(visible))
+        except tk.TclError:
+            pass
 
     def _ver_versiculo(self) -> None:
         """Abre el versículo de hoy mediante la acción recibida."""
