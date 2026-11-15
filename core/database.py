@@ -439,6 +439,11 @@ class Database:
         """Permite usar la base de datos dentro de un bloque ``with``."""
         return self
 
-    def __exit__(self, tipo_exc: object, valor_exc: object, traza: object) -> None:
+    def __exit__(
+        self,
+        _tipo_exc: object,
+        _valor_exc: object,
+        _traza: object,
+    ) -> None:
         """Cierra la conexión al salir del bloque ``with``."""
         self.cerrar()

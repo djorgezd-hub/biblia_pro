@@ -41,7 +41,6 @@ ETIQUETAS_COLOR: Final[dict[str, str]] = {
     "verde": "Verde",
     "rojo": "Rojo",
 }
-MINIMO_REFERENCIAS: Final[int] = 100
 
 _PATRON_REFERENCIA = re.compile(r"^(?P<libro>.+?)\s+(?P<capitulo>\d+):(?P<numero>\d+)$")
 

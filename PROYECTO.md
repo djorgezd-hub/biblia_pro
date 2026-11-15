@@ -428,6 +428,68 @@ usarse el JSON de Open Scriptures (`openscriptures/strongs`, CC-BY-SA) y
 convertir sus campos `lemma`, `xlit`, `strongs_def` y `kjv_def` al formato
 anterior. Las glosas en español de esta selección son una adaptación propia.
 
+## Fase 11: calidad final
+
+La fase de cierre consolida las pruebas, la documentación y el empaquetado.
+
+### Pruebas
+
+```powershell
+python -m pytest -q -ra
+```
+
+Resultado en este equipo: **156 pruebas aprobadas, 0 omitidas**. Las 9 pruebas
+de `tests/test_rust.py` se omiten únicamente si `biblia_rust` no está compilado;
+en ese caso el resto de la suite sigue pasando con el respaldo NumPy.
+
+### Revisión estática
+
+- `pyflakes` no reporta imports sin usar ni nombres indefinidos.
+- `vulture` (confianza 80 %) no reporta código muerto.
+- No quedan `TODO`, `FIXME`, `XXX` ni `HACK` en el código.
+- Los bloques `try/except` de limpieza de Tkinter están comentados para dejar
+  claro que la ventana o el widget pudo destruirse antes de la operación.
+- Se eliminaron `Tarjeta`, `Mascota.hablar`, `expandir_consulta`,
+  `Expansion.fue_expandida`, `ExpansorSinonimos.temas_de` y constantes sin uso.
+- Se corrigieron el import de `ErrorMapas` en `ui/vista_mapa.py`, el import sin
+  usar de `BotonDorado` y los argumentos no usados de `Database.__exit__`.
+
+### Documentación y empaquetado
+
+- `README.md` explica la instalación en Windows, la activación de Rust, la clave
+  de Anthropic, la importación de la Biblia completa y el empaquetado.
+- `docs/ARQUITECTURA.md` contiene el diagrama de capas y la conexión entre
+  Python, Rust y JavaScript.
+- `build.py` empaqueta con PyInstaller e incluye `assets`, `data`, `mapas` y
+  `escenas3d/web`. Por defecto excluye la base de datos del usuario, las
+  preferencias, los embeddings y los logs.
+
+### Líneas por lenguaje
+
+| Lenguaje | Líneas | Archivos |
+| --- | ---: | ---: |
+| Python (aplicación) | 12 469 | 39 |
+| Python (pruebas) | 2 406 | 13 |
+| Rust | 113 | 1 |
+| JavaScript (sin Three.js) | 1 503 | 6 |
+| JSON de datos | 7 173 | 6 |
+
+Three.js r149 minificado se guarda aparte en
+`escenas3d/web/vendor/three/three.min.js` y no se cuenta como código propio.
+
+### Pendientes
+
+- **Plan de lectura** (fase 5 del roadmap): sigue pendiente.
+- **Segunda traducción**: la comparación lado a lado está preparada, pero solo
+  la RV1909 tiene texto.
+- **Biblia completa**: el repositorio incluye un texto de ejemplo; la RV1909
+  completa debe importarse con `data/importador.py` (ver `README.md`).
+- **Capturas**: `docs/capturas/` incluye capturas reales de El Edén y del arca;
+  las de la ventana principal, el estudio y los mapas se pueden añadir con las
+  instrucciones del README.
+- **Rust y pywebview**: son opcionales. La aplicación degrada a NumPy y al
+  navegador, respectivamente.
+
 ## Reglas de código
 
 - Docstrings y anotaciones de tipo (*type hints*) en español.
@@ -443,6 +505,7 @@ anterior. Las glosas en español de esta selección son una adaptación propia.
 biblia_pro/
 ├── main.py
 ├── config.py
+├── build.py       # empaquetado con PyInstaller
 ├── requirements.txt
 ├── PROYECTO.md
 ├── README.md
@@ -458,6 +521,8 @@ biblia_pro/
 ├── assets/        # recursos; mapa_base.png opcional para el fondo del mapa
 ├── tests/
 └── docs/
+    ├── ARQUITECTURA.md
+    └── capturas/  # capturas opcionales
 ```
 
 ## Fases
@@ -470,12 +535,12 @@ biblia_pro/
 | 3 | Lectura bíblica: libros, capítulos, versículos, marcadores y versículo diario | [x] |
 | 4 | Búsqueda: FTS5, sinónimos y concordancia | [x] |
 | 5 | Plan de lectura | [ ] |
-| 6 | Asistente con IA (Anthropic) y embeddings locales | [ ] |
+| 6 | Asistente con IA (Anthropic) y embeddings locales | [x] |
 | 7 | Mapas bíblicos interactivos | [x] |
 | 8 | Mascota animada 2D | [x] |
 | 9 | Escenas 3D con Three.js y pywebview | [x] |
 | 10 | Módulo Rust `biblia_rust` para búsqueda vectorial (opcional) | [x] |
-| 11 | Pruebas, empaquetado y documentación final | [ ] |
+| 11 | Pruebas, empaquetado y documentación final | [x] |
 
 > Nota: el módulo Rust se desarrolló como «Fase 5» del plan de trabajo
 > solicitado; en este roadmap corresponde a la fase 10. La búsqueda semántica

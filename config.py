@@ -25,26 +25,17 @@ AUTOR_APP: Final[str] = "BibliaPro"
 
 DIRECTORIO_RAIZ: Final[Path] = Path(__file__).resolve().parent
 
-DIRECTORIO_CORE: Final[Path] = DIRECTORIO_RAIZ / "core"
 DIRECTORIO_DATOS: Final[Path] = DIRECTORIO_RAIZ / "data"
-DIRECTORIO_UI: Final[Path] = DIRECTORIO_RAIZ / "ui"
-DIRECTORIO_IA: Final[Path] = DIRECTORIO_RAIZ / "ai"
 DIRECTORIO_MAPAS: Final[Path] = DIRECTORIO_RAIZ / "mapas"
-DIRECTORIO_MASCOTA: Final[Path] = DIRECTORIO_RAIZ / "mascota"
 DIRECTORIO_ESCENAS_3D: Final[Path] = DIRECTORIO_RAIZ / "escenas3d"
 DIRECTORIO_WEB: Final[Path] = DIRECTORIO_ESCENAS_3D / "web"
-DIRECTORIO_THREE: Final[Path] = DIRECTORIO_WEB / "vendor" / "three"
 DIRECTORIO_ASSETS: Final[Path] = DIRECTORIO_RAIZ / "assets"
-DIRECTORIO_PRUEBAS: Final[Path] = DIRECTORIO_RAIZ / "tests"
-DIRECTORIO_DOCS: Final[Path] = DIRECTORIO_RAIZ / "docs"
-DIRECTORIO_RUST: Final[Path] = DIRECTORIO_RAIZ / "rust_biblia"
 DIRECTORIO_LOGS: Final[Path] = DIRECTORIO_DATOS / "logs"
 DIRECTORIO_CACHE_MODELOS: Final[Path] = DIRECTORIO_RAIZ / ".cache" / "modelos"
 
 # Archivos de datos
 RUTA_BASE_DATOS: Final[Path] = DIRECTORIO_DATOS / "biblia.db"
 DIRECTORIO_TEXTOS: Final[Path] = DIRECTORIO_DATOS / "textos"
-RUTA_TEXTO_RV1909: Final[Path] = DIRECTORIO_TEXTOS / "rv1909.txt"
 RUTA_SINONIMOS: Final[Path] = DIRECTORIO_DATOS / "sinonimos.json"
 RUTA_CONCORDANCIA: Final[Path] = DIRECTORIO_DATOS / "concordancia.json"
 RUTA_REFERENCIAS_CRUZADAS: Final[Path] = (
@@ -111,8 +102,8 @@ DISPOSITIVO_EMBEDDINGS: Final[str] = os.environ.get("BIBLIAPRO_DEVICE", "cpu")
 # Asistente con IA (Anthropic)
 # ---------------------------------------------------------------------------
 
-# La clave nunca se escribe en el código: se lee exclusivamente del entorno.
-ANTHROPIC_API_KEY: Final[str | None] = os.environ.get("ANTHROPIC_API_KEY")
+# La clave nunca se escribe en el código: se lee del entorno al crear el
+# asistente. ``ai/asistente.py`` es el único responsable de consultarla.
 ANTHROPIC_MODELO: Final[str] = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5")
 ANTHROPIC_MAX_TOKENS: Final[int] = 2048
 ANTHROPIC_URL_API: Final[str] = "https://api.anthropic.com/v1/messages"
@@ -137,7 +128,6 @@ RUTA_LOG: Final[Path] = DIRECTORIO_LOGS / "bibliapro.log"
 NOMBRE_MODULO_RUST: Final[str] = "biblia_rust"
 LIMITE_RESULTADOS_BUSQUEDA: Final[int] = 100
 LIMITE_RESULTADOS_SEMANTICOS: Final[int] = 20
-UMBRAL_SIMILITUD: Final[float] = 0.35
 
 # ---------------------------------------------------------------------------
 # Escenas 3D

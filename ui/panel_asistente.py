@@ -107,6 +107,7 @@ class PanelAsistente(ctk.CTkToplevel):
         try:
             self.transient(self._maestro)
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def _construir_interfaz(self) -> None:
@@ -313,6 +314,7 @@ class PanelAsistente(ctk.CTkToplevel):
         try:
             self.focus_force()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
         if self._asistente.disponible:
             self._entrada.focus_set()
@@ -325,12 +327,14 @@ class PanelAsistente(ctk.CTkToplevel):
             try:
                 self.after_cancel(self._id_sondeo)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_sondeo = None
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         try:
             self.destroy()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     # ------------------------------------------------------------------
@@ -477,6 +481,7 @@ class PanelAsistente(ctk.CTkToplevel):
                     )
                 self._finalizar_carga()
         except queue.Empty:
+            # No hay mensajes nuevos en este ciclo.
             pass
         finally:
             if not self._cerrada:
@@ -505,6 +510,7 @@ class PanelAsistente(ctk.CTkToplevel):
         try:
             self._barra.stop()
         except Exception:  # noqa: BLE001 - la ventana pudo cerrarse
+            # La ventana pudo cerrarse durante la operación.
             pass
         self._barra.grid_remove()
         self._estado.configure(text="")
@@ -586,6 +592,7 @@ class PanelAsistente(ctk.CTkToplevel):
             self._chat.update_idletasks()
             self._chat._parent_canvas.yview_moveto(1.0)
         except Exception:  # noqa: BLE001 - el desplazamiento es opcional
+            # La ventana pudo cerrarse durante la operación.
             pass
 
     # ------------------------------------------------------------------

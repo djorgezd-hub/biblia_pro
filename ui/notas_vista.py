@@ -12,7 +12,7 @@ import customtkinter as ctk
 from config import NOMBRE_APP
 from core.database import Database
 from core.estudio import ErrorEstudio, Nota, ServicioEstudio
-from ui.componentes import BotonDorado, BotonSecundario, mostrar_centrada
+from ui.componentes import BotonSecundario, mostrar_centrada
 from ui.tema import TEMA
 
 logger = logging.getLogger(__name__)
@@ -272,6 +272,7 @@ class VentanaNotas(ctk.CTkToplevel):
             try:
                 self.after_cancel(self._id_aviso)
             except Exception:  # noqa: BLE001 - la ventana pudo cerrarse
+                # La ventana pudo cerrarse durante la operación.
                 pass
         self._aviso.configure(
             text=mensaje,
@@ -285,6 +286,7 @@ class VentanaNotas(ctk.CTkToplevel):
         try:
             self._aviso.configure(text="")
         except Exception:  # noqa: BLE001 - la ventana pudo cerrarse
+            # La ventana pudo cerrarse durante la operación.
             pass
 
     def _cerrar(self) -> None:
@@ -293,6 +295,7 @@ class VentanaNotas(ctk.CTkToplevel):
             try:
                 self.after_cancel(self._id_aviso)
             except Exception:  # noqa: BLE001 - la ventana pudo cerrarse
+                # La ventana pudo cerrarse durante la operación.
                 pass
             self._id_aviso = None
         self.destroy()

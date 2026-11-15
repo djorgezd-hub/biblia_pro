@@ -258,4 +258,5 @@ class TarjetaDiaria(ctk.CTkToplevel):
         try:
             self.destroy()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass

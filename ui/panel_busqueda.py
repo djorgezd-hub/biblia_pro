@@ -105,6 +105,7 @@ class PanelBusqueda(ctk.CTkToplevel):
         try:
             self.transient(self._maestro)
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def _construir_interfaz(self) -> None:
@@ -253,12 +254,14 @@ class PanelBusqueda(ctk.CTkToplevel):
             try:
                 self.after_cancel(self._id_sondeo)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_sondeo = None
         self._ejecutor.shutdown(wait=False, cancel_futures=True)
         try:
             self.destroy()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     # ------------------------------------------------------------------
@@ -440,6 +443,7 @@ class PanelBusqueda(ctk.CTkToplevel):
                     self._mostrar_error(mensaje.error or "Error desconocido")
                     self._finalizar()
         except queue.Empty:
+            # No hay mensajes nuevos en este ciclo.
             pass
         finally:
             if not self._cerrada:
@@ -475,6 +479,7 @@ class PanelBusqueda(ctk.CTkToplevel):
         try:
             self._barra_progreso.stop()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
         self._progreso_determinado = False
         self._barra_progreso.grid_remove()

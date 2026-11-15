@@ -1,88 +1,300 @@
 # BibliaPro
 
 Aplicación de escritorio de estudio bíblico basada en la Reina-Valera 1909
-(dominio público).
+(dominio público). Combina lectura, búsqueda en tres niveles, notas y
+marcadores, asistente con IA, mapas interactivos, una mascota animada y escenas
+3D.
 
 ## Estado
 
-Fases 0 a 9 completadas: estructura, base de datos con FTS5, importación de
-textos, ventana principal de lectura, versículo diario, búsqueda en tres
-niveles (palabras, sinónimos y significado), herramientas de estudio, asistente
-bíblico, mapas interactivos, mascota animada y escenas 3D. El módulo nativo
-opcional `biblia_rust` para la búsqueda vectorial también está implementado y
-probado. El avance detallado está en [PROYECTO.md](PROYECTO.md).
+Fases 0 a 11 completadas: estructura, base de datos con FTS5, importación de
+textos, ventana principal de lectura, versículo diario, búsqueda en tres niveles
+(palabras, sinónimos y significado), herramientas de estudio, asistente bíblico,
+mapas interactivos, mascota animada, escenas 3D, módulo nativo opcional
+`biblia_rust`, pruebas, documentación y empaquetado. El avance detallado está en
+[PROYECTO.md](PROYECTO.md) y la arquitectura en
+[docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
+
+## Índice
+
+- [Requisitos](#requisitos)
+- [Instalación en Windows paso a paso](#instalación-en-windows-paso-a-paso)
+- [Ejecución](#ejecución)
+- [Importar la Biblia completa](#importar-la-biblia-completa)
+- [Configurar el asistente con IA](#configurar-el-asistente-con-ia)
+- [Activar el módulo Rust](#activar-el-módulo-rust)
+- [Funciones principales](#funciones-principales)
+- [Pruebas](#pruebas)
+- [Empaquetado con PyInstaller](#empaquetado-con-pyinstaller)
+- [Capturas de pantalla](#capturas-de-pantalla)
+- [Solución de problemas](#solución-de-problemas)
+- [Estructura](#estructura)
+- [Licencia](#licencia)
 
 ## Requisitos
 
-- Python 3.11 o superior
-- Rust y maturin (solo para el módulo opcional `biblia_rust`)
-- `sentence-transformers` y `numpy` para la búsqueda por significado. La
-  primera ejecución descarga el modelo multilingüe (unos 470 MB).
-- `pywebview` para las escenas 3D. Es opcional: si no está instalado, el
-  lanzador abre la misma página en el navegador predeterminado y lo registra
-  en `data/logs/bibliapro.log`.
+- Windows 10 u 11 (probado en Windows con Python 3.13).
+- Python 3.11 o superior. Marca **Add Python to PATH** al instalar.
+- Conexión a Internet solo para instalar dependencias y para el asistente con
+  IA. La lectura, las búsquedas locales, los mapas, la mascota y las escenas 3D
+  funcionan sin conexión.
+- Opcional: Rust y maturin para compilar `biblia_rust`.
+- Opcional: `pywebview` para abrir las escenas 3D en una ventana nativa. Si no
+  está, se usa el navegador predeterminado.
+- Opcional: `sentence-transformers` y `numpy` para la búsqueda por significado.
+  La primera ejecución descarga el modelo multilingüe (unos 470 MB).
 
-## Instalación
+## Instalación en Windows paso a paso
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+Abre **PowerShell** en la carpeta del proyecto.
+
+1. Comprueba Python:
+
+   ```powershell
+   python --version
+   py --version
+   ```
+
+   Si `python` no se reconoce, instala Python desde
+   [python.org](https://www.python.org/downloads/windows/) y activa la opción
+   **Add python.exe to PATH**.
+
+2. Crea y activa un entorno virtual:
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   Si PowerShell bloquea el script de activación, ejecuta una vez:
+
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   ```
+
+   En **Símbolo del sistema** (cmd) la activación es:
+
+   ```bat
+   .venv\Scripts\activate.bat
+   ```
+
+3. Actualiza `pip` e instala las dependencias:
+
+   ```powershell
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+4. Comprueba que la aplicación arranca:
+
+   ```powershell
+   python main.py
+   ```
+
+   La primera ejecución crea `data/biblia.db`, registra los 66 libros e importa
+   `data/biblia_ejemplo.txt` si la base está vacía. El log se escribe en
+   `data/logs/bibliapro.log`.
+
+### Dependencias opcionales
+
+```powershell
+# Escenas 3D en ventana nativa (si falta, se abre el navegador)
+pip install pywebview
+
+# Búsqueda por significado
+pip install sentence-transformers
+
+# Módulo Rust
+pip install maturin
 ```
 
 ## Ejecución
 
-```bash
+```powershell
 python main.py
 ```
 
-Si la base de datos está vacía, la primera ejecución importa automáticamente
-`data/biblia_ejemplo.txt` para que la ventana tenga contenido de prueba.
+Si usas el entorno virtual, actívalo antes:
 
-## Versículo del día
+```powershell
+.\.venv\Scripts\Activate.ps1
+python main.py
+```
 
-Al iniciar, BibliaPro muestra una tarjeta con el versículo diario, su
+## Importar la Biblia completa
+
+El importador acepta texto plano UTF-8 con **una línea por versículo** y cuatro
+campos separados por el carácter `|`:
+
+```text
+Libro|Capitulo|Versiculo|Texto
+```
+
+Ejemplo (`data/mi_biblia.txt`):
+
+```text
+Génesis|1|1|En el principio creó Dios los cielos y la tierra.
+Génesis|1|2|Y la tierra estaba desordenada y vacía, y las tinieblas estaban sobre la faz del abismo, y el Espíritu de Dios se movía sobre la faz de las aguas.
+Génesis|1|3|Y dijo Dios: Sea la luz; y fue la luz.
+Salmos|23|1|Jehová es mi pastor; nada me faltará.
+Juan|3|16|Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.
+```
+
+Reglas del formato:
+
+- Codificación UTF-8, con o sin BOM.
+- Una línea por versículo. Las líneas vacías y las que empiezan por `#` se
+  ignoran.
+- El nombre del libro debe coincidir con el canon de `data/importador.py`
+  (nombre completo o abreviatura, sin distinguir mayúsculas ni tildes). Por
+  ejemplo: `Génesis`, `Gn`, `1 Samuel`, `1 S`, `Apocalipsis`, `Ap`.
+- `Capitulo` y `Versiculo` deben ser enteros positivos.
+- El texto no puede estar vacío ni contener el separador `|`.
+- La importación es **idempotente**: si un versículo ya existe, su texto se
+  actualiza. Todo el archivo se confirma en una sola transacción.
+
+Importa el archivo desde PowerShell:
+
+```powershell
+python -c "from data.importador import importar_archivo; r = importar_archivo(r'C:\ruta\mi_biblia.txt'); print(r)"
+```
+
+También puedes hacerlo desde Python:
+
+```python
+from data.importador import importar_archivo
+
+resultado = importar_archivo(r"C:\ruta\mi_biblia.txt")
+print(resultado.versiculos_leidos, resultado.versiculos_insertados)
+```
+
+Después de importar, reinicia la aplicación. La Biblia completa sustituye al
+texto de ejemplo y la búsqueda FTS5 se actualiza automáticamente mediante los
+disparadores de SQLite.
+
+## Configurar el asistente con IA
+
+El asistente usa la API de Anthropic (Claude). La clave **nunca** se escribe en
+el código ni en el repositorio: se lee de la variable de entorno
+`ANTHROPIC_API_KEY`.
+
+Para la sesión actual de PowerShell:
+
+```powershell
+$env:ANTHROPIC_API_KEY = "tu-clave-de-anthropic"
+python main.py
+```
+
+Para conservarla en futuras sesiones del usuario:
+
+```powershell
+setx ANTHROPIC_API_KEY "tu-clave-de-anthropic"
+```
+
+Cierra y vuelve a abrir PowerShell después de `setx`. Puedes comprobar que está
+definida con:
+
+```powershell
+$env:ANTHROPIC_API_KEY
+```
+
+Si la clave falta, el panel **🤖 Asistente bíblico** muestra un aviso claro y
+desactiva sus controles. La aplicación sigue funcionando con normalidad. Los
+errores de red, clave inválida, permisos, límite de uso y tiempo de espera se
+muestran sin cerrar la aplicación.
+
+Opcionalmente puedes cambiar el modelo:
+
+```powershell
+$env:ANTHROPIC_MODEL = "claude-sonnet-4-5"
+```
+
+## Activar el módulo Rust
+
+`biblia_rust` acelera la similitud coseno de la búsqueda por significado. Es
+opcional: si no está instalado, se usa NumPy y se registra en el log.
+
+Con el entorno virtual activo:
+
+```powershell
+pip install maturin
+cd rust_biblia
+maturin develop --release
+cd ..
+```
+
+Si usas el Python del sistema o `maturin develop` no encuentra el entorno,
+compila el wheel e instálalo:
+
+```powershell
+cd rust_biblia
+maturin build --release
+pip install target\wheels\biblia_rust-*.whl
+cd ..
+```
+
+Comprueba que se carga:
+
+```powershell
+python -c "import biblia_rust; print(biblia_rust.__version__); print(biblia_rust.top_k_similares([[1.0, 0.0]], [1.0, 0.0], 1))"
+```
+
+En el log aparece `Motor de búsqueda vectorial: Rust (biblia_rust)`. Si no está
+compilado, aparece `Motor de búsqueda vectorial: NumPy (referencia)` y
+`tests/test_rust.py` se omite con un mensaje claro.
+
+## Funciones principales
+
+### Lectura y versículo del día
+
+Al iniciar, BibliaPro recupera la última lectura o abre Génesis 1. La tarjeta
+del versículo diario muestra una lectura determinista para la fecha, su
 referencia y la fecha en español. Desde la tarjeta se puede leer el pasaje en
-contexto, guardar el versículo como marcador o copiarlo al portapapeles.
+contexto, guardarlo como marcador o copiarlo al portapapeles. La tarjeta se
+puede desactivar en **Configuración**; la preferencia se guarda en
+`data/preferencias.json`.
 
-La selección es determinista: la misma fecha devuelve siempre el mismo
-versículo y, al agotarse las 365 lecturas de
-`data/versiculos_diarios.json`, la lista vuelve a comenzar. Cada día se guarda
-el registro correspondiente en la tabla `versiculo_diario`.
+### Herramientas de estudio
 
-La tarjeta se puede desactivar al iniciar desde **Configuración** en la barra
-lateral. La preferencia se conserva en `data/preferencias.json`. El botón
-**Versículo del día** permite abrirla en cualquier momento.
+Haz clic en cualquier versículo para abrir el panel lateral, o usa **📝 Notas y
+estudio**. Tiene cinco pestañas:
 
-## Herramientas de estudio
-
-Haz clic en cualquier versículo del lector para abrir el panel lateral de
-estudio, o usa el botón **📝 Notas y estudio** de la barra lateral. El panel se
-oculta al cambiar de capítulo y tiene cinco pestañas:
-
-- **Notas**: crea, edita, guarda y elimina notas del versículo. El botón
+- **Notas**: crear, editar, guardar y eliminar notas del versículo. El botón
   **Todas** abre la ventana de notas con búsqueda por texto o referencia y
   exportación a `.txt` o `.md`.
-- **Marcas**: cuatro colores (dorado, azul, verde y rojo). Volver a marcar un
-  versículo actualiza su color; **Quitar marcador** lo elimina. La lista
-  muestra todos los versículos marcados y permite abrirlos.
-- **Refs**: referencias cruzadas del versículo, consultadas en ambos sentidos
-  desde `data/referencias_cruzadas.json` (188 relaciones). Por ejemplo,
-  **Génesis 3:15** enlaza con **Apocalipsis 12:9**.
-- **Original**: elige una palabra clave y consulta su entrada de
-  `data/concordancia.json` (lema, transliteración y definición).
+- **Marcas**: cuatro colores (dorado, azul, verde y rojo). Volver a marcar
+  actualiza el color; **Quitar marcador** lo elimina.
+- **Refs**: referencias cruzadas del versículo en ambos sentidos, desde
+  `data/referencias_cruzadas.json` (188 relaciones).
+- **Original**: consulta una palabra clave en `data/concordancia.json` (lema,
+  transliteración y definición).
 - **Trad.**: comparación de traducciones lado a lado. La estructura admite
-  varias versiones; por ahora solo la Reina-Valera 1909 tiene texto y la
-  segunda columna muestra un marcador de posición.
+  varias versiones; por ahora solo la Reina-Valera 1909 tiene texto.
 
 Las notas y los marcadores se guardan en SQLite. La lógica está en
-`core/estudio.py` y `core/traducciones.py`, separada de la interfaz para poder
-probarla sin Tk.
+`core/estudio.py` y `core/traducciones.py`, separada de la interfaz.
 
-## Asistente bíblico (Claude)
+### Búsqueda
 
-El botón **🤖 Asistente bíblico** de la barra lateral abre un chat sobre el
-versículo seleccionado. Ofrece tres acciones:
+Pulsa **Buscar** o escribe en la caja de búsqueda y pulsa `Enter`. El panel
+ofrece tres modos:
+
+- **Palabras**: FTS5 con frases entre comillas y operadores `AND`, `OR` y
+  `NOT`. Ejemplos: `"en el principio"`, `Dios AND luz`, `Dios OR pastor`,
+  `Dios NOT pastor`, `temer*`, `(fe OR paz) AND consuelo`.
+- **Significado (IA)**: similitud coseno con embeddings multilingües. Devuelve
+  los 20 versículos más parecidos con su puntuación. Por ejemplo, `consuelo
+  cuando tengo miedo` encuentra **Salmos 23:4**.
+- **Ambos**: combina y deduplica los resultados de los dos niveles.
+
+La primera búsqueda por significado descarga el modelo
+`paraphrase-multilingual-MiniLM-L12-v2` y calcula los embeddings de todos los
+versículos. La matriz se guarda en `data/embeddings.npy` y los metadatos en
+`data/embeddings.meta.json`; las siguientes ejecuciones solo cargan la caché.
+
+### Asistente bíblico (Claude)
+
+El botón **🤖 Asistente bíblico** abre un chat sobre el versículo seleccionado:
 
 - **Explicar pasaje**: contexto histórico, significado y aplicación, con un
   máximo de 300 palabras.
@@ -91,77 +303,43 @@ versículo seleccionado. Ofrece tres acciones:
 
 Cada respuesta incluye un aviso que recuerda que es una ayuda de estudio y que
 debe contrastarse con la Biblia y con comentarios confiables. Las llamadas se
-ejecutan en un hilo secundario, con indicador de carga, y la ventana nunca
-cierra la aplicación ante un error.
+ejecutan en un hilo secundario y la ventana nunca cierra la aplicación ante un
+error. Las explicaciones se guardan en la tabla `cache_asistente` y se reutilizan
+sin repetir la llamada a la API.
 
-La clave se lee de `ANTHROPIC_API_KEY`. Si falta, el panel muestra un mensaje
-claro y desactiva sus controles, pero la aplicación sigue funcionando. También
-se informan sin bloquear la app los casos de falta de conexión, clave inválida,
-límite de uso y tiempo de espera.
+### Mapas bíblicos
 
-Las explicaciones se guardan en la tabla `cache_asistente` de SQLite. Al volver
-a pedir el mismo pasaje se reutiliza la respuesta y no se repite la llamada a la
-API. La lógica está en `ai/asistente.py` y la interfaz en
-`ui/panel_asistente.py`.
+El botón **🗺 Mapas bíblicos** abre un mapa plano de Israel y la región. Los
+datos están en `mapas/datos_lugares.json` (48 lugares) y
+`mapas/datos_viajes.json` (seis etapas de la vida de Jesús).
 
-## Mapas bíblicos
-
-El botón **🗺 Mapas bíblicos** de la barra lateral abre una ventana con un mapa
-plano de Israel y la región. Los datos están en `mapas/datos_lugares.json`
-(48 lugares con nombre, región, latitud, longitud, pasaje y descripción) y en
-`mapas/datos_viajes.json` (las seis etapas de la vida de Jesús y sus rutas).
-
-- **Marcadores**: cada lugar aparece con su etiqueta. Al pasar el ratón se
-  resalta y al hacer clic el panel lateral muestra su descripción, su pasaje y
-  sus coordenadas.
-- **Línea de tiempo**: el control deslizante recorre las etapas en orden
-  (nacimiento, bautismo, ministerio en Galilea, camino a Jerusalén, pasión y
-  resurrección). El panel indica la etapa, su pasaje y sus lugares, y los
-  botones **Anterior** y **Siguiente** permiten avanzar paso a paso.
-- **Rutas animadas**: el recorrido de cada etapa se dibuja como guía punteada y
-  luego se anima segmento a segmento. **Reproducir** recorre todas las etapas
-  automáticamente y **Pausar** detiene la secuencia.
-- **Zoom y arrastre**: la rueda del ratón acerca y aleja alrededor del cursor;
-  arrastrar mueve el mapa sin dejar bordes vacíos. **Restablecer vista** vuelve
-  al encuadre completo.
+- **Marcadores**: al pasar el ratón se resalta un lugar; al hacer clic se abre su
+  descripción, pasaje y coordenadas.
+- **Línea de tiempo**: recorre las etapas en orden con **Anterior** y
+  **Siguiente**.
+- **Rutas animadas**: **Reproducir** recorre todas las etapas y **Pausar**
+  detiene la secuencia.
+- **Zoom y arrastre**: la rueda acerca y aleja alrededor del cursor; arrastrar
+  mueve el mapa. **Restablecer vista** vuelve al encuadre completo.
 
 El fondo se toma de `assets/mapa_base.png` cuando existe. Si falta, la vista
 dibuja un mapa esquemático (costa, mar de Galilea, mar Muerto, Jordán, grilla y
-rótulos) para seguir siendo utilizable. La lógica geográfica y la selección de
-lugares viven en `mapas/geografia.py`, sin Tkinter, y la interfaz en
-`ui/vista_mapa.py`. Consulta [PROYECTO.md](PROYECTO.md) para colocar un mapa de
-dominio público y ajustar sus límites.
+rótulos).
 
-## Mascota animada
+### Mascota animada
 
-En la esquina inferior derecha de la ventana principal vive un libro antiguo
-con cubierta dorada, lomo, páginas, ojos y boca. La mascota:
+En la esquina inferior derecha vive un libro antiguo con cubierta dorada, lomo,
+páginas, ojos y boca. Flota, parpadea, cambia de ánimo (feliz, sorprendido,
+pensativo y orando), reacciona al clic y escribe frases bíblicas letra por letra
+en un globo de texto. El menú contextual (clic derecho) permite pedir el
+versículo del día, cambiar de frase u ocultarla. La visibilidad se controla en
+**Configuración → Mascota** y se guarda en `data/preferencias.json`.
 
-- **Flota** suavemente y **parpadea** en intervalos aleatorios.
-- **Habla** con la boca animada mientras escribe las frases letra por letra en
-  un globo de texto. La duración del movimiento depende de la longitud de la
-  frase.
-- Cambia de **estado de ánimo**: feliz, sorprendido, pensativo y orando. Cada
-  estado modifica los ojos, las cejas y la boca.
-- **Reacciona al clic** con un pequeño salto, otra expresión y una frase breve.
-- Muestra el **versículo del día** al elegirlo en su menú contextual (clic
-  derecho), junto con la opción de ocultarla.
+### Escenas 3D
 
-Los saludos cambian según la hora: «Buenos días», «Buenas tardes» o «Buenas
-noches». Las frases bíblicas son de la Reina-Valera 1909, de dominio público, y
-están en `mascota/dialogos.py`. La animación usa `after` con un máximo de 30
-cuadros por segundo, así que nunca bloquea la ventana.
-
-La mascota se puede ocultar desde **Configuración → Mascota**; la preferencia
-se guarda en `data/preferencias.json` y se aplica al instante. La lógica de
-estados y tiempos vive en `mascota/personaje.py`.
-
-## Escenas 3D
-
-El botón **🎬 Ver escena 3D** de la barra lateral abre una ventana independiente
-con escenas tridimensionales de pasajes bíblicos. La aplicación principal lanza
-el proceso en segundo plano, así que Tkinter sigue respondiendo aunque la
-ventana 3D tarde en abrirse.
+El botón **🎬 Ver escena 3D** abre una ventana independiente con escenas
+tridimensionales de pasajes bíblicos. La aplicación principal lanza el proceso
+en segundo plano, así que Tkinter sigue respondiendo.
 
 - **El Edén** (Génesis 2:10-14): terreno ondulado, árboles, rocas y el río que
   nace en el centro y se divide en cuatro ramales etiquetados: Pisón, Gihón,
@@ -172,8 +350,7 @@ ventana 3D tarde en abrirse.
 La cámara se controla con el ratón: arrastra con el botón izquierdo para girar,
 usa la rueda para acercar o alejar y el botón derecho para desplazar el punto de
 mira. Una ficha superior muestra el pasaje y la descripción, y un contador
-discreto indica los fotogramas por segundo, las llamadas de dibujo y los
-triángulos.
+indica los fotogramas por segundo, las llamadas de dibujo y los triángulos.
 
 La ventana usa `pywebview` cuando está instalado. Si falta o falla, el lanzador
 abre la misma página en el navegador predeterminado y deja constancia en
@@ -188,102 +365,127 @@ Para añadir una escena:
    `window.ESCENAS_3D.mi_escena.crear`.
 2. Añade una entrada con `nombre`, `pasaje`, `descripcion` y `archivo` en
    `escenas3d/web/js/escenas/registro.js`.
-3. Ejecuta las pruebas y comprueba la escena con `node --check`.
-
-## Búsqueda
-
-Pulsa **Buscar** en la barra superior o escribe en la caja de búsqueda y pulsa
-`Enter`. El panel ofrece tres modos:
-
-- **Palabras**: FTS5 con frases entre comillas y operadores `AND`, `OR` y
-  `NOT`. Ejemplos: `"en el principio"`, `Dios AND luz`, `Dios OR pastor`,
-  `Dios NOT pastor`, `temer*`, `(fe OR paz) AND consuelo`.
-- **Significado (IA)**: similitud coseno con embeddings multilingües. Devuelve
-  los 20 versículos más parecidos con su puntuación, aunque no compartan
-  palabras con la consulta. Por ejemplo, `consuelo cuando tengo miedo`
-  encuentra **Salmos 23:4**.
-- **Ambos**: combina y deduplica los resultados de los dos niveles.
-
-El nivel de palabras también expande la consulta con los temas de
-`data/sinonimos.json` y las glosas de `data/concordancia.json`. Las frases y
-los operadores se respetan.
-
-La primera búsqueda por significado descarga el modelo
-`paraphrase-multilingual-MiniLM-L12-v2` y calcula los embeddings de todos los
-versículos. La matriz se guarda en `data/embeddings.npy` y los metadatos en
-`data/embeddings.meta.json`; las siguientes ejecuciones solo cargan la caché.
-Si cambia el modelo o el texto bíblico, la caché se recalcula automáticamente.
-
-Haz clic en cualquier resultado para abrir el capítulo en la ventana principal
-y resaltar el versículo.
-
-## Módulo nativo de búsqueda vectorial (Rust)
-
-La búsqueda por significado usa por defecto el módulo opcional `biblia_rust`,
-escrito en Rust con PyO3 y maturin. Si el módulo no está instalado, la
-aplicación usa automáticamente la implementación NumPy de referencia y lo
-registra en el log (`Motor de búsqueda vectorial: NumPy (referencia)`).
-
-Para compilar e instalar el módulo dentro de un entorno virtual activo:
-
-```bash
-pip install maturin
-cd rust_biblia
-maturin develop --release
-```
-
-`maturin develop` requiere que haya un entorno virtual activo. Si usas el
-Python del sistema (por ejemplo, en Windows), compila el wheel e instálalo:
-
-```bash
-cd rust_biblia
-maturin build --release
-pip install target/wheels/biblia_rust-*.whl
-```
-
-El wheel se genera para la versión de Python activa. Tras instalarlo, el log
-muestra `Motor de búsqueda vectorial: Rust (biblia_rust)`. Ambos motores
-devuelven los mismos índices y puntuaciones (diferencia menor que `1e-5`), y
-los empates se resuelven por índice ascendente. Los tests de paridad de
-`tests/test_rust.py` se omiten con un mensaje claro si el módulo no está
-compilado.
+3. Ejecuta `node --check` sobre el archivo y `python -m pytest -q`.
 
 ## Pruebas
 
-```bash
-python -m pytest -q
+```powershell
+python -m pytest -q -ra
 ```
 
-Las pruebas cubren FTS con palabras y frases, operadores, expansión de
-sinónimos, orden por similitud, reutilización de la caché, el caso semántico
-`consuelo cuando tengo miedo` → `Salmos 23:4`, la paridad entre el motor Rust y
-la referencia NumPy, y las herramientas de estudio: guardar y editar notas,
-marcar y desmarcar, exportar a texto y Markdown, referencias cruzadas en ambos
-sentidos, concordancia y comparación de traducciones. El asistente se prueba
-con una sesión HTTP simulada: sin llamadas reales, cubre la caché, el JSON
-inválido y los errores de red, clave y límite de uso. Los mapas se prueban con
-la conversión de coordenadas a píxeles, los límites del lienzo, el zoom, el
-arrastre y la selección de lugares y rutas por etapa. La mascota se prueba con
-los cuatro estados, los intervalos de parpadeo, la duración del habla, los
-saludos por hora, la selección de frases y la preferencia de visibilidad. Las
-escenas 3D se prueban con casos reales y simulados del lanzador: ruta de
-`index.html`, respaldo al navegador, ventana pywebview simulada, proceso
-separado, archivos del registro y sintaxis de todos los scripts con
-`node --check` cuando Node está instalado.
+La suite cubre FTS con palabras y frases, operadores, expansión de sinónimos,
+orden por similitud, reutilización de la caché, el caso semántico `consuelo
+cuando tengo miedo` → `Salmos 23:4`, la paridad entre el motor Rust y la
+referencia NumPy, las herramientas de estudio, el asistente con una sesión HTTP
+simulada, los mapas, la mascota, las escenas 3D y el versículo diario.
 
-## Configuración
+Estado actual en este equipo: **156 pruebas aprobadas, 0 omitidas**. Las 9
+pruebas de `tests/test_rust.py` solo se omiten si `biblia_rust` no está
+compilado; en ese caso el resto de la suite sigue pasando con NumPy.
 
-La clave del asistente se lee de la variable de entorno `ANTHROPIC_API_KEY`:
+## Empaquetado con PyInstaller
+
+`build.py` genera un ejecutable con el código, `assets`, los datos semilla,
+`mapas` y `escenas3d/web`:
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "tu-clave"
+python build.py
 ```
+
+El resultado queda en `dist\BibliaPro\`. Para un único archivo:
+
+```powershell
+python build.py --onefile
+```
+
+Opciones útiles:
+
+```powershell
+python build.py --incluir-base-datos   # incluye data/biblia.db actual
+python build.py --con-ia               # incluye sentence-transformers, transformers y torch
+python build.py --simular              # muestra el comando sin compilar
+```
+
+Por defecto se excluyen `data/biblia.db`, las preferencias, los embeddings y los
+logs para no distribuir datos del usuario. También se excluyen
+`sentence-transformers`, `transformers`, `torch`, `scipy`, `pandas`,
+`scikit-learn`, `matplotlib` y `OpenCV`: el paquete queda mucho más ligero y la
+búsqueda por significado muestra un error controlado. Usa `--con-ia` si quieres
+incluir esas dependencias. El modo `--onedir` es el recomendado:
+copia `dist\BibliaPro\` a una ubicación con permisos de escritura, como
+`%LOCALAPPDATA%\BibliaPro`. `--onefile` genera un único `.exe`, pero cada inicio
+se extrae en una carpeta temporal.
+
+Si `pywebview` está instalado al compilar, se incluye; si no, las escenas 3D
+usan el navegador. Si `biblia_rust` está instalado, se incluye como módulo
+oculto. `--con-ia` aumenta mucho el tamaño del paquete porque arrastra PyTorch.
+
+## Capturas de pantalla
+
+El repositorio incluye dos capturas reales de las escenas 3D en
+`docs/capturas/`:
+
+| El Edén (Génesis 2:10-14) | El arca de Noé (Génesis 6–9) |
+| --- | --- |
+| ![El Edén](docs/capturas/eden.png) | ![El arca de Noé](docs/capturas/arca.png) |
+
+Para añadir capturas de la ventana principal, del panel de estudio o de los
+mapas:
+
+1. Abre la aplicación con `python main.py` y usa las herramientas de captura de
+   Windows (`Win + Shift + S`).
+2. Guarda las imágenes en `docs/capturas/` con nombres descriptivos, por
+   ejemplo `ventana-principal.png`, `estudio.png` y `mapa.png`.
+
+Las capturas no son necesarias para ejecutar la aplicación: son material de
+documentación.
+
+## Solución de problemas
+
+| Problema | Causa y solución |
+| --- | --- |
+| `python` no se reconoce | Instala Python con **Add python.exe to PATH** o usa `py`. |
+| PowerShell no deja activar el entorno | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
+| El asistente está desactivado | Define `ANTHROPIC_API_KEY` y vuelve a abrir el panel. |
+| Error de conexión o límite de uso | Revisa la red y la cuota de Anthropic; la app sigue funcionando. |
+| La búsqueda por significado tarda | La primera vez descarga el modelo (~470 MB) y calcula todos los embeddings. |
+| No hay búsqueda semántica | Instala `sentence-transformers`; el resto de la app funciona sin él. |
+| Las escenas 3D abren en el navegador | `pywebview` no está instalado o falló; el respaldo es intencional. |
+| El módulo Rust no se usa | Compila `biblia_rust` con maturin; sin él se usa NumPy. |
+| La app no arranca en un equipo sin FTS5 | Usa el Python oficial de python.org, que incluye SQLite con FTS5. |
+| Quiero ver qué ocurrió | Revisa `data/logs/bibliapro.log`. |
 
 ## Estructura
 
-Consulta la sección correspondiente en [PROYECTO.md](PROYECTO.md).
+```text
+biblia_pro/
+├── main.py                 # punto de entrada
+├── config.py               # rutas, identidad, tema y constantes
+├── build.py                # empaquetado con PyInstaller
+├── requirements.txt
+├── README.md
+├── PROYECTO.md
+├── docs/
+│   ├── ARQUITECTURA.md
+│   └── capturas/           # capturas opcionales
+├── core/                   # datos, navegación, búsqueda y estudio
+├── data/                   # SQLite, textos fuente y JSON
+├── ui/                     # ventanas, paneles y componentes
+├── ai/                     # asistente, embeddings y selector de motor
+├── mapas/                  # geografía y datos de mapas
+├── mascota/                # personaje animado 2D
+├── escenas3d/              # lanzador y aplicación web Three.js
+├── rust_biblia/            # crate de Rust (PyO3 + maturin)
+├── assets/                 # recursos; mapa_base.png opcional
+└── tests/
+```
+
+Consulta [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) para el diagrama de capas
+y la conexión entre Python, Rust y JavaScript.
 
 ## Licencia
 
 El texto bíblico Reina-Valera 1909 es de dominio público. El código de la
 aplicación se distribuirá con su licencia correspondiente en una fase posterior.
+Three.js r149 se distribuye con licencia MIT; consulta
+`escenas3d/web/vendor/three/LICENSE`.

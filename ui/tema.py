@@ -40,8 +40,6 @@ class Tema:
     fuente_lectura: str = FUENTE_LECTURA
 
     tamano_titulo: int = 26
-    tamano_subtitulo: int = 15
-    tamano_cuerpo: int = 13
     tamano_lectura_inicial: int = 17
     tamano_lectura_minimo: int = 12
     tamano_lectura_maximo: int = 30

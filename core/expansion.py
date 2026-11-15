@@ -166,7 +166,6 @@ class Tema:
     clave: str
     etiqueta: str
     palabras: tuple[str, ...]
-    referencias: tuple[str, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -190,11 +189,6 @@ class Expansion:
     temas: tuple[str, ...] = ()
     palabras_anadidas: tuple[str, ...] = ()
     concordancias: tuple[EntradaConcordancia, ...] = ()
-
-    @property
-    def fue_expandida(self) -> bool:
-        """Indica si la consulta cambió respecto del texto original."""
-        return self.consulta_expandida != self.consulta_original
 
 
 class Concordancia:
@@ -304,7 +298,6 @@ class ExpansorSinonimos:
                     clave=str(clave),
                     etiqueta=str(bruto.get("etiqueta", clave)),
                     palabras=tuple(str(p) for p in bruto.get("palabras", [])),
-                    referencias=tuple(str(r) for r in bruto.get("referencias", [])),
                 )
             except (AttributeError, TypeError):
                 logger.warning("Tema de sinónimos inválido: %r", clave)
@@ -314,17 +307,6 @@ class ExpansorSinonimos:
                 indice = normalizar(_limpiar_palabra(palabra))
                 if indice:
                     self._indice.setdefault(indice, []).append(tema.clave)
-
-    def temas_de(self, consulta: str) -> tuple[str, ...]:
-        """Devuelve las claves de los temas detectados en la consulta."""
-        detectados: list[str] = []
-        for tipo, valor in tokenizar(consulta):
-            if tipo != "palabra" or valor.upper() in OPERADORES:
-                continue
-            for clave in self._indice.get(normalizar(_limpiar_palabra(valor)), ()):
-                if clave not in detectados:
-                    detectados.append(clave)
-        return tuple(detectados)
 
     def _sinonimos_de(self, palabra: str) -> tuple[tuple[str, ...], tuple[EntradaConcordancia, ...]]:
         """Reúne sinónimos de temas y de concordancia para una palabra."""
@@ -424,16 +406,6 @@ class ExpansorSinonimos:
             palabras_anadidas=tuple(anadidas),
             concordancias=tuple(concordancias),
         )
-
-
-def expandir_consulta(
-    consulta: str,
-    *,
-    expansor: ExpansorSinonimos | None = None,
-) -> Expansion:
-    """Atajo para expandir una consulta con un expansor reutilizable."""
-    servicio = expansor or ExpansorSinonimos()
-    return servicio.expandir(consulta)
 
 
 def terminos_de_consulta(consulta: str) -> tuple[str, ...]:

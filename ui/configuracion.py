@@ -270,6 +270,7 @@ class VentanaConfiguracion(ctk.CTkToplevel):
         try:
             self._variable_mascota.set(bool(visible))
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def _ver_versiculo(self) -> None:
@@ -298,4 +299,5 @@ class VentanaConfiguracion(ctk.CTkToplevel):
         try:
             self.destroy()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass

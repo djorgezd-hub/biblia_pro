@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import logging
+import sys
 import tkinter as tk
 from tkinter import messagebox
 
 from config import (
+    DIRECTORIOS_REQUERIDOS,
     DIRECTORIO_DATOS,
-    DIRECTORIO_LOGS,
     FORMATO_LOG,
     NIVEL_LOG,
     NOMBRE_APP,
@@ -28,7 +29,8 @@ logger = logging.getLogger(__name__)
 
 def configurar_logging() -> None:
     """Configura el registro en consola y en el archivo de la aplicación."""
-    DIRECTORIO_LOGS.mkdir(parents=True, exist_ok=True)
+    for directorio in DIRECTORIOS_REQUERIDOS:
+        directorio.mkdir(parents=True, exist_ok=True)
     formato = logging.Formatter(FORMATO_LOG)
 
     consola = logging.StreamHandler()
@@ -38,7 +40,10 @@ def configurar_logging() -> None:
     archivo.setFormatter(formato)
 
     nivel = getattr(logging, NIVEL_LOG.upper(), logging.INFO)
-    logging.basicConfig(level=nivel, handlers=[consola, archivo], force=True)
+    manejadores = [archivo]
+    if sys.stderr is not None:
+        manejadores.insert(0, consola)
+    logging.basicConfig(level=nivel, handlers=manejadores, force=True)
 
 
 def _preparar_datos(base_datos: Database) -> None:
@@ -132,4 +137,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--escenas3d":
+        from escenas3d.lanzador import main as lanzador_escenas
+
+        raise SystemExit(lanzador_escenas(sys.argv[2:]))
     main()

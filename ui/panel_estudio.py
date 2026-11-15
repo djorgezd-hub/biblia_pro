@@ -404,6 +404,7 @@ class PanelEstudio(ctk.CTkFrame):
         try:
             self.grid_remove()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def cerrar(self) -> None:
@@ -809,6 +810,7 @@ class PanelEstudio(ctk.CTkFrame):
             try:
                 self.after_cancel(self._id_aviso)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
         self._aviso.configure(
             text=mensaje,
@@ -822,4 +824,5 @@ class PanelEstudio(ctk.CTkFrame):
         try:
             self._aviso.configure(text="")
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass

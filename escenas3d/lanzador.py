@@ -24,14 +24,15 @@ from config import (
     FORMATO_LOG,
     NIVEL_LOG,
     RUTA_LOG,
+    TAMANO_VENTANA_WEB,
+    TITULO_VENTANA_WEB,
 )
 
 logger = logging.getLogger(__name__)
 
 RUTA_INDEX: Final[Path] = DIRECTORIO_WEB / "index.html"
-TITULO: Final[str] = "BibliaPro · Escenas 3D"
-ANCHO_VENTANA: Final[int] = 1280
-ALTO_VENTANA: Final[int] = 820
+TITULO: Final[str] = TITULO_VENTANA_WEB
+ANCHO_VENTANA, ALTO_VENTANA = TAMANO_VENTANA_WEB
 
 
 class ErrorEscenas3D(Exception):
@@ -50,7 +51,10 @@ def configurar_logging() -> None:
     archivo.setFormatter(formato)
 
     nivel = getattr(logging, NIVEL_LOG.upper(), logging.INFO)
-    logging.basicConfig(level=nivel, handlers=[consola, archivo], force=True)
+    manejadores = [archivo]
+    if sys.stderr is not None:
+        manejadores.insert(0, consola)
+    logging.basicConfig(level=nivel, handlers=manejadores, force=True)
 
 
 def ruta_index() -> Path:
@@ -163,8 +167,16 @@ def lanzar(
 
 
 def comando_lanzador(escena: str | None = None) -> list[str]:
-    """Devuelve el comando que inicia el lanzador en otro proceso."""
-    comando = [sys.executable, "-m", "escenas3d.lanzador"]
+    """Devuelve el comando que inicia el lanzador en otro proceso.
+
+    En un ejecutable empaquetado con PyInstaller no existe ``python -m``: se
+    vuelve a invocar el mismo ejecutable con ``--escenas3d`` para que
+    ``main.py`` delegue en este módulo.
+    """
+    if getattr(sys, "frozen", False):
+        comando = [sys.executable, "--escenas3d"]
+    else:
+        comando = [sys.executable, "-m", "escenas3d.lanzador"]
     if escena:
         comando.extend(["--escena", escena])
     return comando

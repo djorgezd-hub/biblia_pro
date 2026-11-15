@@ -48,38 +48,6 @@ class BotonSecundario(ctk.CTkButton):
         super().__init__(maestro, **opciones)
 
 
-class Tarjeta(ctk.CTkFrame):
-    """Contenedor con borde, esquinas redondeadas y título opcional."""
-
-    def __init__(
-        self,
-        maestro: Any,
-        titulo: str | None = None,
-        **kwargs: Any,
-    ) -> None:
-        """Crea una tarjeta y expone su área interna en ``cuerpo``."""
-        opciones: dict[str, Any] = {
-            "fg_color": TEMA.superficie,
-            "border_width": 1,
-            "border_color": TEMA.borde,
-            "corner_radius": 12,
-        }
-        opciones.update(kwargs)
-        super().__init__(maestro, **opciones)
-
-        if titulo:
-            ctk.CTkLabel(
-                self,
-                text=titulo,
-                font=(TEMA.fuente_cuerpo, TEMA.tamano_subtitulo, "bold"),
-                text_color=TEMA.dorado,
-                anchor="w",
-            ).pack(fill="x", padx=16, pady=(12, 4))
-
-        self.cuerpo: ctk.CTkFrame = ctk.CTkFrame(self, fg_color="transparent")
-        self.cuerpo.pack(fill="both", expand=True, padx=16, pady=12)
-
-
 def centrar_sobre_maestro(
     ventana: ctk.CTkToplevel,
     maestro: ctk.CTk | ctk.CTkToplevel,
@@ -109,6 +77,7 @@ def centrar_sobre_maestro(
             borde_x = max(0, ventana.winfo_rootx() - ventana.winfo_x())
             borde_y = max(0, ventana.winfo_rooty() - ventana.winfo_y())
     except tk.TclError:
+        # La ventana o el widget ya no está disponible.
         pass
 
     x = maestro.winfo_rootx() + max(
@@ -136,6 +105,7 @@ def mostrar_centrada(
     try:
         ventana.attributes("-alpha", 0.0)
     except tk.TclError:
+        # La ventana o el widget ya no está disponible.
         pass
 
     ventana.deiconify()
@@ -146,4 +116,5 @@ def mostrar_centrada(
     try:
         ventana.attributes("-alpha", 1.0)
     except tk.TclError:
+        # La ventana o el widget ya no está disponible.
         pass

@@ -281,6 +281,7 @@ class Mascota(tk.Canvas):
             try:
                 self.after_cancel(self._id_animacion)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_animacion = None
 
@@ -302,6 +303,7 @@ class Mascota(tk.Canvas):
         try:
             self.place_forget()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def establecer_estado(self, estado: str) -> None:
@@ -326,10 +328,6 @@ class Mascota(tk.Canvas):
         self._tiempo_habla_restante = duracion_habla(limpio)
         self._fase_boca = 0.0
         self._dibujar()
-
-    def hablar(self, texto: str, referencia: str = "") -> None:
-        """Alias de ``mostrar_frase`` para expresar la acción de hablar."""
-        self.mostrar_frase(texto, referencia)
 
     def mostrar_versiculo(self, versiculo: Any) -> None:
         """Muestra un objeto con atributos ``texto`` y ``referencia``."""
@@ -557,6 +555,7 @@ class Mascota(tk.Canvas):
         try:
             self.tag_lower("globo_fondo", "globo_texto")
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def _dibujar_libro(self, dy: float) -> None:

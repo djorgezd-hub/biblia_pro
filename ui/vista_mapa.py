@@ -28,6 +28,7 @@ from config import (
 )
 from mapas.geografia import (
     DatosMapa,
+    ErrorMapas,
     Etapa,
     TransformacionMapa,
     cargar_datos,
@@ -183,6 +184,7 @@ class VistaMapa(ctk.CTkToplevel):
         try:
             self.transient(self._maestro)
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def _construir_interfaz(self) -> None:
@@ -499,6 +501,7 @@ class VistaMapa(ctk.CTkToplevel):
         try:
             self.focus_force()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def cerrar(self) -> None:
@@ -510,11 +513,13 @@ class VistaMapa(ctk.CTkToplevel):
             try:
                 self.after_cancel(self._id_redibujo)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_redibujo = None
         try:
             self.destroy()
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     # ------------------------------------------------------------------
@@ -992,6 +997,7 @@ class VistaMapa(ctk.CTkToplevel):
                 text=f"{lugar.nombre} · {lugar.pasaje}"
             )
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def _al_salir(self, lugar_id: str) -> None:
@@ -1025,6 +1031,7 @@ class VistaMapa(ctk.CTkToplevel):
                         ),
                     )
                 except tk.TclError:
+                    # La ventana o el widget ya no está disponible.
                     pass
             self._lienzo.configure(cursor="fleur" if self._arrastrando else "")
             self._estado.configure(
@@ -1180,12 +1187,14 @@ class VistaMapa(ctk.CTkToplevel):
             try:
                 self.after_cancel(self._id_animacion)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_animacion = None
         self._animacion = None
         try:
             self._lienzo.delete("ruta_cabeza")
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     def _ir_a_etapa(self, indice: int) -> None:
@@ -1242,11 +1251,13 @@ class VistaMapa(ctk.CTkToplevel):
             try:
                 self.after_cancel(self._id_reproduccion)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_reproduccion = None
         try:
             self._boton_reproducir.configure(text="▶  Reproducir")
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     # ------------------------------------------------------------------

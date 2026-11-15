@@ -586,6 +586,7 @@ class VentanaPrincipal(ctk.CTk):
                 elif resultado.filas is not None:
                     self._mostrar_capitulo(resultado.filas)
         except queue.Empty:
+            # No hay mensajes nuevos en este ciclo.
             pass
         finally:
             self._id_sondeo = self.after(
@@ -1165,6 +1166,7 @@ class VentanaPrincipal(ctk.CTk):
             try:
                 self.after_cancel(self._id_aviso)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
         self._etiqueta_aviso.configure(
             text=mensaje,
@@ -1178,6 +1180,7 @@ class VentanaPrincipal(ctk.CTk):
         try:
             self._etiqueta_aviso.configure(text="")
         except tk.TclError:
+            # La ventana o el widget ya no está disponible.
             pass
 
     # ------------------------------------------------------------------
@@ -1190,6 +1193,7 @@ class VentanaPrincipal(ctk.CTk):
             try:
                 self.after_cancel(self._id_sondeo)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_sondeo = None
 
@@ -1197,6 +1201,7 @@ class VentanaPrincipal(ctk.CTk):
             try:
                 self.after_cancel(self._id_aviso)
             except tk.TclError:
+                # La ventana o el widget ya no está disponible.
                 pass
             self._id_aviso = None
 
