@@ -1,9 +1,10 @@
 """Asistente bíblico basado en la API de Google Gemini.
 
 El servicio encapsula las llamadas HTTP, la validación de respuestas y la caché
-en SQLite. La clave se lee exclusivamente de ``GEMINI_API_KEY``; si falta, el
-asistente queda desactivado con un mensaje claro y la aplicación sigue
-funcionando con normalidad.
+en SQLite. La clave se lee del archivo ``.env`` (cargado por ``config.py``) o de
+la variable de entorno ``GEMINI_API_KEY``; si falta, el asistente queda
+desactivado con un mensaje claro y la aplicación sigue funcionando con
+normalidad. La clave nunca se registra en los logs ni en los mensajes de error.
 
 Todas las respuestas incluyen un aviso de ayuda de estudio para recordar que
 deben contrastarse con la Biblia y con comentarios confiables.
@@ -14,7 +15,6 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import os
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,6 +28,7 @@ from config import (
     GEMINI_MODELO,
     GEMINI_TIMEOUT,
     GEMINI_URL_API,
+    clave_gemini,
 )
 from core.database import Database, ErrorBaseDatos
 
@@ -60,8 +61,9 @@ SISTEMA_PREGUNTA: Final[str] = (
 )
 
 _MENSAJE_SIN_CLAVE: Final[str] = (
-    "El asistente está desactivado porque no se encontró la variable de "
-    "entorno GEMINI_API_KEY. Define la clave y vuelve a abrir el asistente."
+    "El asistente está desactivado porque no se encontró GEMINI_API_KEY. "
+    "Crea un archivo .env con la clave o define la variable de entorno y "
+    "vuelve a abrir el asistente."
 )
 
 
@@ -205,9 +207,7 @@ class AsistenteBiblico:
         self._ruta_base_datos = (
             Path(ruta_base_datos) if ruta_base_datos is not None else None
         )
-        clave = api_key if api_key is not None else os.environ.get(
-            "GEMINI_API_KEY"
-        )
+        clave = api_key if api_key is not None else clave_gemini()
         self._api_key = (clave or "").strip()
         self._modelo = modelo or GEMINI_MODELO
         self._url_api = url_api or GEMINI_URL_API
@@ -332,6 +332,12 @@ class AsistenteBiblico:
     # Llamada HTTP
     # ------------------------------------------------------------------
 
+    def _sin_clave(self, texto: str) -> str:
+        """Oculta la clave de un texto antes de registrarlo o mostrarlo."""
+        if self._api_key:
+            return texto.replace(self._api_key, "[clave oculta]")
+        return texto
+
     def _llamar_api(
         self,
         prompt: str,
@@ -379,15 +385,21 @@ class AsistenteBiblico:
                 "No se pudo contactar con el servicio del asistente."
             ) from exc
         except Exception as exc:  # noqa: BLE001 - nunca cerrar la aplicación
-            logger.exception("Error inesperado al llamar al asistente")
+            detalle = self._sin_clave(str(exc))
+            logger.error(
+                "Error inesperado al llamar al asistente (%s): %s",
+                type(exc).__name__,
+                detalle,
+            )
             raise ErrorAsistente(
-                f"Error inesperado del asistente: {exc}"
-            ) from exc
+                f"Error inesperado del asistente: {detalle}"
+            ) from None
 
         estado = int(getattr(respuesta, "status_code", 200))
         if estado == 401:
             raise ErrorAsistente(
-                "La clave de Gemini no es válida. Revisa GEMINI_API_KEY."
+                "La clave de Gemini no es válida. Revisa el archivo .env o "
+                "GEMINI_API_KEY."
             )
         if estado == 403:
             raise ErrorAsistente(

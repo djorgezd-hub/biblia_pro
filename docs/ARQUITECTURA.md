@@ -266,7 +266,7 @@ ui/panel_asistente.py
       │  hilo secundario + cola
       ▼
 ai/asistente.py
-      ├─ lee GEMINI_API_KEY del entorno
+      ├─ lee la clave con config.clave_gemini(): .env o GEMINI_API_KEY
       ├─ consulta https://generativelanguage.googleapis.com/v1beta/models/
       │  con :generateContent, encabezado x-goog-api-key y requests
       ├─ lee candidates[0].content.parts[*].text
@@ -275,9 +275,11 @@ ai/asistente.py
       └─ traduce 401, 403, 429, 5xx, timeout y errores de red a ErrorAsistente
 ```
 
-Si falta la clave, `disponible` es `False`, el panel muestra un aviso claro y
+La clave se lee del archivo `.env` de la raíz, que `config.py` carga con
+`python-dotenv` al importarse, o de la variable de entorno `GEMINI_API_KEY` como
+respaldo. Si falta, `disponible` es `False`, el panel muestra un aviso claro y
 desactiva sus controles. La aplicación nunca se cierra por un error del
-asistente.
+asistente y la clave no aparece en logs ni mensajes de error.
 
 ## 9. Degradación de dependencias opcionales
 

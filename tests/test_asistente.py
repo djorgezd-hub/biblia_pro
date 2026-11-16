@@ -6,6 +6,7 @@ registra las peticiones y devuelve respuestas controladas.
 
 from __future__ import annotations
 
+import traceback
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -342,6 +343,26 @@ def test_fallos_de_red_controlados(
 
     with pytest.raises(ErrorAsistente, match=fragmento):
         asistente.responder_pregunta("¿Qué significa?", "Contexto")
+
+
+def test_la_clave_no_se_filtra_en_errores_ni_logs(
+    base_datos: Database, caplog: pytest.LogCaptureFixture
+) -> None:
+    """La clave nunca aparece en el mensaje de error ni en el registro."""
+    clave = "clave-muy-secreta-123"
+    sesion = SesionFalsa(
+        excepcion=RuntimeError(f"fallo con la clave {clave}")
+    )
+    asistente = AsistenteBiblico(base_datos, api_key=clave, sesion=sesion)
+
+    with caplog.at_level("ERROR"):
+        with pytest.raises(ErrorAsistente) as info:
+            asistente.responder_pregunta("¿Qué significa?", "Contexto")
+
+    assert clave not in str(info.value)
+    assert clave not in caplog.text
+    assert clave not in "".join(traceback.format_exception(info.value))
+    assert "[clave oculta]" in str(info.value)
 
 
 def test_respuestas_de_api_invalidas(base_datos: Database) -> None:

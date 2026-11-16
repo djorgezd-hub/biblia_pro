@@ -194,41 +194,41 @@ informe indica el detalle exacto por libro; no se inventan versículos faltantes
 ## Configurar el asistente con IA
 
 El asistente usa la API de Google Gemini con el modelo Flash estable
-`gemini-3.8-flash`. La clave **nunca** se escribe en el código ni en el
-repositorio: se lee de la variable de entorno `GEMINI_API_KEY`. Puedes obtener
-una clave en [Google AI Studio](https://aistudio.google.com/apikey).
+`gemini-3.8-flash`. La clave **nunca** se escribe en el código ni se sube al
+repositorio: se guarda en un archivo `.env` local. Puedes obtener una clave en
+[Google AI Studio](https://aistudio.google.com/apikey).
 
-Para la sesión actual de PowerShell:
+### Crear el archivo .env
 
-```powershell
-$env:GEMINI_API_KEY = "tu-clave-de-gemini"
-python main.py
-```
-
-Para conservarla en futuras sesiones del usuario:
+En la raíz del proyecto hay una plantilla llamada `.env.example`. Cópiala a
+`.env`:
 
 ```powershell
-setx GEMINI_API_KEY "tu-clave-de-gemini"
+Copy-Item .env.example .env
 ```
 
-Cierra y vuelve a abrir PowerShell después de `setx`. Puedes comprobar que está
-definida con:
+Abre `.env` y escribe la clave después del signo igual:
 
-```powershell
-$env:GEMINI_API_KEY
+```dotenv
+GEMINI_API_KEY=tu-clave-de-gemini
+GEMINI_MODEL=gemini-3.8-flash
+GEMINI_TIMEOUT=30
 ```
+
+`GEMINI_MODEL` y `GEMINI_TIMEOUT` son opcionales: si los dejas vacíos se usan
+`gemini-3.8-flash` y `30` segundos. `config.py` carga el `.env` de la raíz al
+iniciar, antes de leer la configuración del asistente. El archivo `.env` está en
+`.gitignore`, así que nunca se sube al repositorio.
+
+Si `.env` no existe, la aplicación sigue funcionando y lee `GEMINI_API_KEY`,
+`GEMINI_MODEL` y `GEMINI_TIMEOUT` de las variables del entorno como respaldo.
 
 Si la clave falta, el panel **🤖 Asistente bíblico** muestra un aviso claro y
 desactiva sus controles. La aplicación sigue funcionando con normalidad. Los
 errores de red, clave inválida, permisos, límite de uso y tiempo de espera se
 muestran sin cerrar la aplicación. La clave se envía en el encabezado
-`x-goog-api-key`, nunca en la URL.
-
-Opcionalmente puedes cambiar el modelo:
-
-```powershell
-$env:GEMINI_MODEL = "gemini-3.8-flash"
-```
+`x-goog-api-key`, nunca en la URL y nunca aparece en los logs ni en los mensajes
+de error.
 
 ## Activar el módulo Rust
 
@@ -513,7 +513,7 @@ documentación.
 | --- | --- |
 | `python` no se reconoce | Instala Python con **Add python.exe to PATH** o usa `py`. |
 | PowerShell no deja activar el entorno | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
-| El asistente está desactivado | Define `GEMINI_API_KEY` y vuelve a abrir el panel. |
+| El asistente está desactivado | Crea `.env` con `GEMINI_API_KEY` (o define la variable de entorno) y vuelve a abrir el panel. |
 | Error de conexión o límite de uso | Revisa la red y la cuota de Gemini; la app sigue funcionando. |
 | La Biblia no llega a 31 102 versículos | Ejecuta `python main.py --verificar-biblia` y revisa los libros incompletos. |
 | El mapa usa el fondo esquemático | Añade `assets/mapa_base.png`; el aviso permite reintentar sin cerrar la app. |
@@ -532,6 +532,7 @@ biblia_pro/
 ├── config.py               # rutas, identidad, tema y constantes
 ├── build.py                # empaquetado con PyInstaller
 ├── requirements.txt
+├── .env.example            # plantilla de configuración local (copiar a .env)
 ├── README.md
 ├── PROYECTO.md
 ├── docs/

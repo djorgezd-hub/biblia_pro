@@ -162,9 +162,10 @@ traducción.
 `ai/asistente.py` implementa `AsistenteBiblico`, un cliente de
 `https://generativelanguage.googleapis.com/v1beta/models/` basado en `requests`.
 El modelo Flash estable vigente, `gemini-3.8-flash`, se define en `config.py`
-como `GEMINI_MODELO` y se puede sobrescribir con `GEMINI_MODEL`. Cada petición
-usa `:generateContent`, envía la clave en el encabezado `x-goog-api-key` (nunca
-en la URL) y lee el texto de `candidates[0].content.parts[*].text`:
+como `GEMINI_MODELO` y se puede sobrescribir con `GEMINI_MODEL` en el archivo
+`.env` o en el entorno. Cada petición usa `:generateContent`, envía la clave en
+el encabezado `x-goog-api-key` (nunca en la URL) y lee el texto de
+`candidates[0].content.parts[*].text`:
 
 - **`explicar_pasaje(referencia, texto)`**: pide contexto histórico,
   significado y aplicación, limita la explicación a 300 palabras y añade el
@@ -176,10 +177,15 @@ en la URL) y lee el texto de `candidates[0].content.parts[*].text`:
 - **`responder_pregunta(pregunta, contexto)`**: responde usando el pasaje como
   contexto principal.
 
-La clave se lee de `GEMINI_API_KEY` en el momento de crear el asistente. Si
-falta, `disponible` es `False` y `mensaje_disponibilidad` explica cómo
-configurarla. Los errores HTTP 401, 403, 429, 5xx, los tiempos de espera y la
-falta de conexión se traducen a mensajes claros mediante `ErrorAsistente`.
+La clave se lee con `config.clave_gemini()` en el momento de crear el
+asistente: primero del archivo `.env` de la raíz (cargado al importar
+`config.py` con `python-dotenv`) y, si no existe, de la variable de entorno
+`GEMINI_API_KEY`. Si falta, `disponible` es `False` y
+`mensaje_disponibilidad` explica cómo configurarla. Los errores HTTP 401, 403,
+429, 5xx, los tiempos de espera y la falta de conexión se traducen a mensajes
+claros mediante `ErrorAsistente`. La clave nunca se registra en los logs ni en
+los mensajes de error: `AsistenteBiblico._sin_clave` la sustituye por
+`[clave oculta]` antes de mostrar cualquier detalle inesperado.
 
 Las explicaciones se guardan en la tabla `cache_asistente` (clave, tipo,
 referencia, contenido y fecha). La clave combina la referencia normalizada y una
@@ -554,9 +560,10 @@ el informe enumera los libros pendientes.
 
 ### Asistente con Gemini
 
-`ai/asistente.py` migró de Anthropic a Google Gemini. Lee `GEMINI_API_KEY`, usa
-el modelo estable `gemini-3.8-flash` definido en `config.py` como
-`GEMINI_MODELO`, llama a
+`ai/asistente.py` migró de Anthropic a Google Gemini. La clave se lee del
+archivo `.env` de la raíz (cargado con `python-dotenv` desde `config.py`) o de
+la variable de entorno `GEMINI_API_KEY` como respaldo, usa el modelo estable
+`gemini-3.8-flash` definido en `config.py` como `GEMINI_MODELO`, llama a
 `https://generativelanguage.googleapis.com/v1beta/models/<modelo>:generateContent`,
 envía la clave en el encabezado `x-goog-api-key` y lee el texto de
 `candidates[0].content.parts[*].text`. Se conservan `explicar_pasaje`,
@@ -588,6 +595,7 @@ biblia_pro/
 ├── config.py
 ├── build.py       # empaquetado con PyInstaller
 ├── requirements.txt
+├── .env.example   # plantilla de configuración local (copiar a .env)
 ├── PROYECTO.md
 ├── README.md
 ├── core/          # lógica: base de datos, navegación, versículo diario y estudio

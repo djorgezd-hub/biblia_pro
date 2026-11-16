@@ -5,8 +5,8 @@ temas relacionados y responder preguntas. Las llamadas a la API se ejecutan en
 un hilo secundario y los resultados vuelven al hilo de Tk mediante una cola,
 igual que el resto de paneles de la aplicación.
 
-Si falta ``GEMINI_API_KEY``, el panel muestra un aviso claro y desactiva los
-controles sin cerrar la aplicación.
+Si falta la clave en ``.env`` o en ``GEMINI_API_KEY``, el panel muestra un aviso
+claro y desactiva los controles sin cerrar la aplicación.
 """
 
 from __future__ import annotations

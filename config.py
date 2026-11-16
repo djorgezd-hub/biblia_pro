@@ -10,6 +10,8 @@ import os
 from pathlib import Path
 from typing import Final
 
+from dotenv import load_dotenv
+
 # ---------------------------------------------------------------------------
 # Identidad de la aplicación
 # ---------------------------------------------------------------------------
@@ -24,6 +26,32 @@ AUTOR_APP: Final[str] = "BibliaPro"
 # ---------------------------------------------------------------------------
 
 DIRECTORIO_RAIZ: Final[Path] = Path(__file__).resolve().parent
+RUTA_ENV: Final[Path] = DIRECTORIO_RAIZ / ".env"
+
+
+def cargar_entorno(ruta: Path | None = None) -> bool:
+    """Carga un archivo ``.env`` y devuelve si se encontró.
+
+    Si ``ruta`` se omite, usa el ``.env`` de la raíz del proyecto. Los valores
+    del archivo tienen prioridad sobre las variables del entorno. Si el archivo
+    no existe, el entorno del sistema queda intacto y se usa como respaldo.
+    """
+    return load_dotenv(dotenv_path=ruta or RUTA_ENV, override=True)
+
+
+def variable_entorno(nombre: str, por_defecto: str) -> str:
+    """Devuelve una variable no vacía del entorno o el valor por defecto."""
+    return os.environ.get(nombre, "").strip() or por_defecto
+
+
+def clave_gemini() -> str:
+    """Devuelve la clave de Gemini del .env o del entorno, sin espacios."""
+    return variable_entorno("GEMINI_API_KEY", "")
+
+
+# Se ejecuta al importar el módulo, antes de leer la configuración del asistente.
+cargar_entorno()
+
 
 DIRECTORIO_DATOS: Final[Path] = DIRECTORIO_RAIZ / "data"
 DIRECTORIO_MAPAS: Final[Path] = DIRECTORIO_RAIZ / "mapas"
@@ -102,16 +130,18 @@ DISPOSITIVO_EMBEDDINGS: Final[str] = os.environ.get("BIBLIAPRO_DEVICE", "cpu")
 # Asistente con IA (Google Gemini)
 # ---------------------------------------------------------------------------
 
-# La clave nunca se escribe en el código: se lee del entorno al crear el
-# asistente. ``ai/asistente.py`` es el único responsable de consultarla.
+# La clave nunca se escribe en el código: se guarda en el archivo .env de la
+# raíz o en una variable de entorno. ``ai/asistente.py`` es el único
+# responsable de consultarla.
 # Modelo Flash estable vigente según la documentación oficial de Gemini
 # (https://ai.google.dev/gemini-api/docs/models): ``gemini-3.8-flash``.
-GEMINI_MODELO: Final[str] = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+# Los valores vacíos del .env se ignoran y se aplica el valor por defecto.
+GEMINI_MODELO: Final[str] = variable_entorno("GEMINI_MODEL", "gemini-3.8-flash")
 GEMINI_MAX_TOKENS: Final[int] = 2048
 GEMINI_URL_API: Final[str] = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
 )
-GEMINI_TIMEOUT: Final[float] = float(os.environ.get("GEMINI_TIMEOUT", "30"))
+GEMINI_TIMEOUT: Final[float] = float(variable_entorno("GEMINI_TIMEOUT", "30"))
 ASISTENTE_MAX_PALABRAS: Final[int] = 300
 
 # ---------------------------------------------------------------------------

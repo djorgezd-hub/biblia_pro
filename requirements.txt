@@ -1,6 +1,7 @@
 customtkinter
 Pillow
 requests
+python-dotenv
 numpy
 sentence-transformers
 pywebview
