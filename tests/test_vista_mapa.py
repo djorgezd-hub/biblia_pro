@@ -178,6 +178,10 @@ def _vista_falsa(datos: DatosMapa) -> VistaMapa:
     vista._items_ruta = None
     vista._item_seleccion = None
     vista._hover_id = None
+    vista._detalle_cache = None
+    vista._botones_lugar = []
+    vista._ids_botones_lugar = []
+    vista._textos_botones_lugar = []
     vista._fondo_original = None
     vista._fondo_photo = None
     vista._cache_fondo = None
@@ -191,6 +195,9 @@ def _vista_falsa(datos: DatosMapa) -> VistaMapa:
     vista._id_redibujo = None
     vista._id_animacion = None
     vista._id_reproduccion = None
+    vista._id_carga = None
+    vista._generacion_carga = 0
+    vista._cargando = False
     vista._animacion = None
     vista._reproduciendo = False
     vista._actualizando_slider = False
@@ -198,6 +205,7 @@ def _vista_falsa(datos: DatosMapa) -> VistaMapa:
     vista._movido = False
     vista._ultimo_punto = (0, 0)
     vista._aviso_accion = "ocultar"
+    vista._boton_reproducir = WidgetFalso()
     for nombre in (
         "_slider",
         "_contador",
@@ -284,3 +292,31 @@ def test_seleccionar_lugar_no_recrea_el_lienzo(datos: DatosMapa) -> None:
     assert "rectangle" not in tipos
     assert "polygon" not in tipos
     assert "line" not in tipos
+
+
+def test_cerrar_cancela_todos_los_after_pendientes(
+    datos: DatosMapa, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Al cerrar la vista no queda ningún after de animación, carga o dibujo."""
+    vista = _vista_falsa(datos)
+    cancelados: list[str] = []
+    monkeypatch.setattr(vista, "after_cancel", cancelados.append)
+    monkeypatch.setattr(vista, "destroy", lambda: None)
+    vista._id_redibujo = "redibujo"
+    vista._id_animacion = "animacion"
+    vista._id_reproduccion = "reproduccion"
+    vista._id_carga = "carga"
+
+    vista.cerrar()
+
+    assert set(cancelados) == {
+        "redibujo",
+        "animacion",
+        "reproduccion",
+        "carga",
+    }
+    assert vista._id_redibujo is None
+    assert vista._id_animacion is None
+    assert vista._id_reproduccion is None
+    assert vista._id_carga is None
+    assert vista._cerrada is True

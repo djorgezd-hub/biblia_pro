@@ -11,10 +11,12 @@ para poder probarlas sin Tkinter.
 
 from __future__ import annotations
 
+import functools
 import logging
 import math
 import queue
 import threading
+import time
 import tkinter as tk
 from pathlib import Path
 from typing import Any, Final
@@ -54,6 +56,9 @@ INTERVALO_REDIBUJO_MS: Final[int] = 50
 INTERVALO_CARGA_MS: Final[int] = 60
 INTERVALO_ANIMACION_MS: Final[int] = 55
 INTERVALO_REPRODUCCION_MS: Final[int] = 3400
+
+UMBRAL_LENTO_MS: Final[float] = 100.0
+MAX_BOTONES_LUGARES: Final[int] = 12
 
 RADIO_ETAPA: Final[int] = 7
 RADIO_OTRO: Final[int] = 5
@@ -111,6 +116,37 @@ CAUCE_JORDAN: Final[tuple[tuple[float, float], ...]] = (
     (31.45, 35.48),
     (31.25, 35.43),
 )
+
+
+def _medir(nombre: str) -> Any:
+    """Registra el tiempo de una función y avisa si supera el umbral.
+
+    El registro normal se hace en ``DEBUG`` para no llenar el log durante el
+    zoom o la reproducción. Si una llamada tarda más de ``UMBRAL_LENTO_MS`` se
+    registra en ``WARNING``, que es visible con la configuración habitual.
+    """
+
+    def decorador(funcion: Any) -> Any:
+        @functools.wraps(funcion)
+        def envuelto(*args: Any, **kwargs: Any) -> Any:
+            inicio = time.perf_counter()
+            try:
+                return funcion(*args, **kwargs)
+            finally:
+                transcurrido = (time.perf_counter() - inicio) * 1000.0
+                if transcurrido > UMBRAL_LENTO_MS:
+                    logger.warning(
+                        "Mapa: %s tardó %.1f ms (umbral %.0f ms)",
+                        nombre,
+                        transcurrido,
+                        UMBRAL_LENTO_MS,
+                    )
+                else:
+                    logger.debug("Mapa: %s tardó %.1f ms", nombre, transcurrido)
+
+        return envuelto
+
+    return decorador
 
 
 class VistaMapa(ctk.CTkToplevel):
@@ -175,6 +211,10 @@ class VistaMapa(ctk.CTkToplevel):
         self._items_ruta: tuple[int, int] | None = None
         self._item_seleccion: int | None = None
         self._hover_id: str | None = None
+        self._detalle_cache: tuple[str, ...] | None = None
+        self._botones_lugar: list[BotonSecundario] = []
+        self._ids_botones_lugar: list[str | None] = []
+        self._textos_botones_lugar: list[str | None] = []
 
         self._arrastrando = False
         self._ultimo_punto = (0, 0)
@@ -460,6 +500,76 @@ class VistaMapa(ctk.CTkToplevel):
         )
         self._marco_lugares.grid(row=12, column=0, sticky="ew", padx=10, pady=(0, 14))
         self._marco_lugares.grid_columnconfigure(0, weight=1)
+        self._crear_botones_lugar()
+        self._precalentar_panel()
+
+    def _crear_botones_lugar(self) -> None:
+        """Crea una reserva de botones que se reutiliza en todas las etapas."""
+        cantidad = MAX_BOTONES_LUGARES
+        if self._datos is not None:
+            cantidad = max(
+                cantidad,
+                max(
+                    (len(etapa.lugares) for etapa in self._datos.etapas),
+                    default=0,
+                ),
+            )
+        for indice in range(cantidad):
+            self._crear_boton_lugar(indice)
+
+    def _crear_boton_lugar(self, indice: int) -> BotonSecundario:
+        """Añade un botón oculto a la reserva de lugares de la etapa."""
+        boton = BotonSecundario(
+            self._marco_lugares,
+            text="",
+            height=27,
+            font=(TEMA.fuente_cuerpo, 11),
+            anchor="w",
+            command=lambda i=indice: self._seleccionar_lugar_boton(i),
+        )
+        boton.grid(row=indice, column=0, sticky="ew", pady=1)
+        boton.grid_remove()
+        self._botones_lugar.append(boton)
+        self._ids_botones_lugar.append(None)
+        self._textos_botones_lugar.append(None)
+        return boton
+
+    def _precalentar_panel(self) -> None:
+        """Calcula fuentes y ajustes de línea antes de mostrar la ventana.
+
+        El primer cambio de texto de una etiqueta con emoji o con ajuste de
+        línea puede tardar cientos de milisegundos porque Tk mide las fuentes.
+        Al hacerlo durante la construcción, antes de ``mostrar()``, ese coste
+        no bloquea al usuario. Después se deja el panel en su estado inicial.
+        """
+        ejemplos = (
+            (self._nombre_lugar, "Nombre de ejemplo"),
+            (self._pasaje_lugar, "📖 Referencia 1:1"),
+            (self._region_lugar, "Región de ejemplo"),
+            (
+                self._descripcion_lugar,
+                "Texto de ejemplo para calcular el ajuste de línea del panel.",
+            ),
+            (self._coordenadas, "0.0000° N · 0.0000° E"),
+            (self._nombre_etapa, "Etapa de ejemplo"),
+            (self._pasaje_etapa, "📖 Referencia 1:1"),
+            (
+                self._descripcion_etapa,
+                "Texto de ejemplo para calcular el ajuste de línea del panel.",
+            ),
+        )
+        for etiqueta, texto in ejemplos:
+            etiqueta.configure(text=texto)
+        for etiqueta, _ in ejemplos:
+            etiqueta.configure(text="")
+        self._detalle_cache = None
+
+    def _seleccionar_lugar_boton(self, indice: int) -> None:
+        """Selecciona el lugar asociado a un botón de la reserva."""
+        if 0 <= indice < len(self._ids_botones_lugar):
+            lugar_id = self._ids_botones_lugar[indice]
+            if lugar_id is not None:
+                self._seleccionar_lugar(lugar_id)
 
     def _construir_linea_tiempo(self) -> None:
         """Crea el control deslizante y los botones de reproducción."""
@@ -657,6 +767,7 @@ class VistaMapa(ctk.CTkToplevel):
             return
         self._cola_carga.put((generacion, "ok", datos, fondo))
 
+    @_medir("_revisar_carga")
     def _revisar_carga(self) -> None:
         """Sondea la cola de carga desde el hilo de Tk."""
         self._id_carga = None
@@ -811,6 +922,7 @@ class VistaMapa(ctk.CTkToplevel):
             logger.exception("No se pudo abrir la imagen de fondo %s", camino)
             return None
 
+    @_medir("_dibujar_fondo")
     def _dibujar_fondo(self) -> None:
         """Dibuja la imagen o el fondo esquemático y los rótulos fijos.
 
@@ -823,8 +935,20 @@ class VistaMapa(ctk.CTkToplevel):
             int(round(self._transformacion.alto)),
         )
         if self._fondo_original is not None:
-            # La imagen real se recorta según el encuadre; su PhotoImage se
-            # cachea, pero el recorte cambia con el zoom y el arrastre.
+            # La imagen real se recorta según el encuadre. Mientras el tamaño
+            # del lienzo y la transformación no cambien se reutiliza el
+            # recorte y el elemento ya dibujado.
+            desplazamiento = (
+                self._transformacion.desplazamiento_x,
+                self._transformacion.desplazamiento_y,
+            )
+            if (
+                self._fondo_clave == clave
+                and self._escala_dibujada == self._transformacion.escala
+                and self._desplazamiento_dibujado == desplazamiento
+                and self._lienzo.find_withtag("fondo")
+            ):
+                return
             self._etiquetas_grilla_lon.clear()
             self._etiquetas_grilla_lat.clear()
             self._lienzo.delete("fondo")
@@ -909,6 +1033,7 @@ class VistaMapa(ctk.CTkToplevel):
             _, y = transformacion.proyectar(latitud, limites.lon_min)
             self._lienzo.coords(item, 6, y)
 
+    @_medir("_dibujar_fondo_imagen")
     def _dibujar_fondo_imagen(self) -> None:
         """Dibuja solo la porción visible de la imagen de fondo."""
         transformacion = self._transformacion
@@ -964,6 +1089,7 @@ class VistaMapa(ctk.CTkToplevel):
             tags=("mapa", "fondo"),
         )
 
+    @_medir("_dibujar_fondo_generado")
     def _dibujar_fondo_generado(self) -> None:
         """Dibuja un mapa esquemático cuando no hay imagen de fondo."""
         transformacion = self._transformacion
@@ -1210,6 +1336,7 @@ class VistaMapa(ctk.CTkToplevel):
         """Etapa seleccionada en la línea de tiempo."""
         return self._datos.etapas[self._indice_etapa]
 
+    @_medir("_dibujar_rutas")
     def _dibujar_rutas(self) -> None:
         """Dibuja el recorrido de la etapa reutilizando los elementos."""
         self._actualizar_ruta()
@@ -1257,6 +1384,7 @@ class VistaMapa(ctk.CTkToplevel):
         self._lienzo.coords(linea, *plano)
         self._lienzo.itemconfigure(linea, fill=etapa.color)
 
+    @_medir("_dibujar_marcadores")
     def _dibujar_marcadores(self) -> None:
         """Dibuja o actualiza los marcadores de todos los lugares."""
         self._actualizar_marcadores()
@@ -1537,12 +1665,15 @@ class VistaMapa(ctk.CTkToplevel):
     # Etapas, animación y reproducción
     # ------------------------------------------------------------------
 
+    @_medir("_actualizar_etapa")
     def _actualizar_etapa(self, indice: int, *, animar: bool = True) -> None:
         """Cambia la etapa visible y actualiza el panel y la línea de tiempo."""
         if self._datos is None:
             return
         total = len(self._datos.etapas)
         indice = max(0, min(total - 1, int(indice)))
+        etapa_anterior = self._etapa_actual
+        seleccion_anterior = self._lugar_seleccionado
         self._indice_etapa = indice
         etapa = self._etapa_actual
 
@@ -1564,35 +1695,52 @@ class VistaMapa(ctk.CTkToplevel):
             self._lugar_seleccionado = etapa.lugares[0]
         elif self._lugar_seleccionado not in self._datos.lugares:
             self._lugar_seleccionado = None
+
+        # Solo cambian los marcadores de la etapa anterior y de la nueva.
+        afectados = set(etapa_anterior.lugares) | set(etapa.lugares)
+        for lugar_id in (seleccion_anterior, self._lugar_seleccionado):
+            if lugar_id is not None:
+                afectados.add(lugar_id)
+
         self._actualizar_detalle()
         self._reconstruir_lugares_etapa()
         self._detener_animacion()
-        self._limpiar_hover()
+        hover = self._limpiar_hover()
+        if hover is not None:
+            afectados.add(hover)
         self._dibujar_fondo()
         self._actualizar_ruta()
-        self._actualizar_marcadores()
+        self._actualizar_marcadores(afectados)
         if animar:
             self._animar_ruta(etapa)
 
+    @_medir("_reconstruir_lugares_etapa")
     def _reconstruir_lugares_etapa(self) -> None:
-        """Vuelve a crear los botones de los lugares de la etapa."""
+        """Actualiza los botones de la etapa reutilizando la reserva."""
         if self._datos is None:
             return
-        for hijo in self._marco_lugares.winfo_children():
-            hijo.destroy()
         etapa = self._etapa_actual
         lugares = seleccionar_lugares_por_etapa(etapa, self._datos.lugares)
-        for fila, lugar in enumerate(lugares):
-            boton = BotonSecundario(
-                self._marco_lugares,
-                text=f"●  {lugar.nombre}",
-                height=27,
-                font=(TEMA.fuente_cuerpo, 11),
-                anchor="w",
-                command=lambda lid=lugar.id: self._seleccionar_lugar(lid),
-            )
-            boton.grid(row=fila, column=0, sticky="ew", pady=1)
+        self._asegurar_botones_lugar(len(lugares))
+        for indice, boton in enumerate(self._botones_lugar):
+            if indice >= len(lugares):
+                self._ids_botones_lugar[indice] = None
+                boton.grid_remove()
+                continue
+            lugar = lugares[indice]
+            self._ids_botones_lugar[indice] = lugar.id
+            texto = f"●  {lugar.nombre}"
+            if self._textos_botones_lugar[indice] != texto:
+                boton.configure(text=texto)
+                self._textos_botones_lugar[indice] = texto
+            boton.grid(row=indice, column=0, sticky="ew", pady=1)
 
+    def _asegurar_botones_lugar(self, cantidad: int) -> None:
+        """Amplía la reserva de botones si una etapa tiene más lugares."""
+        while len(self._botones_lugar) < cantidad:
+            self._crear_boton_lugar(len(self._botones_lugar))
+
+    @_medir("_actualizar_detalle")
     def _actualizar_detalle(self) -> None:
         """Actualiza la ficha del lugar seleccionado."""
         lugar = (
@@ -1601,23 +1749,29 @@ class VistaMapa(ctk.CTkToplevel):
             else None
         )
         if lugar is None:
-            self._nombre_lugar.configure(text="Sin selección")
-            self._pasaje_lugar.configure(text="")
-            self._region_lugar.configure(text="")
-            self._descripcion_lugar.configure(
-                text="Haz clic en un marcador del mapa para ver su descripción."
+            valores = (
+                "Sin selección",
+                "",
+                "",
+                "Haz clic en un marcador del mapa para ver su descripción.",
+                "",
             )
-            self._coordenadas.configure(text="")
+        else:
+            valores = (
+                lugar.nombre,
+                f"📖 {lugar.pasaje}",
+                lugar.region or "Región no indicada",
+                lugar.descripcion,
+                f"{lugar.latitud:.4f}° N · {lugar.longitud:.4f}° E",
+            )
+        if self._detalle_cache == valores:
             return
-        self._nombre_lugar.configure(text=lugar.nombre)
-        self._pasaje_lugar.configure(text=f"📖 {lugar.pasaje}")
-        self._region_lugar.configure(
-            text=lugar.region or "Región no indicada"
-        )
-        self._descripcion_lugar.configure(text=lugar.descripcion)
-        self._coordenadas.configure(
-            text=f"{lugar.latitud:.4f}° N · {lugar.longitud:.4f}° E"
-        )
+        self._detalle_cache = valores
+        self._nombre_lugar.configure(text=valores[0])
+        self._pasaje_lugar.configure(text=valores[1])
+        self._region_lugar.configure(text=valores[2])
+        self._descripcion_lugar.configure(text=valores[3])
+        self._coordenadas.configure(text=valores[4])
 
     def _animar_ruta(self, etapa: Etapa) -> None:
         """Anima el recorrido de la etapa segmento a segmento."""
@@ -1883,6 +2037,7 @@ class VistaMapa(ctk.CTkToplevel):
             INTERVALO_REDIBUJO_MS, self._redibujar
         )
 
+    @_medir("_redibujar")
     def _redibujar(self) -> None:
         """Actualiza el fondo, la ruta y los marcadores sin recrearlos."""
         self._id_redibujo = None

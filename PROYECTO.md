@@ -520,21 +520,32 @@ El redibujado es incremental y no recrea el lienzo:
 
 - El fondo esquemático se genera una sola vez por tamaño de lienzo. El zoom y el
   arrastre lo reutilizan con `Canvas.scale` y `Canvas.move`; solo se recolocan las
-  12 etiquetas de la grilla que no siguen la transformación.
+  12 etiquetas de la grilla que no siguen la transformación. La imagen de
+  `assets/mapa_base.png`, cuando existe, también se reutiliza mientras no cambien
+  el tamaño ni el encuadre.
 - La ruta se guarda en dos líneas persistentes y se actualiza con `coords` e
   `itemconfigure`; los 96 elementos de los 48 marcadores se crean una vez.
 - Cambiar de etapa, seleccionar un lugar o mover el deslizador solo actualiza los
   elementos afectados, sin llamar a un redibujo completo.
+- Los botones de los lugares de la etapa se crean una vez y se reutilizan; el
+  panel de detalle solo vuelve a configurar las etiquetas cuyo texto cambia.
+- El primer cambio de texto con emoji y ajuste de línea se hace durante la
+  construcción, antes de mostrar la ventana, para que no bloquee una acción.
 - El arrastre usa `Canvas.move("movible", ...)` por evento y redibuja al soltar;
   el zoom y el cambio de tamaño agrupan las peticiones con un retardo máximo de
   50 ms.
 
-Con un `Canvas` de Tk real, el redibujo completo anterior tardaba unos 4,59 ms de
-mediana (1,92 ms el fondo generado y 2,36 ms los marcadores). Ahora un cambio de
-etapa tarda 0,216 ms (unas 21 veces menos), una selección 0,062 ms (unas 74 veces
-menos) y un redibujo por zoom 1,223 ms. `tests/test_vista_mapa.py` comprueba con
-un lienzo falso que el fondo se genera una sola vez y que cambiar de etapa no
-recrea los marcadores.
+Con una ventana de Tk real, el cambio de etapa pasó de 759 ms máximos (mediana
+39,8 ms) a 28 ms máximos (mediana 7,9 ms); `_reconstruir_lugares_etapa` bajó de
+73,6 ms a 17,5 ms, y el primer `_actualizar_detalle`, que llegaba a 698 ms por la
+medición de fuentes del emoji, ahora tarda 2,2 ms como máximo. Un clic en un
+lugar tarda entre 3 y 5 ms. `tests/test_vista_mapa.py` comprueba con un lienzo
+falso que el fondo se genera una sola vez, que cambiar de etapa no recrea los
+marcadores y que cerrar la vista cancela todos los `after()` pendientes.
+
+Las diez funciones críticas se miden con `time.perf_counter()`; el registro
+normal va a `DEBUG` y cualquier llamada de más de 100 ms se escribe como
+`WARNING` en `data/logs/bibliapro.log`.
 
 Si falta `assets/mapa_base.png`, se dibuja el mapa esquemático y se muestra un
 aviso con **Ocultar** y **Reintentar** sin cerrar la ventana.

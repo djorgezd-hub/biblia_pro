@@ -333,7 +333,8 @@ usuario).
 
 ```text
 _dibujar_fondo()
-   ├─ fondo real: recorta y cachea la PhotoImage
+   ├─ fondo real: recorta y cachea la PhotoImage; se reutiliza si no cambia
+   │              el tamaño ni el encuadre
    └─ fondo esquemático: se genera una vez por (ancho, alto)
           └─ _reubicar_fondo(): Canvas.scale + Canvas.move sobre "fondo_movil"
                  └─ _actualizar_etiquetas_grilla(): recoloca las 12 etiquetas
@@ -342,9 +343,18 @@ _actualizar_ruta()      → coords/itemconfigure sobre dos líneas persistentes
 _actualizar_marcadores()→ crea una vez los 96 elementos y luego solo cambia
                           coords y estilos de los lugares afectados
 _actualizar_seleccion() → mueve o muestra un único anillo persistente
+_reconstruir_lugares_etapa() → reutiliza una reserva de botones y solo cambia
+                               el texto de los que difieren
+_actualizar_detalle()   → omite los configure cuyo texto no cambió
 ```
 
 El rectángulo base del fondo conserva la etiqueta `fondo_rect` y queda fijo al
 lienzo (`dtag` de `fondo_movil` y `movible`), de modo que el resultado visual es
-idéntico al del redibujado completo anterior. La animación sigue usando `after()`
-y el zoom y el arrastre agrupan las peticiones en un único redibujo cada 50 ms.
+idéntico al del redibujado completo anterior. El primer texto con emoji y ajuste
+de línea se configura durante la construcción para no bloquear una acción. La
+animación sigue usando `after()` y el zoom y el arrastre agrupan las peticiones
+en un único redibujo cada 50 ms.
+
+Las funciones críticas llevan el decorador `_medir`: registran su tiempo con
+`time.perf_counter()`, escriben en `DEBUG` y generan un `WARNING` si superan los
+100 ms.

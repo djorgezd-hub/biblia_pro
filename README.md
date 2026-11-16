@@ -356,18 +356,20 @@ El lienzo se actualiza de forma incremental, sin borrar ni recrear todo el mapa:
 - El fondo esquemático se genera **una sola vez por tamaño de lienzo** y luego se
   reutiliza. El zoom y el arrastre lo escalan o lo mueven con `Canvas.scale` y
   `Canvas.move`, y solo se recolocan las etiquetas de la grilla que no siguen la
-  transformación.
+  transformación. La imagen de `assets/mapa_base.png` también se reutiliza
+  mientras no cambien el tamaño ni el encuadre.
 - Cambiar de etapa, hacer clic en un lugar o mover el deslizador actualiza únicamente
   la ruta, los marcadores afectados y el anillo de selección con `coords` e
   `itemconfigure`. Los 96 elementos de los 48 lugares se crean una vez y se
-  reutilizan.
+  reutilizan, igual que los botones de los lugares de cada etapa.
 - El arrastre mueve el lienzo por evento y solo redibuja al soltar; el zoom y el
   cambio de tamaño agrupan las peticiones y esperan 50 ms como máximo antes de
   redibujar, para no saturar Tkinter.
 
-Con un `Canvas` real, el redibujo completo anterior tardaba unos 4,6 ms de mediana
-(1,9 ms en el fondo y 2,4 ms en los marcadores). Ahora un cambio de etapa tarda
-unos 0,22 ms, una selección unos 0,06 ms y un redibujo por zoom unos 1,2 ms.
+Con una ventana de Tk real, el cambio de etapa pasó de 759 ms máximos (mediana
+39,8 ms) a 28 ms máximos (mediana 7,9 ms). Un clic en un lugar tarda entre 3 y
+5 ms. Las diez funciones críticas se miden con `time.perf_counter()`; si alguna
+supera los 100 ms deja un `WARNING` en `data/logs/bibliapro.log`.
 
 ### Mascota animada
 
