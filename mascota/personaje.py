@@ -25,6 +25,7 @@ from mascota.dialogos import (
     seleccionar_frase,
     seleccionar_reaccion,
 )
+from ui.errores import envolver_callback
 from ui.tema import TEMA
 
 # ---------------------------------------------------------------------------
@@ -374,12 +375,26 @@ class Mascota(tk.Canvas):
             font=(TEMA.fuente_cuerpo, 11),
         )
         self._menu.add_command(
-            label="📖  Versículo del día", command=self._pedir_versiculo
+            label="📖  Versículo del día",
+            command=envolver_callback(
+                self._pedir_versiculo,
+                descripcion="el versículo del día de la mascota",
+            ),
         )
-        self._menu.add_command(label="💬  Otra frase", command=self.reaccionar)
+        self._menu.add_command(
+            label="💬  Otra frase",
+            command=envolver_callback(
+                self.reaccionar,
+                descripcion="la frase de la mascota",
+            ),
+        )
         self._menu.add_separator()
         self._menu.add_command(
-            label="🙈  Ocultar mascota", command=self._ocultar_desde_menu
+            label="🙈  Ocultar mascota",
+            command=envolver_callback(
+                self._ocultar_desde_menu,
+                descripcion="ocultar la mascota",
+            ),
         )
 
     def _al_clic_derecho(self, evento: tk.Event[Any]) -> str:

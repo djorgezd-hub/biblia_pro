@@ -1,4 +1,4 @@
-"""Pruebas del asistente bíblico con la API de Anthropic simulada.
+"""Pruebas del asistente bíblico con la API de Gemini simulada.
 
 Ninguna prueba realiza llamadas reales: todas inyectan una sesión falsa que
 registra las peticiones y devuelve respuestas controladas.
@@ -21,7 +21,7 @@ from ai.asistente import (
     limitar_palabras,
     validar_sugerencia,
 )
-from config import ANTHROPIC_URL_API
+from config import GEMINI_MODELO, GEMINI_URL_API
 from core.database import Database
 
 
@@ -80,11 +80,17 @@ class SesionFalsa:
 
 
 def respuesta_texto(texto: str, *, status_code: int = 200) -> RespuestaFalsa:
-    """Construye una respuesta válida de la API con un bloque de texto."""
+    """Construye una respuesta válida de Gemini con un bloque de texto."""
     return RespuestaFalsa(
         {
-            "content": [
-                {"type": "text", "text": texto},
+            "candidates": [
+                {
+                    "content": {
+                        "role": "model",
+                        "parts": [{"text": texto}],
+                    },
+                    "finishReason": "STOP",
+                }
             ]
         },
         status_code=status_code,
@@ -118,19 +124,30 @@ def crear_asistente(
 def test_sin_clave_el_asistente_se_desactiva(
     base_datos: Database, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Sin ANTHROPIC_API_KEY no hay llamadas y el mensaje es claro."""
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    """Sin GEMINI_API_KEY no hay llamadas y el mensaje es claro."""
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     sesion = SesionFalsa()
     asistente = AsistenteBiblico(
         base_datos, api_key="", sesion=sesion
     )
 
     assert asistente.disponible is False
-    assert "ANTHROPIC_API_KEY" in asistente.mensaje_disponibilidad
+    assert "GEMINI_API_KEY" in asistente.mensaje_disponibilidad
 
-    with pytest.raises(ErrorAsistente, match="ANTHROPIC_API_KEY"):
+    with pytest.raises(ErrorAsistente, match="GEMINI_API_KEY"):
         asistente.explicar_pasaje("Juan 3:16", "Texto del pasaje")
     assert sesion.llamadas == []
+
+
+def test_clave_desde_el_entorno(
+    base_datos: Database, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """La clave se lee de GEMINI_API_KEY cuando no se inyecta."""
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-del-entorno")
+    asistente = AsistenteBiblico(base_datos, sesion=SesionFalsa())
+
+    assert asistente.disponible is True
+    assert "GEMINI_API_KEY" not in asistente.mensaje_disponibilidad
 
 
 def test_explicar_pasaje_llama_api_y_añade_aviso(
@@ -152,11 +169,31 @@ def test_explicar_pasaje_llama_api_y_añade_aviso(
     assert cuerpo.endswith("…")
 
     llamada = sesion.llamadas[0]
-    assert llamada["url"] == ANTHROPIC_URL_API
-    assert llamada["headers"]["x-api-key"] == "clave-de-prueba"
-    assert llamada["headers"]["anthropic-version"]
-    assert "Juan 3:16" in llamada["json"]["messages"][0]["content"]
-    assert llamada["json"]["model"]
+    assert llamada["url"] == (
+        f"{GEMINI_URL_API}{GEMINI_MODELO}:generateContent"
+    )
+    assert llamada["headers"]["x-goog-api-key"] == "clave-de-prueba"
+    assert "x-api-key" not in llamada["headers"]
+    assert "clave-de-prueba" not in llamada["url"]
+    assert "Juan 3:16" in llamada["json"]["contents"][0]["parts"][0]["text"]
+    assert llamada["json"]["system_instruction"]["parts"][0]["text"]
+    assert llamada["json"]["generationConfig"]["maxOutputTokens"] > 0
+
+
+def test_sugerir_temas_usa_limite_de_tokens(
+    base_datos: Database,
+) -> None:
+    """La sugerencia de temas envía su propio límite de salida."""
+    sesion = SesionFalsa(
+        respuesta_texto('{"temas": ["Fe"], "palabras": ["Dios"]}')
+    )
+    asistente = crear_asistente(base_datos, sesion)
+
+    asistente.sugerir_temas("Texto bíblico")
+
+    assert sesion.llamadas[0]["json"]["generationConfig"][
+        "maxOutputTokens"
+    ] == 600
 
 
 def test_cache_evita_repetir_la_llamada(
@@ -259,7 +296,7 @@ def test_responder_pregunta_usa_contexto_y_aviso(
     )
 
     assert AVISO_ESTUDIO in respuesta.texto
-    prompt = sesion.llamadas[0]["json"]["messages"][0]["content"]
+    prompt = sesion.llamadas[0]["json"]["contents"][0]["parts"][0]["text"]
     assert "¿Qué significa esto?" in prompt
     assert "Juan 3:16" in prompt
 
@@ -318,7 +355,13 @@ def test_respuestas_de_api_invalidas(base_datos: Database) -> None:
     with pytest.raises(ErrorRespuestaInvalida):
         asistente.explicar_pasaje("Juan 3:16", "Texto")
 
-    sesion.respuesta = RespuestaFalsa({"content": []})
+    sesion.respuesta = RespuestaFalsa({"candidates": []})
+    with pytest.raises(ErrorRespuestaInvalida):
+        asistente.explicar_pasaje("Juan 3:16", "Texto")
+
+    sesion.respuesta = RespuestaFalsa(
+        {"candidates": [{"content": {"parts": []}}]}
+    )
     with pytest.raises(ErrorRespuestaInvalida):
         asistente.explicar_pasaje("Juan 3:16", "Texto")
 

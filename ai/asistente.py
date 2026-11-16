@@ -1,8 +1,8 @@
-"""Asistente bíblico basado en la API de Anthropic (Claude).
+"""Asistente bíblico basado en la API de Google Gemini.
 
 El servicio encapsula las llamadas HTTP, la validación de respuestas y la caché
-en SQLite. La clave se lee exclusivamente de ``ANTHROPIC_API_KEY``; si falta,
-el asistente queda desactivado con un mensaje claro y la aplicación sigue
+en SQLite. La clave se lee exclusivamente de ``GEMINI_API_KEY``; si falta, el
+asistente queda desactivado con un mensaje claro y la aplicación sigue
 funcionando con normalidad.
 
 Todas las respuestas incluyen un aviso de ayuda de estudio para recordar que
@@ -23,12 +23,11 @@ from typing import Any, Final, Iterator
 import requests
 
 from config import (
-    ANTHROPIC_MAX_TOKENS,
-    ANTHROPIC_MODELO,
-    ANTHROPIC_TIMEOUT,
-    ANTHROPIC_URL_API,
-    ANTHROPIC_VERSION_API,
     ASISTENTE_MAX_PALABRAS,
+    GEMINI_MAX_TOKENS,
+    GEMINI_MODELO,
+    GEMINI_TIMEOUT,
+    GEMINI_URL_API,
 )
 from core.database import Database, ErrorBaseDatos
 
@@ -62,7 +61,7 @@ SISTEMA_PREGUNTA: Final[str] = (
 
 _MENSAJE_SIN_CLAVE: Final[str] = (
     "El asistente está desactivado porque no se encontró la variable de "
-    "entorno ANTHROPIC_API_KEY. Define la clave y vuelve a abrir el asistente."
+    "entorno GEMINI_API_KEY. Define la clave y vuelve a abrir el asistente."
 )
 
 
@@ -171,7 +170,7 @@ def _con_aviso(texto: str) -> str:
 
 
 class AsistenteBiblico:
-    """Cliente de la API de Claude con caché local de explicaciones."""
+    """Cliente de la API de Gemini con caché local de explicaciones."""
 
     def __init__(
         self,
@@ -193,9 +192,9 @@ class AsistenteBiblico:
                 código de un solo hilo.
             ruta_base_datos: Ruta de la base. Si se indica, la caché abre una
                 conexión nueva por operación, segura desde hilos secundarios.
-            api_key: Clave de Anthropic. Si se omite, se lee del entorno.
-            modelo: Modelo de Claude. Por defecto, el de ``config.py``.
-            url_api: URL del endpoint de mensajes.
+            api_key: Clave de Gemini. Si se omite, se lee del entorno.
+            modelo: Modelo de Gemini. Por defecto, el de ``config.py``.
+            url_api: URL base de los modelos de Gemini.
             timeout: Segundos de espera para la petición HTTP.
             max_tokens: Límite de tokens de la respuesta.
             max_palabras: Límite de palabras de las explicaciones.
@@ -207,16 +206,14 @@ class AsistenteBiblico:
             Path(ruta_base_datos) if ruta_base_datos is not None else None
         )
         clave = api_key if api_key is not None else os.environ.get(
-            "ANTHROPIC_API_KEY"
+            "GEMINI_API_KEY"
         )
         self._api_key = (clave or "").strip()
-        self._modelo = modelo or ANTHROPIC_MODELO
-        self._url_api = url_api or ANTHROPIC_URL_API
-        self._timeout = (
-            ANTHROPIC_TIMEOUT if timeout is None else float(timeout)
-        )
+        self._modelo = modelo or GEMINI_MODELO
+        self._url_api = url_api or GEMINI_URL_API
+        self._timeout = GEMINI_TIMEOUT if timeout is None else float(timeout)
         self._max_tokens = (
-            ANTHROPIC_MAX_TOKENS if max_tokens is None else int(max_tokens)
+            GEMINI_MAX_TOKENS if max_tokens is None else int(max_tokens)
         )
         self._max_palabras = (
             ASISTENTE_MAX_PALABRAS
@@ -347,21 +344,23 @@ class AsistenteBiblico:
             raise ErrorAsistente(self.mensaje_disponibilidad)
 
         carga = {
-            "model": self._modelo,
-            "max_tokens": max_tokens or self._max_tokens,
-            "system": sistema,
-            "messages": [{"role": "user", "content": prompt}],
+            "system_instruction": {"parts": [{"text": sistema}]},
+            "contents": [
+                {"role": "user", "parts": [{"text": prompt}]},
+            ],
+            "generationConfig": {
+                "maxOutputTokens": max_tokens or self._max_tokens,
+            },
         }
         cabeceras = {
-            "x-api-key": self._api_key,
-            "anthropic-version": ANTHROPIC_VERSION_API,
+            "x-goog-api-key": self._api_key,
             "content-type": "application/json",
         }
 
         cliente = self._sesion or requests
         try:
             respuesta = cliente.post(
-                self._url_api,
+                self._url_generacion,
                 headers=cabeceras,
                 json=carga,
                 timeout=self._timeout,
@@ -388,19 +387,18 @@ class AsistenteBiblico:
         estado = int(getattr(respuesta, "status_code", 200))
         if estado == 401:
             raise ErrorAsistente(
-                "La clave de Anthropic no es válida. Revisa "
-                "ANTHROPIC_API_KEY."
+                "La clave de Gemini no es válida. Revisa GEMINI_API_KEY."
             )
         if estado == 403:
             raise ErrorAsistente(
-                "La clave de Anthropic no tiene permisos para usar el modelo."
+                "La clave de Gemini no tiene permisos para usar el modelo."
             )
         if estado == 429:
             raise ErrorAsistente(
                 "Se alcanzó el límite de uso del asistente. Espera un momento "
                 "e inténtalo de nuevo."
             )
-        if estado in {503, 529}:
+        if estado == 503:
             raise ErrorAsistente(
                 "El servicio del asistente está saturado. Inténtalo más tarde."
             )
@@ -420,17 +418,34 @@ class AsistenteBiblico:
                 "La API del asistente devolvió una respuesta que no es JSON."
             ) from exc
 
-        bloques = datos.get("content") if isinstance(datos, dict) else None
-        if not isinstance(bloques, list):
+        return self._extraer_texto(datos)
+
+    @property
+    def _url_generacion(self) -> str:
+        """URL completa de ``generateContent`` para el modelo configurado."""
+        return f"{self._url_api.rstrip('/')}/{self._modelo}:generateContent"
+
+    @staticmethod
+    def _extraer_texto(datos: Any) -> str:
+        """Lee ``candidates[0].content.parts[*].text`` de la respuesta."""
+        candidatos = datos.get("candidates") if isinstance(datos, dict) else None
+        if not isinstance(candidatos, list) or not candidatos:
+            raise ErrorRespuestaInvalida(
+                "La API del asistente no devolvió contenido válido."
+            )
+        candidato = candidatos[0]
+        contenido = (
+            candidato.get("content") if isinstance(candidato, dict) else None
+        )
+        partes = contenido.get("parts") if isinstance(contenido, dict) else None
+        if not isinstance(partes, list):
             raise ErrorRespuestaInvalida(
                 "La API del asistente no devolvió contenido válido."
             )
         textos = [
-            str(bloque.get("text", "")).strip()
-            for bloque in bloques
-            if isinstance(bloque, dict)
-            and bloque.get("type") == "text"
-            and str(bloque.get("text", "")).strip()
+            str(parte.get("text", "")).strip()
+            for parte in partes
+            if isinstance(parte, dict) and str(parte.get("text", "")).strip()
         ]
         if not textos:
             raise ErrorRespuestaInvalida(

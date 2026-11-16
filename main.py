@@ -20,6 +20,7 @@ from core import navegacion
 from core.database import Database
 from core.preferencias import Preferencias
 from core.versiculo_diario import ErrorVersiculoDiario, ServicioVersiculoDiario
+from core.verificacion import formatear_informe, verificar_biblia
 from data.importador import ImportadorBiblia
 from ui.tema import aplicar_tema
 from ui.ventana_principal import VentanaPrincipal
@@ -76,6 +77,21 @@ def _mostrar_error_fatal(mensaje: str) -> None:
         ventana.destroy()
     except tk.TclError:
         logger.exception("No se pudo mostrar el cuadro de error")
+
+
+def _verificar_biblia_cli() -> int:
+    """Cuenta los versículos por libro y muestra el informe de cobertura."""
+    configurar_logging()
+    if sys.stdout is not None:
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    with Database() as base_datos:
+        _preparar_datos(base_datos)
+        informe = verificar_biblia(base_datos)
+    print(formatear_informe(informe))
+    return 0 if informe.coincide else 1
 
 
 def main() -> None:
@@ -141,4 +157,6 @@ if __name__ == "__main__":
         from escenas3d.lanzador import main as lanzador_escenas
 
         raise SystemExit(lanzador_escenas(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "--verificar-biblia":
+        raise SystemExit(_verificar_biblia_cli())
     main()

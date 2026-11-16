@@ -99,18 +99,19 @@ TAMANO_LOTE_EMBEDDINGS: Final[int] = 64
 DISPOSITIVO_EMBEDDINGS: Final[str] = os.environ.get("BIBLIAPRO_DEVICE", "cpu")
 
 # ---------------------------------------------------------------------------
-# Asistente con IA (Anthropic)
+# Asistente con IA (Google Gemini)
 # ---------------------------------------------------------------------------
 
 # La clave nunca se escribe en el código: se lee del entorno al crear el
 # asistente. ``ai/asistente.py`` es el único responsable de consultarla.
-ANTHROPIC_MODELO: Final[str] = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5")
-ANTHROPIC_MAX_TOKENS: Final[int] = 2048
-ANTHROPIC_URL_API: Final[str] = "https://api.anthropic.com/v1/messages"
-ANTHROPIC_VERSION_API: Final[str] = "2023-06-01"
-ANTHROPIC_TIMEOUT: Final[float] = float(
-    os.environ.get("ANTHROPIC_TIMEOUT", "30")
+# Modelo Flash estable vigente según la documentación oficial de Gemini
+# (https://ai.google.dev/gemini-api/docs/models): ``gemini-3.8-flash``.
+GEMINI_MODELO: Final[str] = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_MAX_TOKENS: Final[int] = 2048
+GEMINI_URL_API: Final[str] = (
+    "https://generativelanguage.googleapis.com/v1beta/models/"
 )
+GEMINI_TIMEOUT: Final[float] = float(os.environ.get("GEMINI_TIMEOUT", "30"))
 ASISTENTE_MAX_PALABRAS: Final[int] = 300
 
 # ---------------------------------------------------------------------------

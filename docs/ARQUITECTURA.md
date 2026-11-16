@@ -22,7 +22,7 @@ flowchart TB
         ESTUDIO["core/estudio.py · notas, marcas, referencias"]
         NAV["core/navegacion.py · libros y capítulos"]
         DIARIO["core/versiculo_diario.py · lectura diaria"]
-        ASISTENTE["ai/asistente.py · API de Anthropic"]
+        ASISTENTE["ai/asistente.py · API de Gemini"]
         EMBEDDINGS["ai/embeddings.py · búsqueda semántica"]
         MOTOR["ai/motor_busqueda.py · selector de motor"]
         LANZADOR["escenas3d/lanzador.py · pywebview o navegador"]
@@ -111,7 +111,7 @@ Reglas de dependencia:
 | Búsqueda | `core/busqueda.py`, `core/expansion.py` | FTS5, operadores, frases, sinónimos y concordancia. |
 | Estudio | `core/estudio.py`, `core/traducciones.py` | Notas, marcadores, referencias cruzadas, concordancia y comparación. |
 | Versículo diario | `core/versiculo_diario.py` | Selección determinista por fecha y registro en SQLite. |
-| Asistente | `ai/asistente.py` | Cliente de Anthropic, validación de respuestas y caché. |
+| Asistente | `ai/asistente.py` | Cliente de Gemini, validación de respuestas y caché. |
 | Búsqueda semántica | `ai/embeddings.py` | Embeddings multilingües, caché y similitud coseno. |
 | Motor vectorial | `ai/motor_busqueda.py` | Elige Rust o NumPy sin que la interfaz lo note. |
 | Mapas | `mapas/geografia.py`, `mapas/*.json` | Lugares, etapas, proyección, zoom y rutas. |
@@ -152,7 +152,7 @@ SQLite contiene las siguientes tablas:
 | `marcadores` | Color del marcador por versículo. |
 | `historial_lectura` | Última lectura y navegación reciente. |
 | `versiculo_diario` | Versículo asignado a cada fecha. |
-| `cache_asistente` | Respuestas de Claude reutilizables por clave SHA-256. |
+| `cache_asistente` | Respuestas de Gemini reutilizables por clave SHA-256. |
 
 Los disparadores `versiculos_ai`, `versiculos_ad` y `versiculos_au` mantienen
 `versiculos_fts` sincronizada con `versiculos` en inserciones, borrados y
@@ -266,8 +266,10 @@ ui/panel_asistente.py
       │  hilo secundario + cola
       ▼
 ai/asistente.py
-      ├─ lee ANTHROPIC_API_KEY del entorno
-      ├─ consulta https://api.anthropic.com/v1/messages con requests
+      ├─ lee GEMINI_API_KEY del entorno
+      ├─ consulta https://generativelanguage.googleapis.com/v1beta/models/
+      │  con :generateContent, encabezado x-goog-api-key y requests
+      ├─ lee candidates[0].content.parts[*].text
       ├─ valida la respuesta y limita la explicación a 300 palabras
       ├─ guarda/lee la caché en SQLite (cache_asistente)
       └─ traduce 401, 403, 429, 5xx, timeout y errores de red a ErrorAsistente
@@ -284,7 +286,7 @@ asistente.
 | `biblia_rust` | Similitud coseno en Rust. | Se usa NumPy; se registra en el log. |
 | `sentence-transformers` | Búsqueda por significado y caché de embeddings. | El modo semántico muestra un error controlado; el resto sigue funcionando. |
 | `pywebview` | Ventana nativa para las escenas 3D. | Se abre el navegador predeterminado y se registra el modo. |
-| `ANTHROPIC_API_KEY` | Asistente activo. | Aviso claro y controles desactivados. |
+| `GEMINI_API_KEY` | Asistente activo. | Aviso claro y controles desactivados. |
 | `assets/mapa_base.png` | Fondo real del mapa. | Se dibuja un mapa esquemático. |
 
 ## 10. Empaquetado

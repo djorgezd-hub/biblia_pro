@@ -109,7 +109,7 @@ def test_lanzar_usa_pywebview_cuando_esta_disponible(monkeypatch) -> None:
             llamadas["iniciado"] = True
 
     monkeypatch.setattr(
-        lanzador, "abrir_en_navegador", lambda *a, **k: "no debería"
+        lanzador, "abrir_en_navegador", lambda *_args, **_kwargs: "no debería"
     )
     modo = lanzador.lanzar(
         RUTA_INDEX, "eden", modulo_webview=WebviewFalso

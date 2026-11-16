@@ -32,6 +32,7 @@ from escenas3d.lanzador import lanzar_en_proceso
 from mapas.geografia import ErrorMapas
 from mascota.personaje import Mascota
 from ui.componentes import BotonSecundario
+from ui.errores import envolver_callback, instalar_manejador_global
 from ui.configuracion import VentanaConfiguracion
 from ui.panel_asistente import PanelAsistente
 from ui.panel_busqueda import PanelBusqueda
@@ -124,6 +125,7 @@ class VentanaPrincipal(ctk.CTk):
 
         self._configurar_ventana()
         self._construir_interfaz()
+        instalar_manejador_global(self)
         self._actualizar_controles()
         self._cargar_capitulo_actual()
         self._id_sondeo = self.after(INTERVALO_COLA_MS, self._procesar_resultados)
@@ -237,8 +239,11 @@ class VentanaPrincipal(ctk.CTk):
                 boton = ctk.CTkButton(
                     self._barra_lateral,
                     text=fila["nombre"],
-                    command=lambda identificador=libro_id: self._seleccionar_libro(
-                        identificador
+                    command=envolver_callback(
+                        lambda identificador=libro_id: self._seleccionar_libro(
+                            identificador
+                        ),
+                        descripcion=f"el botón del libro «{fila['nombre']}»",
                     ),
                     anchor="w",
                     height=30,
@@ -378,7 +383,11 @@ class VentanaPrincipal(ctk.CTk):
             font=(TEMA.fuente_cuerpo, 13),
         )
         self._entrada_busqueda.bind(
-            "<Return>", lambda _evento: self._abrir_busqueda()
+            "<Return>",
+            envolver_callback(
+                lambda _evento: self._abrir_busqueda(),
+                descripcion="la búsqueda desde el campo de texto",
+            ),
         )
         self._entrada_busqueda.grid(
             row=0, column=7, sticky="e", padx=(4, 22), pady=16

@@ -25,6 +25,7 @@ from core.estudio import (
 )
 from ui.comparador_traducciones import ComparadorTraducciones
 from ui.componentes import BotonDorado, BotonSecundario
+from ui.errores import envolver_callback
 from ui.notas_vista import VentanaNotas
 from ui.tema import TEMA
 
@@ -91,7 +92,10 @@ class PanelEstudio(ctk.CTkFrame):
             fg_color="transparent",
             hover_color=TEMA.fondo_terciario,
             text_color=TEMA.texto_secundario,
-            command=self.cerrar,
+            command=envolver_callback(
+                self.cerrar,
+                descripcion="el botón de cerrar el panel de estudio",
+            ),
         ).grid(row=0, column=1, sticky="e")
 
         self._etiqueta_referencia = ctk.CTkLabel(
@@ -126,7 +130,10 @@ class PanelEstudio(ctk.CTkFrame):
             segmented_button_unselected_color=TEMA.fondo_terciario,
             segmented_button_unselected_hover_color=TEMA.borde,
             text_color=TEMA.texto,
-            command=self._al_cambiar_pestana,
+            command=envolver_callback(
+                self._al_cambiar_pestana,
+                descripcion="las pestañas del panel de estudio",
+            ),
         )
         self._tabs.grid(
             row=3, column=0, sticky="nsew", padx=10, pady=(0, 10)
@@ -260,7 +267,10 @@ class PanelEstudio(ctk.CTkFrame):
                 text_color="#0A192F",
                 border_width=0,
                 font=(TEMA.fuente_cuerpo, 10, "bold"),
-                command=lambda color=nombre: self._marcar(color),
+                command=envolver_callback(
+                    lambda color=nombre: self._marcar(color),
+                    descripcion=f"el botón de marcador «{ETIQUETAS_COLOR[nombre]}»",
+                ),
             )
             boton.grid(
                 row=0,
@@ -461,8 +471,11 @@ class PanelEstudio(ctk.CTkFrame):
                 hover_color=TEMA.fondo_terciario,
                 text_color=TEMA.texto,
                 font=(TEMA.fuente_cuerpo, 10),
-                command=lambda identificador=nota.id: self._seleccionar_nota(
-                    identificador
+                command=envolver_callback(
+                    lambda identificador=nota.id: self._seleccionar_nota(
+                        identificador
+                    ),
+                    descripcion=f"la nota «{nota.fecha_modificacion[:10]}»",
                 ),
             ).grid(row=posicion, column=0, sticky="ew", padx=4, pady=1)
 
@@ -594,7 +607,10 @@ class PanelEstudio(ctk.CTkFrame):
                 hover_color=TEMA.fondo_terciario,
                 text_color=marcador.color,
                 font=(TEMA.fuente_cuerpo, 10),
-                command=lambda item=marcador: self._abrir_marcador(item),
+                command=envolver_callback(
+                    lambda item=marcador: self._abrir_marcador(item),
+                    descripcion=f"el marcador «{marcador.referencia}»",
+                ),
             ).grid(row=posicion, column=0, sticky="ew", padx=4, pady=1)
 
     def _marcar(self, color: str) -> None:
@@ -681,8 +697,9 @@ class PanelEstudio(ctk.CTkFrame):
                 hover_color=TEMA.fondo_terciario,
                 text_color=TEMA.texto,
                 font=(TEMA.fuente_cuerpo, 10),
-                command=lambda valor=otra: self._abrir_referencia_cruzada(
-                    valor
+                command=envolver_callback(
+                    lambda valor=otra: self._abrir_referencia_cruzada(valor),
+                    descripcion=f"la referencia cruzada «{otra}»",
                 ),
             ).grid(row=posicion, column=0, sticky="ew", padx=4, pady=1)
 

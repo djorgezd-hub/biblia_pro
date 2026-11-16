@@ -13,6 +13,7 @@ from config import NOMBRE_APP
 from core.database import Database
 from core.estudio import ErrorEstudio, Nota, ServicioEstudio
 from ui.componentes import BotonSecundario, mostrar_centrada
+from ui.errores import envolver_callback
 from ui.tema import TEMA
 
 logger = logging.getLogger(__name__)
@@ -193,7 +194,10 @@ class VentanaNotas(ctk.CTkToplevel):
             hover_color=TEMA.fondo_terciario,
             text_color=TEMA.dorado,
             font=(TEMA.fuente_cuerpo, 12, "bold"),
-            command=lambda: self._abrir_nota(nota),
+            command=envolver_callback(
+                lambda: self._abrir_nota(nota),
+                descripcion=f"la nota «{nota.referencia}»",
+            ),
         )
         referencia.grid(row=0, column=0, sticky="w")
 

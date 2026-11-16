@@ -172,41 +172,62 @@ Después de importar, reinicia la aplicación. La Biblia completa sustituye al
 texto de ejemplo y la búsqueda FTS5 se actualiza automáticamente mediante los
 disparadores de SQLite.
 
+### Verificar los 31 102 versículos
+
+La Reina-Valera 1909 completa tiene **31 102 versículos** (23 145 del Antiguo
+Testamento y 7 957 del Nuevo). Para comprobar la base cargada:
+
+```powershell
+python main.py --verificar-biblia
+```
+
+El comando muestra el total esperado, el cargado y una tabla por libro con los
+estados `completo`, `incompleto`, `falta` o `excedido`. Si algo no coincide,
+enumera los libros pendientes y sale con código 1 para que pueda usarse en
+automatizaciones. La misma comprobación está en `core/verificacion.py` y se
+prueba en `tests/test_verificacion.py`.
+
+En la base de este equipo hay **31 084 versículos**: faltan 18 en Números,
+1 Samuel, 2 Samuel, 2 Crónicas, Job, Oseas, Jonás, Hechos y 2 Corintios. El
+informe indica el detalle exacto por libro; no se inventan versículos faltantes.
+
 ## Configurar el asistente con IA
 
-El asistente usa la API de Anthropic (Claude). La clave **nunca** se escribe en
-el código ni en el repositorio: se lee de la variable de entorno
-`ANTHROPIC_API_KEY`.
+El asistente usa la API de Google Gemini con el modelo Flash estable
+`gemini-3.8-flash`. La clave **nunca** se escribe en el código ni en el
+repositorio: se lee de la variable de entorno `GEMINI_API_KEY`. Puedes obtener
+una clave en [Google AI Studio](https://aistudio.google.com/apikey).
 
 Para la sesión actual de PowerShell:
 
 ```powershell
-$env:ANTHROPIC_API_KEY = "tu-clave-de-anthropic"
+$env:GEMINI_API_KEY = "tu-clave-de-gemini"
 python main.py
 ```
 
 Para conservarla en futuras sesiones del usuario:
 
 ```powershell
-setx ANTHROPIC_API_KEY "tu-clave-de-anthropic"
+setx GEMINI_API_KEY "tu-clave-de-gemini"
 ```
 
 Cierra y vuelve a abrir PowerShell después de `setx`. Puedes comprobar que está
 definida con:
 
 ```powershell
-$env:ANTHROPIC_API_KEY
+$env:GEMINI_API_KEY
 ```
 
 Si la clave falta, el panel **🤖 Asistente bíblico** muestra un aviso claro y
 desactiva sus controles. La aplicación sigue funcionando con normalidad. Los
 errores de red, clave inválida, permisos, límite de uso y tiempo de espera se
-muestran sin cerrar la aplicación.
+muestran sin cerrar la aplicación. La clave se envía en el encabezado
+`x-goog-api-key`, nunca en la URL.
 
 Opcionalmente puedes cambiar el modelo:
 
 ```powershell
-$env:ANTHROPIC_MODEL = "claude-sonnet-4-5"
+$env:GEMINI_MODEL = "gemini-3.8-flash"
 ```
 
 ## Activar el módulo Rust
@@ -292,7 +313,7 @@ La primera búsqueda por significado descarga el modelo
 versículos. La matriz se guarda en `data/embeddings.npy` y los metadatos en
 `data/embeddings.meta.json`; las siguientes ejecuciones solo cargan la caché.
 
-### Asistente bíblico (Claude)
+### Asistente bíblico (Gemini)
 
 El botón **🤖 Asistente bíblico** abre un chat sobre el versículo seleccionado:
 
@@ -324,7 +345,13 @@ datos están en `mapas/datos_lugares.json` (48 lugares) y
 
 El fondo se toma de `assets/mapa_base.png` cuando existe. Si falta, la vista
 dibuja un mapa esquemático (costa, mar de Galilea, mar Muerto, Jordán, grilla y
-rótulos).
+rótulos) y muestra un aviso con **Ocultar** y **Reintentar**; la ventana sigue
+abierta y usable.
+
+Los datos y el fondo se cargan en un hilo secundario. Mientras tanto la interfaz
+no se congela: el resultado vuelve por una cola y se aplica con `after()`. El
+arrastre mueve el lienzo por evento y solo redibuja al soltar; el zoom y el
+cambio de tamaño esperan 60 ms antes de redibujar para no saturar Tkinter.
 
 ### Mascota animada
 
@@ -377,11 +404,32 @@ La suite cubre FTS con palabras y frases, operadores, expansión de sinónimos,
 orden por similitud, reutilización de la caché, el caso semántico `consuelo
 cuando tengo miedo` → `Salmos 23:4`, la paridad entre el motor Rust y la
 referencia NumPy, las herramientas de estudio, el asistente con una sesión HTTP
-simulada, los mapas, la mascota, las escenas 3D y el versículo diario.
+simulada de Gemini, los mapas, la mascota, las escenas 3D, el versículo diario,
+la verificación de los 31 102 versículos y los callbacks seguros.
 
-Estado actual en este equipo: **156 pruebas aprobadas, 0 omitidas**. Las 9
+Estado actual en este equipo: **168 pruebas aprobadas, 0 omitidas**. Las 9
 pruebas de `tests/test_rust.py` solo se omiten si `biblia_rust` no está
 compilado; en ese caso el resto de la suite sigue pasando con NumPy.
+
+### Revisar los botones
+
+```powershell
+python verificar_botones.py
+```
+
+El verificador recorre el código con `ast`, localiza cada `CTkButton`, comprueba
+que su `command` apunte a un método o función existente y que no se haya pasado
+una llamada ya ejecutada (por ejemplo `self._guardar()`). En la revisión actual:
+**47 botones, 47 correctos, 0 avisos y 0 errores**.
+
+### Errores controlados
+
+Los callbacks de la interfaz se envuelven con `ui/errores.py`. Si uno falla, se
+registra la traza completa en `data/logs/bibliapro.log` y se muestra un
+`messagebox` claro; la ventana principal y el resto de paneles siguen abiertos.
+`instalar_manejador_global` cubre además las excepciones no controladas de
+Tkinter. Las pruebas de `tests/test_errores.py` comprueban que un callback que
+falla no propaga la excepción.
 
 ## Empaquetado con PyInstaller
 
@@ -446,8 +494,10 @@ documentación.
 | --- | --- |
 | `python` no se reconoce | Instala Python con **Add python.exe to PATH** o usa `py`. |
 | PowerShell no deja activar el entorno | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. |
-| El asistente está desactivado | Define `ANTHROPIC_API_KEY` y vuelve a abrir el panel. |
-| Error de conexión o límite de uso | Revisa la red y la cuota de Anthropic; la app sigue funcionando. |
+| El asistente está desactivado | Define `GEMINI_API_KEY` y vuelve a abrir el panel. |
+| Error de conexión o límite de uso | Revisa la red y la cuota de Gemini; la app sigue funcionando. |
+| La Biblia no llega a 31 102 versículos | Ejecuta `python main.py --verificar-biblia` y revisa los libros incompletos. |
+| El mapa usa el fondo esquemático | Añade `assets/mapa_base.png`; el aviso permite reintentar sin cerrar la app. |
 | La búsqueda por significado tarda | La primera vez descarga el modelo (~470 MB) y calcula todos los embeddings. |
 | No hay búsqueda semántica | Instala `sentence-transformers`; el resto de la app funciona sin él. |
 | Las escenas 3D abren en el navegador | `pywebview` no está instalado o falló; el respaldo es intencional. |

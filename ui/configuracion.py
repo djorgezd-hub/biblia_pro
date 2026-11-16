@@ -10,6 +10,7 @@ import customtkinter as ctk
 
 from core.preferencias import ErrorPreferencias, Preferencias
 from ui.componentes import BotonDorado, BotonSecundario, mostrar_centrada
+from ui.errores import envolver_callback
 from ui.tema import TEMA
 
 logger = logging.getLogger(__name__)
@@ -113,7 +114,10 @@ class VentanaConfiguracion(ctk.CTkToplevel):
             marco,
             text="Mostrar la tarjeta al iniciar",
             variable=self._variable,
-            command=self._guardar,
+            command=envolver_callback(
+                self._guardar,
+                descripcion="el interruptor de la tarjeta diaria",
+            ),
             onvalue=True,
             offvalue=False,
             font=(TEMA.fuente_cuerpo, 13),
@@ -164,7 +168,10 @@ class VentanaConfiguracion(ctk.CTkToplevel):
             marco,
             text="Mostrar la mascota",
             variable=self._variable_mascota,
-            command=self._guardar_mascota,
+            command=envolver_callback(
+                self._guardar_mascota,
+                descripcion="el interruptor de la mascota",
+            ),
             onvalue=True,
             offvalue=False,
             font=(TEMA.fuente_cuerpo, 13),

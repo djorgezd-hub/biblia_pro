@@ -5,7 +5,7 @@ temas relacionados y responder preguntas. Las llamadas a la API se ejecutan en
 un hilo secundario y los resultados vuelven al hilo de Tk mediante una cola,
 igual que el resto de paneles de la aplicación.
 
-Si falta ``ANTHROPIC_API_KEY``, el panel muestra un aviso claro y desactiva los
+Si falta ``GEMINI_API_KEY``, el panel muestra un aviso claro y desactiva los
 controles sin cerrar la aplicación.
 """
 
@@ -24,6 +24,7 @@ import customtkinter as ctk
 from ai.asistente import AVISO_ESTUDIO, AsistenteBiblico, ErrorAsistente
 from config import NOMBRE_APP, RUTA_BASE_DATOS
 from ui.componentes import BotonDorado, BotonSecundario, mostrar_centrada
+from ui.errores import envolver_callback
 from ui.tema import TEMA
 
 logger = logging.getLogger(__name__)
@@ -228,7 +229,13 @@ class PanelAsistente(ctk.CTkToplevel):
             font=(TEMA.fuente_cuerpo, 13),
         )
         self._entrada.grid(row=0, column=0, sticky="ew", padx=(0, 8))
-        self._entrada.bind("<Return>", lambda _evento: self._ejecutar("pregunta"))
+        self._entrada.bind(
+            "<Return>",
+            envolver_callback(
+                lambda _evento: self._ejecutar("pregunta"),
+                descripcion="la pregunta al asistente",
+            ),
+        )
 
         self._boton_enviar = BotonDorado(
             pregunta,

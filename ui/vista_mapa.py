@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import logging
 import math
+import queue
+import threading
 import tkinter as tk
 from pathlib import Path
 from typing import Any, Final
@@ -36,6 +38,7 @@ from mapas.geografia import (
     seleccionar_ruta_por_etapa,
 )
 from ui.componentes import BotonDorado, BotonSecundario, mostrar_centrada
+from ui.errores import envolver_callback
 from ui.tema import TEMA
 
 logger = logging.getLogger(__name__)
@@ -46,7 +49,8 @@ ANCHO_MINIMO: Final[int] = 900
 ALTO_MINIMO: Final[int] = 620
 ANCHO_PANEL: Final[int] = 310
 
-INTERVALO_REDIBUJO_MS: Final[int] = 16
+INTERVALO_REDIBUJO_MS: Final[int] = 60
+INTERVALO_CARGA_MS: Final[int] = 60
 INTERVALO_ANIMACION_MS: Final[int] = 55
 INTERVALO_REPRODUCCION_MS: Final[int] = 3400
 
@@ -131,16 +135,21 @@ class VistaMapa(ctk.CTkToplevel):
                 archivos o para inyectar un conjunto controlado.
 
         Raises:
-            ErrorMapas: Si los archivos de datos no son válidos.
+            ErrorMapas: Si se inyectan datos sin etapas para mostrar.
         """
         super().__init__(maestro)
         self._maestro = maestro
-        self._datos = datos or cargar_datos(ruta_lugares, ruta_viajes)
-        if not self._datos.etapas:
+        self._ruta_lugares = Path(ruta_lugares)
+        self._ruta_viajes = Path(ruta_viajes)
+        self._ruta_fondo = Path(ruta_fondo)
+        self._datos = datos
+        if datos is not None and not datos.etapas:
             raise ErrorMapas("No hay etapas para mostrar en el mapa.")
 
         self._transformacion = TransformacionMapa()
-        self._fondo_original = self._cargar_fondo(ruta_fondo)
+        self._fondo_original = (
+            self._cargar_fondo(ruta_fondo) if datos is not None else None
+        )
         self._fondo_photo: ImageTk.PhotoImage | None = None
         self._cache_fondo: (
             tuple[tuple[int, int, int, int, int, int], ImageTk.PhotoImage]
@@ -159,16 +168,26 @@ class VistaMapa(ctk.CTkToplevel):
         self._id_redibujo: str | None = None
         self._id_animacion: str | None = None
         self._id_reproduccion: str | None = None
+        self._id_carga: str | None = None
         self._animacion: dict[str, Any] | None = None
         self._reproduciendo = False
         self._actualizando_slider = False
         self._posicionada = False
         self._cerrada = False
+        self._cargando = False
+        self._generacion_carga = 0
+        self._cola_carga: queue.Queue[
+            tuple[int, str, DatosMapa | BaseException | None, Image.Image | None]
+        ] = queue.Queue()
+        self._aviso_accion = "ocultar"
 
         self._configurar_ventana()
         self._construir_interfaz()
         self._conectar_eventos()
-        self._actualizar_etapa(0, animar=False)
+        if datos is not None:
+            self._actualizar_etapa(0, animar=False)
+        else:
+            self._iniciar_carga()
         self.withdraw()
 
     # ------------------------------------------------------------------
@@ -188,8 +207,8 @@ class VistaMapa(ctk.CTkToplevel):
             pass
 
     def _construir_interfaz(self) -> None:
-        """Crea la cabecera, el lienzo, el panel y la línea de tiempo."""
-        self.grid_rowconfigure(1, weight=1)
+        """Crea la cabecera, el aviso, el lienzo, el panel y la línea de tiempo."""
+        self.grid_rowconfigure(2, weight=1)
         self.grid_columnconfigure(0, weight=1)
 
         cabecera = ctk.CTkFrame(self, fg_color="transparent")
@@ -219,8 +238,37 @@ class VistaMapa(ctk.CTkToplevel):
             command=self._restablecer_vista,
         ).grid(row=0, column=1, rowspan=2, sticky="e")
 
+        self._aviso = ctk.CTkFrame(
+            self,
+            fg_color=TEMA.fondo_secundario,
+            corner_radius=10,
+            border_width=1,
+            border_color=TEMA.dorado_oscuro,
+        )
+        self._aviso.grid(row=1, column=0, sticky="ew", padx=22, pady=(0, 8))
+        self._aviso.grid_columnconfigure(0, weight=1)
+        self._texto_aviso = ctk.CTkLabel(
+            self._aviso,
+            text="",
+            font=(TEMA.fuente_cuerpo, 11),
+            text_color=TEMA.texto,
+            anchor="w",
+            justify="left",
+            wraplength=ANCHO_VENTANA - 240,
+        )
+        self._texto_aviso.grid(row=0, column=0, sticky="ew", padx=14, pady=8)
+        self._boton_aviso = BotonSecundario(
+            self._aviso,
+            text="Ocultar",
+            width=100,
+            height=28,
+            command=self._accion_aviso,
+        )
+        self._boton_aviso.grid(row=0, column=1, padx=(0, 10), pady=6)
+        self._aviso.grid_remove()
+
         cuerpo = ctk.CTkFrame(self, fg_color="transparent")
-        cuerpo.grid(row=1, column=0, sticky="nsew", padx=22)
+        cuerpo.grid(row=2, column=0, sticky="nsew", padx=22)
         cuerpo.grid_rowconfigure(0, weight=1)
         cuerpo.grid_columnconfigure(0, weight=1)
 
@@ -260,7 +308,7 @@ class VistaMapa(ctk.CTkToplevel):
         self._construir_linea_tiempo()
 
         pie = ctk.CTkFrame(self, fg_color="transparent")
-        pie.grid(row=3, column=0, sticky="ew", padx=22, pady=(6, 12))
+        pie.grid(row=4, column=0, sticky="ew", padx=22, pady=(6, 12))
         pie.grid_columnconfigure(0, weight=1)
 
         self._estado = ctk.CTkLabel(
@@ -407,7 +455,7 @@ class VistaMapa(ctk.CTkToplevel):
             border_width=1,
             border_color=TEMA.borde,
         )
-        linea.grid(row=2, column=0, sticky="ew", padx=22, pady=(10, 0))
+        linea.grid(row=3, column=0, sticky="ew", padx=22, pady=(10, 0))
         linea.grid_columnconfigure(0, weight=1)
 
         self._etiqueta_etapa = ctk.CTkLabel(
@@ -430,7 +478,10 @@ class VistaMapa(ctk.CTkToplevel):
             text="◀  Anterior",
             width=92,
             height=30,
-            command=lambda: self._ir_a_etapa(self._indice_etapa - 1),
+            command=envolver_callback(
+                lambda: self._ir_a_etapa(self._indice_etapa - 1),
+                descripcion="el botón de etapa anterior del mapa",
+            ),
         ).grid(row=0, column=0, padx=(0, 6))
 
         self._boton_reproducir = BotonDorado(
@@ -447,27 +498,32 @@ class VistaMapa(ctk.CTkToplevel):
             text="Siguiente  ▶",
             width=92,
             height=30,
-            command=lambda: self._ir_a_etapa(self._indice_etapa + 1),
+            command=envolver_callback(
+                lambda: self._ir_a_etapa(self._indice_etapa + 1),
+                descripcion="el botón de etapa siguiente del mapa",
+            ),
         ).grid(row=0, column=2, padx=(0, 10))
 
+        maximo = max(1, len(self._datos.etapas) - 1) if self._datos else 1
         self._slider = ctk.CTkSlider(
             controles,
             from_=0,
-            to=max(1, len(self._datos.etapas) - 1),
-            number_of_steps=max(1, len(self._datos.etapas) - 1),
+            to=maximo,
+            number_of_steps=maximo,
             command=self._al_mover_slider,
             progress_color=TEMA.dorado,
             button_color=TEMA.dorado,
             button_hover_color=TEMA.dorado_claro,
             fg_color=TEMA.fondo_terciario,
             height=18,
+            state="normal" if self._datos and len(self._datos.etapas) > 1 else "disabled",
         )
         self._slider.grid(row=0, column=3, sticky="ew", padx=(0, 10))
         self._slider.set(0)
 
         self._contador = ctk.CTkLabel(
             controles,
-            text="",
+            text="Cargando…" if self._datos is None else "",
             font=(TEMA.fuente_cuerpo, 11, "bold"),
             text_color=TEMA.dorado,
             width=48,
@@ -484,7 +540,195 @@ class VistaMapa(ctk.CTkToplevel):
         self._lienzo.bind("<B1-Motion>", self._mover_arrastre)
         self._lienzo.bind("<ButtonRelease-1>", self._terminar_arrastre)
         self.protocol("WM_DELETE_WINDOW", self._cerrar)
-        self.bind("<Escape>", lambda _evento: self._cerrar())
+        self.bind(
+            "<Escape>",
+            envolver_callback(
+                lambda _evento: self._cerrar(),
+                descripcion="el cierre del mapa con Escape",
+            ),
+        )
+
+    # ------------------------------------------------------------------
+    # Avisos y carga diferida
+    # ------------------------------------------------------------------
+
+    def _mostrar_aviso(self, mensaje: str, *, accion: str = "ocultar") -> None:
+        """Muestra un aviso bajo la cabecera sin cerrar la ventana."""
+        self._aviso_accion = accion
+        try:
+            self._texto_aviso.configure(text=mensaje)
+            self._boton_aviso.configure(
+                text="Reintentar" if accion == "reintentar" else "Ocultar"
+            )
+            self._aviso.grid()
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+
+    def _ocultar_aviso(self) -> None:
+        """Oculta el aviso y deja libre el espacio del lienzo."""
+        try:
+            self._aviso.grid_remove()
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+
+    def _accion_aviso(self) -> None:
+        """Ejecuta la acción del aviso: reintentar la carga u ocultarlo."""
+        if self._aviso_accion == "reintentar":
+            self._reintentar_carga()
+        else:
+            self._ocultar_aviso()
+
+    def _configurar_slider(self) -> None:
+        """Ajusta el rango del control deslizante a las etapas disponibles."""
+        total = len(self._datos.etapas) if self._datos is not None else 0
+        maximo = max(1, total - 1)
+        try:
+            self._slider.configure(
+                to=maximo,
+                number_of_steps=maximo,
+                state="normal" if total > 1 else "disabled",
+            )
+            self._slider.set(0)
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+
+    def _iniciar_carga(self) -> None:
+        """Lanza la lectura de datos y del fondo en un hilo aparte."""
+        if self._datos is not None or self._cargando:
+            return
+        self._cargando = True
+        self._generacion_carga += 1
+        generacion = self._generacion_carga
+        self._mostrar_aviso("Cargando datos del mapa…")
+        try:
+            self._boton_aviso.configure(state="disabled")
+            self._contador.configure(text="Cargando…")
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+        hilo = threading.Thread(
+            target=self._trabajo_carga,
+            args=(
+                generacion,
+                self._ruta_lugares,
+                self._ruta_viajes,
+                self._ruta_fondo,
+            ),
+            name="carga-mapa",
+            daemon=True,
+        )
+        hilo.start()
+        self._id_carga = self.after(INTERVALO_CARGA_MS, self._revisar_carga)
+
+    def _trabajo_carga(
+        self,
+        generacion: int,
+        ruta_lugares: Path,
+        ruta_viajes: Path,
+        ruta_fondo: Path,
+    ) -> None:
+        """Carga datos y fondo fuera del hilo de Tk y los entrega por la cola."""
+        try:
+            datos = cargar_datos(ruta_lugares, ruta_viajes)
+            if not datos.etapas:
+                raise ErrorMapas("No hay etapas para mostrar en el mapa.")
+            fondo = self._cargar_fondo(ruta_fondo)
+        except BaseException as error:  # noqa: BLE001 - se informa en la interfaz
+            logger.exception("No se pudieron cargar los datos del mapa")
+            self._cola_carga.put((generacion, "error", error, None))
+            return
+        self._cola_carga.put((generacion, "ok", datos, fondo))
+
+    def _revisar_carga(self) -> None:
+        """Sondea la cola de carga desde el hilo de Tk."""
+        self._id_carga = None
+        if self._cerrada:
+            return
+        try:
+            generacion, estado, carga, fondo = self._cola_carga.get_nowait()
+        except queue.Empty:
+            self._id_carga = self.after(INTERVALO_CARGA_MS, self._revisar_carga)
+            return
+        if generacion != self._generacion_carga:
+            self._id_carga = self.after(INTERVALO_CARGA_MS, self._revisar_carga)
+            return
+        if estado == "error":
+            error = (
+                carga
+                if isinstance(carga, BaseException)
+                else ErrorMapas("Error desconocido al cargar el mapa.")
+            )
+            self._mostrar_error_carga(error)
+            return
+        datos = carga if isinstance(carga, DatosMapa) else None
+        if datos is None:
+            self._mostrar_error_carga(
+                ErrorMapas("No se recibieron datos válidos del mapa.")
+            )
+            return
+        self._aplicar_datos(
+            datos, fondo if isinstance(fondo, Image.Image) else None
+        )
+
+    def _aplicar_datos(
+        self, datos: DatosMapa, fondo: Image.Image | None
+    ) -> None:
+        """Integra en la interfaz los datos cargados en segundo plano."""
+        self._datos = datos
+        self._fondo_original = fondo
+        self._cache_fondo = None
+        self._cargando = False
+        try:
+            self._boton_aviso.configure(state="normal")
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+        self._configurar_slider()
+        self._actualizar_etapa(0, animar=False)
+        if fondo is None:
+            self._mostrar_aviso(
+                "No se encontró assets/mapa_base.png: se muestra un mapa "
+                "esquemático. Añade tu propia imagen para reemplazarlo."
+            )
+        else:
+            self._ocultar_aviso()
+        try:
+            self._estado.configure(
+                text="Mapa listo · Rueda: zoom · Arrastrar: mover · Clic: detalle"
+            )
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+
+    def _mostrar_error_carga(self, error: BaseException) -> None:
+        """Informa de un fallo de carga sin cerrar la ventana."""
+        self._cargando = False
+        logger.error("Error al cargar el mapa: %s", error)
+        try:
+            self._boton_aviso.configure(state="normal")
+            self._contador.configure(text="Sin datos")
+            self._etiqueta_etapa.configure(
+                text="No se pudieron cargar las etapas del mapa"
+            )
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+        self._mostrar_aviso(
+            f"No se pudieron cargar los datos del mapa: {error}. "
+            "La ventana sigue abierta; revisa los archivos o pulsa Reintentar.",
+            accion="reintentar",
+        )
+        self._redibujar()
+
+    def _reintentar_carga(self) -> None:
+        """Vuelve a intentar la carga tras un error."""
+        if self._cargando:
+            return
+        self._ocultar_aviso()
+        self._iniciar_carga()
 
     # ------------------------------------------------------------------
     # API pública
@@ -516,6 +760,14 @@ class VistaMapa(ctk.CTkToplevel):
                 # La ventana o el widget ya no está disponible.
                 pass
             self._id_redibujo = None
+        self._generacion_carga += 1
+        if self._id_carga is not None:
+            try:
+                self.after_cancel(self._id_carga)
+            except tk.TclError:
+                # La ventana o el widget ya no está disponible.
+                pass
+            self._id_carga = None
         try:
             self.destroy()
         except tk.TclError:
@@ -547,6 +799,8 @@ class VistaMapa(ctk.CTkToplevel):
             self._dibujar_fondo_imagen()
         else:
             self._dibujar_fondo_generado()
+        # Todo el fondo se desplaza con el mapa; los rótulos fijos no.
+        self._lienzo.addtag_withtag("movible", "fondo")
         self._dibujar_rotulos_fijos()
 
     def _dibujar_fondo_imagen(self) -> None:
@@ -848,6 +1102,8 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _dibujar_rutas(self) -> None:
         """Dibuja el recorrido completo de la etapa como guía punteada."""
+        if self._datos is None:
+            return
         etapa = self._etapa_actual
         ruta = seleccionar_ruta_por_etapa(etapa, self._datos.lugares)
         if len(ruta) < 2:
@@ -861,7 +1117,7 @@ class VistaMapa(ctk.CTkToplevel):
             fill="#07121F",
             width=5,
             smooth=True,
-            tags=("mapa", "ruta_fondo"),
+            tags=("mapa", "ruta_fondo", "movible"),
         )
         self._lienzo.create_line(
             *self._aplanar(puntos),
@@ -869,11 +1125,13 @@ class VistaMapa(ctk.CTkToplevel):
             width=2,
             dash=(7, 5),
             smooth=True,
-            tags=("mapa", "ruta_fondo"),
+            tags=("mapa", "ruta_fondo", "movible"),
         )
 
     def _dibujar_marcadores(self) -> None:
         """Dibuja todos los lugares y resalta los de la etapa actual."""
+        if self._datos is None:
+            return
         etapa = self._etapa_actual
         lugares_etapa = set(etapa.lugares)
         seleccionado = self._lugar_seleccionado
@@ -901,7 +1159,7 @@ class VistaMapa(ctk.CTkToplevel):
                 fill=relleno,
                 outline=borde,
                 width=grosor,
-                tags=("mapa", "marcador", f"lugar:{lugar.id}"),
+                tags=("mapa", "marcador", f"lugar:{lugar.id}", "movible"),
             )
 
             if x > self._transformacion.ancho - 150:
@@ -925,7 +1183,7 @@ class VistaMapa(ctk.CTkToplevel):
                     9,
                     "bold" if es_etapa or es_seleccionado else "normal",
                 ),
-                tags=("mapa", "marcador", f"lugar:{lugar.id}"),
+                tags=("mapa", "marcador", f"lugar:{lugar.id}", "movible"),
             )
             self._items_lugar[lugar.id] = (oval, texto)
 
@@ -958,12 +1216,12 @@ class VistaMapa(ctk.CTkToplevel):
                 centro_y + 13,
                 outline=TEMA.dorado,
                 width=2,
-                tags=("mapa", "seleccion"),
+                tags=("mapa", "seleccion", "movible"),
             )
 
     def _al_entrar(self, lugar_id: str) -> None:
         """Resalta un marcador cuando el cursor pasa por encima."""
-        if lugar_id == self._hover_id:
+        if self._datos is None or lugar_id == self._hover_id:
             return
         self._al_salir(self._hover_id or "")
         self._hover_id = lugar_id
@@ -983,7 +1241,7 @@ class VistaMapa(ctk.CTkToplevel):
                 centro_y + 12,
                 outline=TEMA.dorado_claro,
                 width=2,
-                tags=("mapa", "hover"),
+                tags=("mapa", "hover", "movible"),
             )
             self._lienzo.itemconfigure(oval, fill=TEMA.dorado_claro)
             self._lienzo.itemconfigure(
@@ -1002,6 +1260,8 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _al_salir(self, lugar_id: str) -> None:
         """Restaura el marcador al quitar el cursor."""
+        if self._datos is None:
+            return
         if lugar_id and lugar_id == self._hover_id:
             self._hover_id = None
             self._lienzo.delete("hover")
@@ -1040,7 +1300,7 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _seleccionar_lugar(self, lugar_id: str) -> None:
         """Muestra la descripción y el pasaje del lugar elegido."""
-        if lugar_id not in self._datos.lugares:
+        if self._datos is None or lugar_id not in self._datos.lugares:
             return
         self._lugar_seleccionado = lugar_id
         self._actualizar_detalle()
@@ -1054,6 +1314,8 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _actualizar_etapa(self, indice: int, *, animar: bool = True) -> None:
         """Cambia la etapa visible y actualiza el panel y la línea de tiempo."""
+        if self._datos is None:
+            return
         total = len(self._datos.etapas)
         indice = max(0, min(total - 1, int(indice)))
         self._indice_etapa = indice
@@ -1085,6 +1347,8 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _reconstruir_lugares_etapa(self) -> None:
         """Vuelve a crear los botones de los lugares de la etapa."""
+        if self._datos is None:
+            return
         for hijo in self._marco_lugares.winfo_children():
             hijo.destroy()
         etapa = self._etapa_actual
@@ -1102,7 +1366,11 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _actualizar_detalle(self) -> None:
         """Actualiza la ficha del lugar seleccionado."""
-        lugar = self._datos.lugares.get(self._lugar_seleccionado or "")
+        lugar = (
+            self._datos.lugares.get(self._lugar_seleccionado or "")
+            if self._datos is not None
+            else None
+        )
         if lugar is None:
             self._nombre_lugar.configure(text="Sin selección")
             self._pasaje_lugar.configure(text="")
@@ -1124,6 +1392,8 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _animar_ruta(self, etapa: Etapa) -> None:
         """Anima el recorrido de la etapa segmento a segmento."""
+        if self._datos is None:
+            return
         self._detener_animacion()
         self._lienzo.delete("ruta_animada")
         ruta = seleccionar_ruta_por_etapa(etapa, self._datos.lugares)
@@ -1163,7 +1433,7 @@ class VistaMapa(ctk.CTkToplevel):
             fill=datos["color"],
             width=4,
             capstyle="round",
-            tags=("mapa", "ruta_animada"),
+            tags=("mapa", "ruta_animada", "movible"),
         )
         self._lienzo.delete("ruta_cabeza")
         self._lienzo.create_oval(
@@ -1174,7 +1444,7 @@ class VistaMapa(ctk.CTkToplevel):
             fill=TEMA.dorado_claro,
             outline=TEMA.fondo,
             width=1,
-            tags=("mapa", "ruta_cabeza"),
+            tags=("mapa", "ruta_cabeza", "movible"),
         )
         datos["indice"] = indice + 1
         self._id_animacion = self.after(
@@ -1214,6 +1484,8 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _alternar_reproduccion(self) -> None:
         """Inicia o pausa el recorrido cronológico de todas las etapas."""
+        if self._datos is None:
+            return
         if self._reproduciendo:
             self._detener_reproduccion()
         else:
@@ -1221,6 +1493,8 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _iniciar_reproduccion(self) -> None:
         """Comienza la reproducción desde la etapa actual."""
+        if self._datos is None:
+            return
         self._reproduciendo = True
         self._boton_reproducir.configure(text="⏸  Pausar")
         if self._indice_etapa >= len(self._datos.etapas) - 1:
@@ -1234,7 +1508,7 @@ class VistaMapa(ctk.CTkToplevel):
     def _avanzar_reproduccion(self) -> None:
         """Avanza a la siguiente etapa mientras la reproducción está activa."""
         self._id_reproduccion = None
-        if self._cerrada or not self._reproduciendo:
+        if self._cerrada or not self._reproduciendo or self._datos is None:
             return
         if self._indice_etapa >= len(self._datos.etapas) - 1:
             self._detener_reproduccion()
@@ -1303,31 +1577,62 @@ class VistaMapa(ctk.CTkToplevel):
 
     def _iniciar_arrastre(self, evento: tk.Event[Any]) -> None:
         """Registra el inicio de un arrastre del mapa."""
+        # Si hay un redibujo pendiente, se vuelca antes de mover los elementos.
+        if self._id_redibujo is not None:
+            try:
+                self.after_cancel(self._id_redibujo)
+            except tk.TclError:
+                # La ventana o el widget ya no está disponible.
+                pass
+            self._id_redibujo = None
+            self._redibujar()
         self._arrastrando = True
         self._ultimo_punto = (evento.x, evento.y)
         self._movido = False
         self._lienzo.configure(cursor="fleur")
 
     def _mover_arrastre(self, evento: tk.Event[Any]) -> None:
-        """Desplaza el mapa mientras se arrastra con el ratón."""
+        """Desplaza los elementos del mapa sin recalcularlos en cada evento."""
         if not self._arrastrando:
             return
         dx = evento.x - self._ultimo_punto[0]
         dy = evento.y - self._ultimo_punto[1]
+        if dx == 0 and dy == 0:
+            return
+        self._ultimo_punto = (evento.x, evento.y)
+        anterior_x = self._transformacion.desplazamiento_x
+        anterior_y = self._transformacion.desplazamiento_y
+        self._transformacion.arrastrar(dx, dy)
+        real_x = self._transformacion.desplazamiento_x - anterior_x
+        real_y = self._transformacion.desplazamiento_y - anterior_y
+        if real_x == 0 and real_y == 0:
+            return
         if abs(dx) + abs(dy) > 1:
             self._movido = True
-        self._ultimo_punto = (evento.x, evento.y)
-        self._transformacion.arrastrar(dx, dy)
-        self._solicitar_redibujo()
+        try:
+            self._lienzo.move("movible", real_x, real_y)
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
 
     def _terminar_arrastre(self, _evento: tk.Event[Any]) -> None:
-        """Finaliza el arrastre y restaura el cursor."""
+        """Finaliza el arrastre, redibuja una vez y restaura el cursor."""
         self._arrastrando = False
-        self._lienzo.configure(cursor="")
+        try:
+            self._lienzo.configure(cursor="")
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
         if self._movido:
-            self._estado.configure(
-                text="Rueda del ratón: zoom · Arrastrar: mover · Clic: detalle"
-            )
+            self._movido = False
+            self._redibujar()
+            try:
+                self._estado.configure(
+                    text="Rueda del ratón: zoom · Arrastrar: mover · Clic: detalle"
+                )
+            except tk.TclError:
+                # La ventana o el widget ya no está disponible.
+                pass
 
     def _restablecer_vista(self) -> None:
         """Vuelve al encuadre completo del mapa."""

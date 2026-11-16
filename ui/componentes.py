@@ -7,6 +7,7 @@ from typing import Any
 
 import customtkinter as ctk
 
+from ui.errores import envolver_callback
 from ui.tema import TEMA
 
 
@@ -25,6 +26,7 @@ class BotonDorado(ctk.CTkButton):
             "height": 36,
         }
         opciones.update(kwargs)
+        _proteger_comando(opciones)
         super().__init__(maestro, **opciones)
 
 
@@ -45,7 +47,20 @@ class BotonSecundario(ctk.CTkButton):
             "height": 36,
         }
         opciones.update(kwargs)
+        _proteger_comando(opciones)
         super().__init__(maestro, **opciones)
+
+
+def _proteger_comando(opciones: dict[str, Any]) -> None:
+    """Envuelve el ``command`` del botón para que sus errores no cierren la app."""
+    comando = opciones.get("command")
+    if comando is None:
+        return
+    texto = opciones.get("text", "sin título")
+    opciones["command"] = envolver_callback(
+        comando,
+        descripcion=f"el botón «{texto}»",
+    )
 
 
 def centrar_sobre_maestro(

@@ -157,10 +157,14 @@ o referencia y exportación a `.txt` o `.md`.
 mientras solo exista la RV1909, la segunda columna indica que falta añadir otra
 traducción.
 
-## Asistente bíblico con Claude
+## Asistente bíblico con Gemini
 
 `ai/asistente.py` implementa `AsistenteBiblico`, un cliente de
-`https://api.anthropic.com/v1/messages` basado en `requests`:
+`https://generativelanguage.googleapis.com/v1beta/models/` basado en `requests`.
+El modelo Flash estable vigente, `gemini-3.8-flash`, se define en `config.py`
+como `GEMINI_MODELO` y se puede sobrescribir con `GEMINI_MODEL`. Cada petición
+usa `:generateContent`, envía la clave en el encabezado `x-goog-api-key` (nunca
+en la URL) y lee el texto de `candidates[0].content.parts[*].text`:
 
 - **`explicar_pasaje(referencia, texto)`**: pide contexto histórico,
   significado y aplicación, limita la explicación a 300 palabras y añade el
@@ -172,7 +176,7 @@ traducción.
 - **`responder_pregunta(pregunta, contexto)`**: responde usando el pasaje como
   contexto principal.
 
-La clave se lee de `ANTHROPIC_API_KEY` en el momento de crear el asistente. Si
+La clave se lee de `GEMINI_API_KEY` en el momento de crear el asistente. Si
 falta, `disponible` es `False` y `mensaje_disponibilidad` explica cómo
 configurarla. Los errores HTTP 401, 403, 429, 5xx, los tiempos de espera y la
 falta de conexión se traducen a mensajes claros mediante `ErrorAsistente`.
@@ -438,7 +442,7 @@ La fase de cierre consolida las pruebas, la documentación y el empaquetado.
 python -m pytest -q -ra
 ```
 
-Resultado en este equipo: **156 pruebas aprobadas, 0 omitidas**. Las 9 pruebas
+Resultado en este equipo: **168 pruebas aprobadas, 0 omitidas**. Las 9 pruebas
 de `tests/test_rust.py` se omiten únicamente si `biblia_rust` no está compilado;
 en ese caso el resto de la suite sigue pasando con el respaldo NumPy.
 
@@ -457,7 +461,7 @@ en ese caso el resto de la suite sigue pasando con el respaldo NumPy.
 ### Documentación y empaquetado
 
 - `README.md` explica la instalación en Windows, la activación de Rust, la clave
-  de Anthropic, la importación de la Biblia completa y el empaquetado.
+  de Gemini, la importación de la Biblia completa y el empaquetado.
 - `docs/ARQUITECTURA.md` contiene el diagrama de capas y la conexión entre
   Python, Rust y JavaScript.
 - `build.py` empaqueta con PyInstaller e incluye `assets`, `data`, `mapas` y
@@ -482,13 +486,67 @@ Three.js r149 minificado se guarda aparte en
 - **Plan de lectura** (fase 5 del roadmap): sigue pendiente.
 - **Segunda traducción**: la comparación lado a lado está preparada, pero solo
   la RV1909 tiene texto.
-- **Biblia completa**: el repositorio incluye un texto de ejemplo; la RV1909
-  completa debe importarse con `data/importador.py` (ver `README.md`).
+- **Biblia completa**: la base actual tiene 31 084 versículos de la RV1909;
+  faltan 18 en Números, 1 Samuel, 2 Samuel, 2 Crónicas, Job, Oseas, Jonás,
+  Hechos y 2 Corintios. `python main.py --verificar-biblia` muestra el detalle
+  por libro y sale con código 1 mientras no coincida con 31 102.
 - **Capturas**: `docs/capturas/` incluye capturas reales de El Edén y del arca;
   las de la ventana principal, el estudio y los mapas se pueden añadir con las
   instrucciones del README.
 - **Rust y pywebview**: son opcionales. La aplicación degrada a NumPy y al
   navegador, respectivamente.
+
+## Revisión funcional y migración a Gemini
+
+Después de la Fase 11 se revisó la aplicación completa y se corrigieron los
+puntos siguientes.
+
+### Mapas fluidos
+
+`ui/vista_mapa.py` ya no bloquea la ventana al abrirse. Si no recibe datos
+inyectados, carga los lugares, las etapas y el fondo en un hilo secundario y
+entrega el resultado por `queue.Queue`; la interfaz solo se actualiza con
+`after()`. El arrastre usa `Canvas.move("movible", ...)` por evento y redibuja al
+soltar; el zoom y el cambio de tamaño tienen un retardo de 60 ms para limitar
+redibujados. Si falta `assets/mapa_base.png`, se dibuja el mapa esquemático y se
+muestra un aviso con **Ocultar** y **Reintentar** sin cerrar la ventana.
+
+### Botones y errores
+
+`verificar_botones.py` analiza el árbol sintáctico y comprueba que cada
+`CTkButton` tenga un `command` existente y sin paréntesis. Resultado: **47
+botones, 47 correctos, 0 avisos y 0 errores**. Los callbacks se envuelven con
+`ui/errores.py` (`envolver_callback`, `mostrar_error_callback`), que registra la
+traza con `logging` y muestra un `messagebox` claro; `instalar_manejador_global`
+cubre las excepciones no controladas de Tkinter. Un fallo de botón nunca cierra
+la aplicación.
+
+### Verificación de la Biblia
+
+`core/verificacion.py` define los conteos canónicos de la RV1909 (31 102 en
+total) y compara la base por libro. `python main.py --verificar-biblia` imprime
+el informe y sale con código 1 si no coincide. En este equipo la base tiene
+**31 084 versículos**; faltan 18 en Números, 1 Samuel, 2 Samuel, 2 Crónicas,
+Job, Oseas, Jonás, Hechos y 2 Corintios. No se añadieron versículos inventados:
+el informe enumera los libros pendientes.
+
+### Asistente con Gemini
+
+`ai/asistente.py` migró de Anthropic a Google Gemini. Lee `GEMINI_API_KEY`, usa
+el modelo estable `gemini-3.8-flash` definido en `config.py` como
+`GEMINI_MODELO`, llama a
+`https://generativelanguage.googleapis.com/v1beta/models/<modelo>:generateContent`,
+envía la clave en el encabezado `x-goog-api-key` y lee el texto de
+`candidates[0].content.parts[*].text`. Se conservan `explicar_pasaje`,
+`sugerir_temas`, `responder_pregunta`, el aviso de estudio, la caché SQLite y el
+manejo de errores. Las pruebas usan una sesión HTTP falsa, sin llamadas reales.
+
+### Estado de las comprobaciones
+
+- `pytest`: **168 pruebas aprobadas, 0 omitidas**.
+- `verificar_botones.py`: 47 de 47 botones correctos.
+- `pyflakes`, `vulture --min-confidence 80` y `node --check`: sin hallazgos.
+- `--verificar-biblia`: 31 084 de 31 102; 9 libros incompletos.
 
 ## Reglas de código
 
@@ -512,7 +570,7 @@ biblia_pro/
 ├── core/          # lógica: base de datos, navegación, versículo diario y estudio
 ├── data/          # SQLite, textos fuente, JSON de sinónimos, concordancia, referencias y versículos diarios
 ├── ui/            # ventanas, paneles y componentes
-├── ai/            # embeddings y asistente con la API de Claude
+├── ai/            # embeddings y asistente con la API de Gemini
 ├── mapas/         # datos JSON, geografía y vista de mapas interactivos
 ├── mascota/       # personaje animado 2D
 ├── escenas3d/     # launcher pywebview y archivos web
@@ -535,7 +593,7 @@ biblia_pro/
 | 3 | Lectura bíblica: libros, capítulos, versículos, marcadores y versículo diario | [x] |
 | 4 | Búsqueda: FTS5, sinónimos y concordancia | [x] |
 | 5 | Plan de lectura | [ ] |
-| 6 | Asistente con IA (Anthropic) y embeddings locales | [x] |
+| 6 | Asistente con IA (Gemini) y embeddings locales | [x] |
 | 7 | Mapas bíblicos interactivos | [x] |
 | 8 | Mascota animada 2D | [x] |
 | 9 | Escenas 3D con Three.js y pywebview | [x] |
@@ -551,7 +609,7 @@ biblia_pro/
 > solicitado y complementan este roadmap: notas, marcadores, referencias
 > cruzadas, concordancia y comparación de traducciones ya están operativas.
 >
-> El asistente con la API de Claude se desarrolló como «Fase 7» del plan
+> El asistente con la API de Gemini se desarrolló como «Fase 7» del plan
 > solicitado; en este roadmap corresponde a la fase 6. Incluye caché en SQLite,
 > manejo de errores sin cerrar la aplicación y pruebas con la API simulada.
 >

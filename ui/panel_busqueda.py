@@ -26,6 +26,7 @@ from ai.embeddings import ErrorEmbeddings, ServicioEmbeddings
 from config import LIMITE_RESULTADOS_BUSQUEDA, NOMBRE_APP, RUTA_BASE_DATOS
 from core.busqueda import ErrorBusqueda, Resultado, ServicioBusqueda
 from ui.componentes import BotonDorado, BotonSecundario, mostrar_centrada
+from ui.errores import envolver_callback
 from ui.tema import TEMA
 
 logger = logging.getLogger(__name__)
@@ -151,7 +152,13 @@ class PanelBusqueda(ctk.CTkToplevel):
             font=(TEMA.fuente_cuerpo, 14),
         )
         self._entrada.grid(row=0, column=0, sticky="ew", padx=(0, 10))
-        self._entrada.bind("<Return>", lambda _evento: self._buscar())
+        self._entrada.bind(
+            "<Return>",
+            envolver_callback(
+                lambda _evento: self._buscar(),
+                descripcion="la búsqueda desde el campo de texto",
+            ),
+        )
 
         self._boton_buscar = BotonDorado(
             controles,
@@ -164,7 +171,10 @@ class PanelBusqueda(ctk.CTkToplevel):
         self._selector_modo = ctk.CTkSegmentedButton(
             controles,
             values=list(MODOS),
-            command=self._cambiar_modo,
+            command=envolver_callback(
+                self._cambiar_modo,
+                descripcion="el selector de modo de búsqueda",
+            ),
             height=38,
             corner_radius=8,
             fg_color=TEMA.fondo_terciario,
