@@ -164,6 +164,36 @@ class WidgetFalso:
         return None
 
 
+class ProgramadorFalso:
+    """Sustituto de ``after``/``after_cancel`` que conserva lo pendiente."""
+
+    def __init__(self) -> None:
+        self._siguiente = 1
+        self.pendientes: dict[str, tuple[int, Any, tuple[Any, ...]]] = {}
+
+    def after(self, ms: int, funcion: Any = None, *args: Any) -> str:
+        ident = f"after-{self._siguiente}"
+        self._siguiente += 1
+        self.pendientes[ident] = (ms, funcion, args)
+        return ident
+
+    def after_cancel(self, ident: str) -> None:
+        self.pendientes.pop(ident, None)
+
+    def ejecutar(self, ident: str) -> None:
+        _, funcion, args = self.pendientes.pop(ident)
+        if funcion is not None:
+            funcion(*args)
+
+    def nombres(self, nombre: str) -> list[str]:
+        """Devuelve los identificadores cuyo callback tiene ese nombre."""
+        return [
+            ident
+            for ident, (_, funcion, _) in self.pendientes.items()
+            if getattr(funcion, "__name__", "") == nombre
+        ]
+
+
 def _vista_falsa(datos: DatosMapa) -> VistaMapa:
     """Crea una vista sin ventana, con lienzo y controles falsos."""
     vista = object.__new__(VistaMapa)
@@ -194,6 +224,7 @@ def _vista_falsa(datos: DatosMapa) -> VistaMapa:
     vista._cerrada = False
     vista._id_redibujo = None
     vista._id_animacion = None
+    vista._id_reanudacion = None
     vista._id_reproduccion = None
     vista._id_carga = None
     vista._generacion_carga = 0
@@ -320,3 +351,38 @@ def test_cerrar_cancela_todos_los_after_pendientes(
     assert vista._id_reproduccion is None
     assert vista._id_carga is None
     assert vista._cerrada is True
+
+
+def test_seleccionar_durante_animacion_no_duplica_afters(
+    datos: DatosMapa, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Seleccionar un lugar pausa y reanuda la animación sin duplicarla."""
+    vista = _vista_falsa(datos)
+    programador = ProgramadorFalso()
+    monkeypatch.setattr(vista, "after", programador.after)
+    monkeypatch.setattr(vista, "after_cancel", programador.after_cancel)
+    redibujos: list[int] = []
+    monkeypatch.setattr(vista, "_redibujar", lambda: redibujos.append(1))
+    vista._reproduciendo = True
+
+    vista._actualizar_etapa(0, animar=True)
+    pasos = programador.nombres("_paso_animacion")
+    assert len(pasos) == 1
+    id_paso = pasos[0]
+
+    vista._seleccionar_lugar("nazaret")
+
+    assert id_paso not in programador.pendientes
+    assert vista._id_animacion is None
+    reanudaciones = programador.nombres("_reanudar_animacion")
+    assert len(reanudaciones) == 1
+    assert vista._id_reanudacion == reanudaciones[0]
+
+    programador.ejecutar(reanudaciones[0])
+
+    pasos = programador.nombres("_paso_animacion")
+    assert len(pasos) == 1
+    assert vista._id_animacion == pasos[0]
+    assert vista._id_reanudacion is None
+    assert redibujos == []
+

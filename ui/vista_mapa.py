@@ -222,6 +222,7 @@ class VistaMapa(ctk.CTkToplevel):
 
         self._id_redibujo: str | None = None
         self._id_animacion: str | None = None
+        self._id_reanudacion: str | None = None
         self._id_reproduccion: str | None = None
         self._id_carga: str | None = None
         self._animacion: dict[str, Any] | None = None
@@ -1647,10 +1648,14 @@ class VistaMapa(ctk.CTkToplevel):
         """Muestra la descripción y el pasaje del lugar elegido."""
         if self._datos is None or lugar_id not in self._datos.lugares:
             return
+        # Cancelar primero la animación evita que un paso de animación se
+        # ejecute mientras Tk recalcula el panel de detalle.
+        reanudar = self._pausar_animacion()
         anterior = self._lugar_seleccionado
         self._lugar_seleccionado = lugar_id
+        # El detalle y los marcadores se actualizan en la misma pasada, sin
+        # llamar a un redibujo completo del lienzo.
         self._actualizar_detalle()
-        self._detener_animacion()
         hover = self._limpiar_hover()
         afectados = {
             afectado
@@ -1660,6 +1665,10 @@ class VistaMapa(ctk.CTkToplevel):
         self._actualizar_marcadores(afectados)
         lugar = self._datos.lugares[lugar_id]
         self._estado.configure(text=f"Seleccionado: {lugar.nombre}")
+        if reanudar:
+            # La animación se reanuda en el siguiente ciclo de eventos, ya
+            # terminada la actualización del panel.
+            self._id_reanudacion = self.after(0, self._reanudar_animacion)
 
     # ------------------------------------------------------------------
     # Etapas, animación y reproducción
@@ -1795,6 +1804,7 @@ class VistaMapa(ctk.CTkToplevel):
             INTERVALO_ANIMACION_MS, self._paso_animacion
         )
 
+    @_medir("_paso_animacion")
     def _paso_animacion(self) -> None:
         """Dibuja el siguiente segmento de la ruta animada."""
         self._id_animacion = None
@@ -1834,8 +1844,51 @@ class VistaMapa(ctk.CTkToplevel):
             INTERVALO_ANIMACION_MS, self._paso_animacion
         )
 
+    def _pausar_animacion(self) -> bool:
+        """Cancela el ``after`` pendiente sin perder el progreso animado.
+
+        Returns:
+            ``True`` si había una animación activa que puede reanudarse.
+        """
+        if self._id_reanudacion is not None:
+            try:
+                self.after_cancel(self._id_reanudacion)
+            except tk.TclError:
+                # La ventana o el widget ya no está disponible.
+                pass
+            self._id_reanudacion = None
+        if self._id_animacion is None:
+            return False
+        try:
+            self.after_cancel(self._id_animacion)
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+        self._id_animacion = None
+        return self._animacion is not None
+
+    def _reanudar_animacion(self) -> None:
+        """Reactiva la animación pausada en el siguiente ciclo de eventos."""
+        self._id_reanudacion = None
+        if (
+            self._cerrada
+            or self._animacion is None
+            or self._id_animacion is not None
+        ):
+            return
+        self._id_animacion = self.after(
+            INTERVALO_ANIMACION_MS, self._paso_animacion
+        )
+
     def _detener_animacion(self) -> None:
         """Cancela la animación pendiente y borra la cabeza móvil."""
+        if self._id_reanudacion is not None:
+            try:
+                self.after_cancel(self._id_reanudacion)
+            except tk.TclError:
+                # La ventana o el widget ya no está disponible.
+                pass
+            self._id_reanudacion = None
         if self._id_animacion is not None:
             try:
                 self.after_cancel(self._id_animacion)
