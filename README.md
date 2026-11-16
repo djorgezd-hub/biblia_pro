@@ -349,9 +349,25 @@ rótulos) y muestra un aviso con **Ocultar** y **Reintentar**; la ventana sigue
 abierta y usable.
 
 Los datos y el fondo se cargan en un hilo secundario. Mientras tanto la interfaz
-no se congela: el resultado vuelve por una cola y se aplica con `after()`. El
-arrastre mueve el lienzo por evento y solo redibuja al soltar; el zoom y el
-cambio de tamaño esperan 60 ms antes de redibujar para no saturar Tkinter.
+no se congela: el resultado vuelve por una cola y se aplica con `after()`.
+
+El lienzo se actualiza de forma incremental, sin borrar ni recrear todo el mapa:
+
+- El fondo esquemático se genera **una sola vez por tamaño de lienzo** y luego se
+  reutiliza. El zoom y el arrastre lo escalan o lo mueven con `Canvas.scale` y
+  `Canvas.move`, y solo se recolocan las etiquetas de la grilla que no siguen la
+  transformación.
+- Cambiar de etapa, hacer clic en un lugar o mover el deslizador actualiza únicamente
+  la ruta, los marcadores afectados y el anillo de selección con `coords` e
+  `itemconfigure`. Los 96 elementos de los 48 lugares se crean una vez y se
+  reutilizan.
+- El arrastre mueve el lienzo por evento y solo redibuja al soltar; el zoom y el
+  cambio de tamaño agrupan las peticiones y esperan 50 ms como máximo antes de
+  redibujar, para no saturar Tkinter.
+
+Con un `Canvas` real, el redibujo completo anterior tardaba unos 4,6 ms de mediana
+(1,9 ms en el fondo y 2,4 ms en los marcadores). Ahora un cambio de etapa tarda
+unos 0,22 ms, una selección unos 0,06 ms y un redibujo por zoom unos 1,2 ms.
 
 ### Mascota animada
 
@@ -407,9 +423,12 @@ referencia NumPy, las herramientas de estudio, el asistente con una sesión HTTP
 simulada de Gemini, los mapas, la mascota, las escenas 3D, el versículo diario,
 la verificación de los 31 102 versículos y los callbacks seguros.
 
-Estado actual en este equipo: **168 pruebas aprobadas, 0 omitidas**. Las 9
-pruebas de `tests/test_rust.py` solo se omiten si `biblia_rust` no está
-compilado; en ese caso el resto de la suite sigue pasando con NumPy.
+Estado actual en este equipo: **163 pruebas aprobadas y 1 módulo omitido**
+(`tests/test_rust.py`, 9 pruebas, porque `biblia_rust` no está compilado). Con
+Rust disponible la suite completa suma **172 pruebas aprobadas**. Las pruebas de
+`tests/test_vista_mapa.py` usan un lienzo falso para comprobar, sin abrir una
+ventana, que el fondo se genera una sola vez y que cambiar de etapa no recrea los
+marcadores.
 
 ### Revisar los botones
 

@@ -32,6 +32,7 @@ from mapas.geografia import (
     DatosMapa,
     ErrorMapas,
     Etapa,
+    Lugar,
     TransformacionMapa,
     cargar_datos,
     seleccionar_lugares_por_etapa,
@@ -49,7 +50,7 @@ ANCHO_MINIMO: Final[int] = 900
 ALTO_MINIMO: Final[int] = 620
 ANCHO_PANEL: Final[int] = 310
 
-INTERVALO_REDIBUJO_MS: Final[int] = 60
+INTERVALO_REDIBUJO_MS: Final[int] = 50
 INTERVALO_CARGA_MS: Final[int] = 60
 INTERVALO_ANIMACION_MS: Final[int] = 55
 INTERVALO_REPRODUCCION_MS: Final[int] = 3400
@@ -155,10 +156,24 @@ class VistaMapa(ctk.CTkToplevel):
             tuple[tuple[int, int, int, int, int, int], ImageTk.PhotoImage]
             | None
         ) = None
+        # El fondo esquemático se crea una vez por tamaño de lienzo y después
+        # solo se reutiliza (se mueve o se escala con el zoom y el arrastre).
+        self._fondo_clave: tuple[int, int] | None = None
+        self._escala_dibujada: float | None = None
+        self._desplazamiento_dibujado = (0.0, 0.0)
+        self._grilla_desplazada = False
+        self._etiquetas_grilla_lon: list[tuple[int, float]] = []
+        self._etiquetas_grilla_lat: list[tuple[int, float]] = []
 
         self._indice_etapa = 0
         self._lugar_seleccionado: str | None = None
         self._items_lugar: dict[str, tuple[int, int]] = {}
+        self._coords_lugar: dict[
+            str, tuple[tuple[float, float, float, float], tuple[float, float, str]]
+        ] = {}
+        self._estilos_lugar: dict[str, tuple[Any, ...] | None] = {}
+        self._items_ruta: tuple[int, int] | None = None
+        self._item_seleccion: int | None = None
         self._hover_id: str | None = None
 
         self._arrastrando = False
@@ -680,6 +695,9 @@ class VistaMapa(ctk.CTkToplevel):
         self._datos = datos
         self._fondo_original = fondo
         self._cache_fondo = None
+        self._fondo_clave = None
+        self._escala_dibujada = None
+        self._grilla_desplazada = False
         self._cargando = False
         try:
             self._boton_aviso.configure(state="normal")
@@ -794,14 +812,102 @@ class VistaMapa(ctk.CTkToplevel):
             return None
 
     def _dibujar_fondo(self) -> None:
-        """Dibuja la imagen o el fondo esquemático y los rótulos fijos."""
+        """Dibuja la imagen o el fondo esquemático y los rótulos fijos.
+
+        El fondo esquemático se genera una sola vez por tamaño de lienzo. En
+        los redibujos posteriores se reutilizan sus elementos y solo se
+        actualizan sus coordenadas cuando cambia el zoom o el desplazamiento.
+        """
+        clave = (
+            int(round(self._transformacion.ancho)),
+            int(round(self._transformacion.alto)),
+        )
         if self._fondo_original is not None:
+            # La imagen real se recorta según el encuadre; su PhotoImage se
+            # cachea, pero el recorte cambia con el zoom y el arrastre.
+            self._etiquetas_grilla_lon.clear()
+            self._etiquetas_grilla_lat.clear()
+            self._lienzo.delete("fondo")
             self._dibujar_fondo_imagen()
-        else:
-            self._dibujar_fondo_generado()
-        # Todo el fondo se desplaza con el mapa; los rótulos fijos no.
+            self._lienzo.addtag_withtag("movible", "fondo")
+            self._dibujar_rotulos_fijos()
+            self._lienzo.tag_lower("fondo")
+            self._fondo_clave = clave
+            self._marcar_transformacion_dibujada()
+            return
+
+        if self._fondo_clave == clave and self._lienzo.find_withtag("fondo_movil"):
+            self._reubicar_fondo()
+            return
+
+        self._lienzo.delete("fondo")
+        self._dibujar_fondo_generado()
+        self._lienzo.addtag_withtag("fondo_movil", "fondo")
         self._lienzo.addtag_withtag("movible", "fondo")
+        # El rectángulo base siempre cubre el lienzo; no debe desplazarse.
+        self._lienzo.dtag("fondo_rect", "fondo_movil")
+        self._lienzo.dtag("fondo_rect", "movible")
         self._dibujar_rotulos_fijos()
+        self._lienzo.tag_lower("fondo")
+        self._fondo_clave = clave
+        self._marcar_transformacion_dibujada()
+
+    def _marcar_transformacion_dibujada(self) -> None:
+        """Guarda la transformación con la que se dibujó el fondo actual."""
+        self._escala_dibujada = self._transformacion.escala
+        self._desplazamiento_dibujado = (
+            self._transformacion.desplazamiento_x,
+            self._transformacion.desplazamiento_y,
+        )
+        self._grilla_desplazada = False
+
+    def _reubicar_fondo(self) -> None:
+        """Mueve y escala el fondo existente sin volver a generarlo."""
+        if self._fondo_original is not None or self._escala_dibujada is None:
+            return
+        escala = self._transformacion.escala
+        desplazamiento = (
+            self._transformacion.desplazamiento_x,
+            self._transformacion.desplazamiento_y,
+        )
+        cambio = (
+            escala != self._escala_dibujada
+            or desplazamiento != self._desplazamiento_dibujado
+        )
+        if not cambio and not self._grilla_desplazada:
+            return
+        if cambio:
+            factor = escala / self._escala_dibujada
+            if factor != 1.0:
+                self._lienzo.scale(
+                    "fondo_movil",
+                    self._desplazamiento_dibujado[0],
+                    self._desplazamiento_dibujado[1],
+                    factor,
+                    factor,
+                )
+            dx = desplazamiento[0] - self._desplazamiento_dibujado[0]
+            dy = desplazamiento[1] - self._desplazamiento_dibujado[1]
+            if dx or dy:
+                self._lienzo.move("fondo_movil", dx, dy)
+        self._actualizar_etiquetas_grilla()
+        self._escala_dibujada = escala
+        self._desplazamiento_dibujado = desplazamiento
+        self._grilla_desplazada = False
+
+    def _actualizar_etiquetas_grilla(self) -> None:
+        """Recoloca las etiquetas de la grilla que no siguen el zoom."""
+        transformacion = self._transformacion
+        limites = transformacion.limites
+        for item, longitud in self._etiquetas_grilla_lon:
+            x, _ = transformacion.proyectar(limites.lat_max, longitud)
+            _, y1 = transformacion.proyectar(limites.lat_min, longitud)
+            self._lienzo.coords(
+                item, x, min(transformacion.alto - 4, y1 + 10)
+            )
+        for item, latitud in self._etiquetas_grilla_lat:
+            _, y = transformacion.proyectar(latitud, limites.lon_min)
+            self._lienzo.coords(item, 6, y)
 
     def _dibujar_fondo_imagen(self) -> None:
         """Dibuja solo la porción visible de la imagen de fondo."""
@@ -861,6 +967,8 @@ class VistaMapa(ctk.CTkToplevel):
     def _dibujar_fondo_generado(self) -> None:
         """Dibuja un mapa esquemático cuando no hay imagen de fondo."""
         transformacion = self._transformacion
+        self._etiquetas_grilla_lon.clear()
+        self._etiquetas_grilla_lat.clear()
 
         def punto(latitud: float, longitud: float) -> tuple[float, float]:
             return transformacion.proyectar(latitud, longitud)
@@ -872,7 +980,7 @@ class VistaMapa(ctk.CTkToplevel):
             transformacion.alto,
             fill=COLOR_FONDO_MAPA,
             outline="",
-            tags=("mapa", "fondo"),
+            tags=("mapa", "fondo", "fondo_rect"),
         )
 
         costa = [punto(lat, lon) for lat, lon in COSTA_MEDITERRANEA]
@@ -996,7 +1104,7 @@ class VistaMapa(ctk.CTkToplevel):
                 dash=(2, 6),
                 tags=("mapa", "fondo"),
             )
-            self._lienzo.create_text(
+            etiqueta_lon = self._lienzo.create_text(
                 x,
                 min(transformacion.alto - 4, y1 + 10),
                 text=f"{longitud:.1f}°E",
@@ -1004,6 +1112,7 @@ class VistaMapa(ctk.CTkToplevel):
                 font=("Segoe UI", 8),
                 tags=("mapa", "fondo"),
             )
+            self._etiquetas_grilla_lon.append((etiqueta_lon, longitud))
         for latitud in (
             31.0,
             31.5,
@@ -1023,7 +1132,7 @@ class VistaMapa(ctk.CTkToplevel):
                 dash=(2, 6),
                 tags=("mapa", "fondo"),
             )
-            self._lienzo.create_text(
+            etiqueta_lat = self._lienzo.create_text(
                 6,
                 y,
                 text=f"{latitud:.1f}°N",
@@ -1032,6 +1141,7 @@ class VistaMapa(ctk.CTkToplevel):
                 font=("Segoe UI", 8),
                 tags=("mapa", "fondo"),
             )
+            self._etiquetas_grilla_lat.append((etiqueta_lat, latitud))
 
     def _dibujar_rotulos_fijos(self) -> None:
         """Añade el título, la rosa de los vientos y la nota del fondo."""
@@ -1101,91 +1211,140 @@ class VistaMapa(ctk.CTkToplevel):
         return self._datos.etapas[self._indice_etapa]
 
     def _dibujar_rutas(self) -> None:
-        """Dibuja el recorrido completo de la etapa como guía punteada."""
+        """Dibuja el recorrido de la etapa reutilizando los elementos."""
+        self._actualizar_ruta()
+
+    def _actualizar_ruta(self) -> None:
+        """Actualiza solo la ruta de la etapa actual."""
         if self._datos is None:
             return
         etapa = self._etapa_actual
         ruta = seleccionar_ruta_por_etapa(etapa, self._datos.lugares)
         if len(ruta) < 2:
+            if self._items_ruta is not None:
+                for item in self._items_ruta:
+                    self._lienzo.delete(item)
+                self._items_ruta = None
             return
-        puntos = [
-            self._transformacion.proyectar(lugar.latitud, lugar.longitud)
-            for lugar in ruta
-        ]
-        self._lienzo.create_line(
-            *self._aplanar(puntos),
-            fill="#07121F",
-            width=5,
-            smooth=True,
-            tags=("mapa", "ruta_fondo", "movible"),
+        plano = self._aplanar(
+            [
+                self._transformacion.proyectar(lugar.latitud, lugar.longitud)
+                for lugar in ruta
+            ]
         )
-        self._lienzo.create_line(
-            *self._aplanar(puntos),
-            fill=etapa.color,
-            width=2,
-            dash=(7, 5),
-            smooth=True,
-            tags=("mapa", "ruta_fondo", "movible"),
-        )
+        if self._items_ruta is None:
+            sombra = self._lienzo.create_line(
+                *plano,
+                fill="#07121F",
+                width=5,
+                smooth=True,
+                tags=("mapa", "ruta_fondo", "movible"),
+            )
+            linea = self._lienzo.create_line(
+                *plano,
+                fill=etapa.color,
+                width=2,
+                dash=(7, 5),
+                smooth=True,
+                tags=("mapa", "ruta_fondo", "movible"),
+            )
+            self._items_ruta = (sombra, linea)
+            if self._lienzo.find_withtag("marcador"):
+                self._lienzo.tag_lower("ruta_fondo", "marcador")
+            return
+        sombra, linea = self._items_ruta
+        self._lienzo.coords(sombra, *plano)
+        self._lienzo.coords(linea, *plano)
+        self._lienzo.itemconfigure(linea, fill=etapa.color)
 
     def _dibujar_marcadores(self) -> None:
-        """Dibuja todos los lugares y resalta los de la etapa actual."""
+        """Dibuja o actualiza los marcadores de todos los lugares."""
+        self._actualizar_marcadores()
+
+    def _estilo_lugar(
+        self, lugar: Lugar
+    ) -> tuple[int, str, str, int, str, tuple[Any, ...]]:
+        """Calcula el aspecto que debe tener un marcador en la etapa actual."""
+        etapa = self._etapa_actual
+        es_etapa = lugar.id in etapa.lugares
+        es_seleccionado = lugar.id == self._lugar_seleccionado
+        radio = RADIO_ETAPA if es_etapa else RADIO_OTRO
+        relleno = etapa.color if es_etapa else COLOR_MARCADOR
+        borde = (
+            TEMA.dorado_claro
+            if es_seleccionado
+            else (TEMA.texto if es_etapa else TEMA.borde)
+        )
+        grosor = 2 if es_seleccionado else 1
+        color_texto = (
+            TEMA.texto if es_etapa or es_seleccionado else COLOR_ETIQUETA
+        )
+        fuente = (
+            TEMA.fuente_cuerpo,
+            9,
+            "bold" if es_etapa or es_seleccionado else "normal",
+        )
+        return radio, relleno, borde, grosor, color_texto, fuente
+
+    def _coordenadas_lugar(
+        self, lugar: Lugar, indice: int, radio: int
+    ) -> tuple[tuple[float, float, float, float], tuple[float, float, str]]:
+        """Calcula el óvalo y la etiqueta de un marcador."""
+        x, y = self._transformacion.proyectar(lugar.latitud, lugar.longitud)
+        if x > self._transformacion.ancho - 150:
+            texto_x, ancla = x - 10, "e"
+        else:
+            texto_x, ancla = x + 10, "w"
+        texto_y = y - 9 if indice % 2 == 0 else y + 9
+        return (
+            (x - radio, y - radio, x + radio, y + radio),
+            (texto_x, texto_y, ancla),
+        )
+
+    def _asegurar_marcadores(self) -> None:
+        """Crea los marcadores que falten y elimina los que sobran."""
         if self._datos is None:
             return
-        etapa = self._etapa_actual
-        lugares_etapa = set(etapa.lugares)
-        seleccionado = self._lugar_seleccionado
-
+        actuales = set(self._datos.lugares)
+        for lugar_id in set(self._items_lugar) - actuales:
+            oval, texto = self._items_lugar.pop(lugar_id)
+            self._lienzo.delete(oval)
+            self._lienzo.delete(texto)
+            self._coords_lugar.pop(lugar_id, None)
+            self._estilos_lugar.pop(lugar_id, None)
         for indice, lugar in enumerate(self._datos.lugares.values()):
-            x, y = self._transformacion.proyectar(
-                lugar.latitud, lugar.longitud
+            if lugar.id in self._items_lugar:
+                continue
+            radio, relleno, borde, grosor, color_texto, fuente = (
+                self._estilo_lugar(lugar)
             )
-            es_etapa = lugar.id in lugares_etapa
-            es_seleccionado = lugar.id == seleccionado
-            radio = RADIO_ETAPA if es_etapa else RADIO_OTRO
-            relleno = etapa.color if es_etapa else COLOR_MARCADOR
-            borde = (
-                TEMA.dorado_claro
-                if es_seleccionado
-                else (TEMA.texto if es_etapa else TEMA.borde)
-            )
-            grosor = 2 if es_seleccionado else 1
-
+            bbox, texto_coords = self._coordenadas_lugar(lugar, indice, radio)
             oval = self._lienzo.create_oval(
-                x - radio,
-                y - radio,
-                x + radio,
-                y + radio,
+                *bbox,
                 fill=relleno,
                 outline=borde,
                 width=grosor,
                 tags=("mapa", "marcador", f"lugar:{lugar.id}", "movible"),
             )
-
-            if x > self._transformacion.ancho - 150:
-                texto_x, ancla = x - 10, "e"
-            else:
-                texto_x, ancla = x + 10, "w"
-            texto_y = y - 9 if indice % 2 == 0 else y + 9
-            color_texto = (
-                TEMA.texto
-                if es_etapa or es_seleccionado
-                else COLOR_ETIQUETA
-            )
             texto = self._lienzo.create_text(
-                texto_x,
-                texto_y,
+                texto_coords[0],
+                texto_coords[1],
                 text=lugar.nombre,
-                anchor=ancla,
+                anchor=texto_coords[2],
                 fill=color_texto,
-                font=(
-                    TEMA.fuente_cuerpo,
-                    9,
-                    "bold" if es_etapa or es_seleccionado else "normal",
-                ),
+                font=fuente,
                 tags=("mapa", "marcador", f"lugar:{lugar.id}", "movible"),
             )
             self._items_lugar[lugar.id] = (oval, texto)
+            self._coords_lugar[lugar.id] = (bbox, texto_coords)
+            self._estilos_lugar[lugar.id] = (
+                relleno,
+                borde,
+                grosor,
+                color_texto,
+                fuente,
+                lugar.nombre,
+            )
 
             etiqueta = f"lugar:{lugar.id}"
             self._lienzo.tag_bind(
@@ -1204,20 +1363,99 @@ class VistaMapa(ctk.CTkToplevel):
                 lambda _evento, lid=lugar.id: self._seleccionar_lugar(lid),
             )
 
-        if seleccionado in self._items_lugar:
-            oval, _ = self._items_lugar[seleccionado]
-            x1, y1, x2, y2 = self._lienzo.coords(oval)
-            centro_x = (x1 + x2) / 2
-            centro_y = (y1 + y2) / 2
-            self._lienzo.create_oval(
-                centro_x - 13,
-                centro_y - 13,
-                centro_x + 13,
-                centro_y + 13,
+    def _actualizar_marcadores(self, ids: set[str] | None = None) -> None:
+        """Actualiza solo los marcadores indicados, o todos si no se indica."""
+        if self._datos is None:
+            return
+        self._asegurar_marcadores()
+        seleccionados = set(self._datos.lugares) if ids is None else ids
+        for indice, lugar in enumerate(self._datos.lugares.values()):
+            if lugar.id not in seleccionados:
+                continue
+            items = self._items_lugar.get(lugar.id)
+            if items is None:
+                continue
+            radio, relleno, borde, grosor, color_texto, fuente = (
+                self._estilo_lugar(lugar)
+            )
+            bbox, texto_coords = self._coordenadas_lugar(lugar, indice, radio)
+            oval, texto = items
+            coords_previas = self._coords_lugar.get(lugar.id)
+            if coords_previas != (bbox, texto_coords):
+                self._lienzo.coords(oval, *bbox)
+                self._lienzo.coords(texto, texto_coords[0], texto_coords[1])
+                if (
+                    coords_previas is None
+                    or coords_previas[1][2] != texto_coords[2]
+                ):
+                    self._lienzo.itemconfigure(texto, anchor=texto_coords[2])
+                self._coords_lugar[lugar.id] = (bbox, texto_coords)
+            estilo = (
+                relleno,
+                borde,
+                grosor,
+                color_texto,
+                fuente,
+                lugar.nombre,
+            )
+            if self._estilos_lugar.get(lugar.id) != estilo:
+                self._lienzo.itemconfigure(
+                    oval, fill=relleno, outline=borde, width=grosor
+                )
+                self._lienzo.itemconfigure(
+                    texto, text=lugar.nombre, fill=color_texto, font=fuente
+                )
+                self._estilos_lugar[lugar.id] = estilo
+        self._actualizar_seleccion()
+
+    def _actualizar_seleccion(self) -> None:
+        """Mueve o muestra el anillo del lugar seleccionado."""
+        if self._datos is None:
+            return
+        if self._item_seleccion is None:
+            self._item_seleccion = self._lienzo.create_oval(
+                0,
+                0,
+                0,
+                0,
                 outline=TEMA.dorado,
                 width=2,
                 tags=("mapa", "seleccion", "movible"),
+                state="hidden",
             )
+        lugar_id = self._lugar_seleccionado
+        items = self._items_lugar.get(lugar_id or "")
+        coords = self._coords_lugar.get(lugar_id or "")
+        if items is None or coords is None:
+            self._lienzo.itemconfigure(self._item_seleccion, state="hidden")
+            return
+        x1, y1, x2, y2 = coords[0]
+        centro_x = (x1 + x2) / 2
+        centro_y = (y1 + y2) / 2
+        self._lienzo.coords(
+            self._item_seleccion,
+            centro_x - 13,
+            centro_y - 13,
+            centro_x + 13,
+            centro_y + 13,
+        )
+        self._lienzo.itemconfigure(self._item_seleccion, state="normal")
+        self._lienzo.tag_raise("seleccion")
+        if self._hover_id is not None:
+            self._lienzo.tag_raise("hover")
+
+    def _limpiar_hover(self) -> str | None:
+        """Quita el resaltado del cursor y devuelve el lugar afectado."""
+        anterior = self._hover_id
+        self._hover_id = None
+        try:
+            self._lienzo.delete("hover")
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+        if anterior is not None:
+            self._estilos_lugar[anterior] = None
+        return anterior
 
     def _al_entrar(self, lugar_id: str) -> None:
         """Resalta un marcador cuando el cursor pasa por encima."""
@@ -1231,7 +1469,11 @@ class VistaMapa(ctk.CTkToplevel):
             return
         oval, texto = items
         try:
-            x1, y1, x2, y2 = self._lienzo.coords(oval)
+            coords = self._coords_lugar.get(lugar_id)
+            if coords is None:
+                x1, y1, x2, y2 = self._lienzo.coords(oval)
+            else:
+                x1, y1, x2, y2 = coords[0]
             centro_x = (x1 + x2) / 2
             centro_y = (y1 + y2) / 2
             self._lienzo.create_oval(
@@ -1249,6 +1491,7 @@ class VistaMapa(ctk.CTkToplevel):
                 fill=TEMA.texto,
                 font=(TEMA.fuente_cuerpo, 9, "bold"),
             )
+            self._estilos_lugar[lugar_id] = None
             self._lienzo.tag_raise("hover")
             self._lienzo.configure(cursor="hand2")
             self._estado.configure(
@@ -1265,34 +1508,8 @@ class VistaMapa(ctk.CTkToplevel):
         if lugar_id and lugar_id == self._hover_id:
             self._hover_id = None
             self._lienzo.delete("hover")
-            lugar = self._datos.lugares.get(lugar_id)
-            items = self._items_lugar.get(lugar_id)
-            if lugar is not None and items is not None:
-                etapa = self._etapa_actual
-                es_etapa = lugar.id in etapa.lugares
-                seleccionado = lugar.id == self._lugar_seleccionado
-                oval, texto = items
-                try:
-                    self._lienzo.itemconfigure(
-                        oval,
-                        fill=etapa.color if es_etapa else COLOR_MARCADOR,
-                    )
-                    self._lienzo.itemconfigure(
-                        texto,
-                        fill=(
-                            TEMA.texto
-                            if es_etapa or seleccionado
-                            else COLOR_ETIQUETA
-                        ),
-                        font=(
-                            TEMA.fuente_cuerpo,
-                            9,
-                            "bold" if es_etapa or seleccionado else "normal",
-                        ),
-                    )
-                except tk.TclError:
-                    # La ventana o el widget ya no está disponible.
-                    pass
+            self._estilos_lugar[lugar_id] = None
+            self._actualizar_marcadores({lugar_id})
             self._lienzo.configure(cursor="fleur" if self._arrastrando else "")
             self._estado.configure(
                 text="Rueda del ratón: zoom · Arrastrar: mover · Clic: detalle"
@@ -1302,9 +1519,17 @@ class VistaMapa(ctk.CTkToplevel):
         """Muestra la descripción y el pasaje del lugar elegido."""
         if self._datos is None or lugar_id not in self._datos.lugares:
             return
+        anterior = self._lugar_seleccionado
         self._lugar_seleccionado = lugar_id
         self._actualizar_detalle()
-        self._redibujar()
+        self._detener_animacion()
+        hover = self._limpiar_hover()
+        afectados = {
+            afectado
+            for afectado in (anterior, lugar_id, hover)
+            if afectado is not None
+        }
+        self._actualizar_marcadores(afectados)
         lugar = self._datos.lugares[lugar_id]
         self._estado.configure(text=f"Seleccionado: {lugar.nombre}")
 
@@ -1341,7 +1566,11 @@ class VistaMapa(ctk.CTkToplevel):
             self._lugar_seleccionado = None
         self._actualizar_detalle()
         self._reconstruir_lugares_etapa()
-        self._redibujar()
+        self._detener_animacion()
+        self._limpiar_hover()
+        self._dibujar_fondo()
+        self._actualizar_ruta()
+        self._actualizar_marcadores()
         if animar:
             self._animar_ruta(etapa)
 
@@ -1614,6 +1843,12 @@ class VistaMapa(ctk.CTkToplevel):
         except tk.TclError:
             # La ventana o el widget ya no está disponible.
             pass
+        else:
+            self._desplazamiento_dibujado = (
+                self._transformacion.desplazamiento_x,
+                self._transformacion.desplazamiento_y,
+            )
+            self._grilla_desplazada = True
 
     def _terminar_arrastre(self, _evento: tk.Event[Any]) -> None:
         """Finaliza el arrastre, redibuja una vez y restaura el cursor."""
@@ -1649,14 +1884,12 @@ class VistaMapa(ctk.CTkToplevel):
         )
 
     def _redibujar(self) -> None:
-        """Redibuja el fondo, la ruta y los marcadores."""
+        """Actualiza el fondo, la ruta y los marcadores sin recrearlos."""
         self._id_redibujo = None
         if self._cerrada:
             return
         self._detener_animacion()
-        self._lienzo.delete("mapa")
-        self._items_lugar.clear()
-        self._hover_id = None
+        self._limpiar_hover()
         self._dibujar_fondo()
         self._dibujar_rutas()
         self._dibujar_marcadores()

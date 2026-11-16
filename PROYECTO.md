@@ -239,7 +239,9 @@ por etapa; **Anterior**, **Siguiente**, **Reproducir** y **Pausar** controlan la
 secuencia. La ruta se dibuja como guía punteada y se anima segmento a segmento
 con `after`; cada cambio de etapa reinicia la animación. La rueda del ratón hace
 zoom y el arrastre mueve el mapa. **Restablecer vista** vuelve al encuadre
-completo.
+completo. Los cambios de etapa, la selección y el deslizador actualizan solo los
+elementos afectados; el fondo, la ruta y los marcadores se crean una vez y se
+reutilizan.
 
 La ventana se abre desde el botón **🗺 Mapas bíblicos** de la barra lateral. Si
 los datos no son válidos, `ErrorMapas` se captura en `ui/ventana_principal.py` y
@@ -442,9 +444,9 @@ La fase de cierre consolida las pruebas, la documentación y el empaquetado.
 python -m pytest -q -ra
 ```
 
-Resultado en este equipo: **168 pruebas aprobadas, 0 omitidas**. Las 9 pruebas
-de `tests/test_rust.py` se omiten únicamente si `biblia_rust` no está compilado;
-en ese caso el resto de la suite sigue pasando con el respaldo NumPy.
+Resultado en este equipo: **163 pruebas aprobadas y 1 módulo omitido**
+(`tests/test_rust.py`, 9 pruebas, porque `biblia_rust` no está compilado). Con
+Rust disponible la suite completa suma **172 pruebas aprobadas**.
 
 ### Revisión estática
 
@@ -506,10 +508,30 @@ puntos siguientes.
 `ui/vista_mapa.py` ya no bloquea la ventana al abrirse. Si no recibe datos
 inyectados, carga los lugares, las etapas y el fondo en un hilo secundario y
 entrega el resultado por `queue.Queue`; la interfaz solo se actualiza con
-`after()`. El arrastre usa `Canvas.move("movible", ...)` por evento y redibuja al
-soltar; el zoom y el cambio de tamaño tienen un retardo de 60 ms para limitar
-redibujados. Si falta `assets/mapa_base.png`, se dibuja el mapa esquemático y se
-muestra un aviso con **Ocultar** y **Reintentar** sin cerrar la ventana.
+`after()`.
+
+El redibujado es incremental y no recrea el lienzo:
+
+- El fondo esquemático se genera una sola vez por tamaño de lienzo. El zoom y el
+  arrastre lo reutilizan con `Canvas.scale` y `Canvas.move`; solo se recolocan las
+  12 etiquetas de la grilla que no siguen la transformación.
+- La ruta se guarda en dos líneas persistentes y se actualiza con `coords` e
+  `itemconfigure`; los 96 elementos de los 48 marcadores se crean una vez.
+- Cambiar de etapa, seleccionar un lugar o mover el deslizador solo actualiza los
+  elementos afectados, sin llamar a un redibujo completo.
+- El arrastre usa `Canvas.move("movible", ...)` por evento y redibuja al soltar;
+  el zoom y el cambio de tamaño agrupan las peticiones con un retardo máximo de
+  50 ms.
+
+Con un `Canvas` de Tk real, el redibujo completo anterior tardaba unos 4,59 ms de
+mediana (1,92 ms el fondo generado y 2,36 ms los marcadores). Ahora un cambio de
+etapa tarda 0,216 ms (unas 21 veces menos), una selección 0,062 ms (unas 74 veces
+menos) y un redibujo por zoom 1,223 ms. `tests/test_vista_mapa.py` comprueba con
+un lienzo falso que el fondo se genera una sola vez y que cambiar de etapa no
+recrea los marcadores.
+
+Si falta `assets/mapa_base.png`, se dibuja el mapa esquemático y se muestra un
+aviso con **Ocultar** y **Reintentar** sin cerrar la ventana.
 
 ### Botones y errores
 
@@ -543,7 +565,8 @@ manejo de errores. Las pruebas usan una sesión HTTP falsa, sin llamadas reales.
 
 ### Estado de las comprobaciones
 
-- `pytest`: **168 pruebas aprobadas, 0 omitidas**.
+- `pytest`: **163 pruebas aprobadas y 1 módulo omitido** (`test_rust.py`);
+  **172 aprobadas** con `biblia_rust` compilado.
 - `verificar_botones.py`: 47 de 47 botones correctos.
 - `pyflakes`, `vulture --min-confidence 80` y `node --check`: sin hallazgos.
 - `--verificar-biblia`: 31 084 de 31 102; 9 libros incompletos.

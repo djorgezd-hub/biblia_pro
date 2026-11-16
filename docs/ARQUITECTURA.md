@@ -314,6 +314,8 @@ usuario).
 - `tests/` cubre base de datos, navegación, importación, búsqueda, expansión,
   embeddings, motor Rust/NumPy, estudio, asistente, mapas, mascota, escenas 3D y
   versículo diario.
+- `tests/test_vista_mapa.py` usa un lienzo falso para verificar que el fondo se
+  genera una sola vez por tamaño y que cambiar de etapa reutiliza los marcadores.
 - La lógica sin Tk se prueba directamente; las ventanas se prueban con objetos
   simulados y sin abrir una pantalla real.
 - Para añadir una escena 3D basta con crear `js/escenas/mi_escena.js`, registrar
@@ -322,3 +324,25 @@ usuario).
   se actualiza su campo `total`.
 - Para añadir otra traducción se implementa el modelo de `core/traducciones.py`
   y se conecta en `ui/comparador_traducciones.py`.
+
+## 12. Redibujado incremental de los mapas
+
+`ui/vista_mapa.py` evita recrear el lienzo en cada interacción:
+
+```text
+_dibujar_fondo()
+   ├─ fondo real: recorta y cachea la PhotoImage
+   └─ fondo esquemático: se genera una vez por (ancho, alto)
+          └─ _reubicar_fondo(): Canvas.scale + Canvas.move sobre "fondo_movil"
+                 └─ _actualizar_etiquetas_grilla(): recoloca las 12 etiquetas
+
+_actualizar_ruta()      → coords/itemconfigure sobre dos líneas persistentes
+_actualizar_marcadores()→ crea una vez los 96 elementos y luego solo cambia
+                          coords y estilos de los lugares afectados
+_actualizar_seleccion() → mueve o muestra un único anillo persistente
+```
+
+El rectángulo base del fondo conserva la etiqueta `fondo_rect` y queda fijo al
+lienzo (`dtag` de `fondo_movil` y `movible`), de modo que el resultado visual es
+idéntico al del redibujado completo anterior. La animación sigue usando `after()`
+y el zoom y el arrastre agrupan las peticiones en un único redibujo cada 50 ms.
