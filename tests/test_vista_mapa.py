@@ -226,6 +226,7 @@ def _vista_falsa(datos: DatosMapa) -> VistaMapa:
     vista._id_animacion = None
     vista._id_reanudacion = None
     vista._id_reproduccion = None
+    vista._id_fin_etapa = None
     vista._id_carga = None
     vista._generacion_carga = 0
     vista._cargando = False
@@ -385,4 +386,51 @@ def test_seleccionar_durante_animacion_no_duplica_afters(
     assert vista._id_animacion == pasos[0]
     assert vista._id_reanudacion is None
     assert redibujos == []
+
+
+def test_paso_de_reproduccion_no_redibuja_ni_regenera_fondo(
+    datos: DatosMapa, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Avanzar la reproducción solo mueve la ruta y los marcadores."""
+    vista = _vista_falsa(datos)
+    programador = ProgramadorFalso()
+    monkeypatch.setattr(vista, "after", programador.after)
+    monkeypatch.setattr(vista, "after_cancel", programador.after_cancel)
+    vista._reproduciendo = True
+    vista._actualizar_etapa(0, animar=False)
+
+    redibujos: list[int] = []
+    fondos: list[int] = []
+    detalles: list[int] = []
+    monkeypatch.setattr(vista, "_redibujar", lambda: redibujos.append(1))
+    monkeypatch.setattr(
+        VistaMapa,
+        "_dibujar_fondo_generado",
+        lambda self: fondos.append(1),
+    )
+    monkeypatch.setattr(
+        vista, "_actualizar_detalle", lambda: detalles.append(1)
+    )
+    creados = vista._lienzo.total_creados()
+    vista._lienzo.llamadas.clear()
+
+    vista._avanzar_reproduccion()
+
+    assert redibujos == []
+    assert fondos == []
+    assert detalles == []
+    assert vista._lienzo.total_creados() == creados
+    tipos = {tipo for tipo, _, _ in vista._lienzo.llamadas}
+    assert "polygon" not in tipos
+    assert vista._indice_etapa == 1
+    assert len(programador.nombres("_paso_animacion")) == 1
+    assert vista._id_reproduccion is not None
+
+    # El panel se actualiza una sola vez, al final de la etapa.
+    assert programador.nombres("_finalizar_etapa_reproduccion") == []
+    vista._programar_fin_etapa()
+    fin = programador.nombres("_finalizar_etapa_reproduccion")
+    assert len(fin) == 1
+    programador.ejecutar(fin[0])
+    assert len(detalles) == 1
 

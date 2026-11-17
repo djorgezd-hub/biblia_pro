@@ -224,6 +224,7 @@ class VistaMapa(ctk.CTkToplevel):
         self._id_animacion: str | None = None
         self._id_reanudacion: str | None = None
         self._id_reproduccion: str | None = None
+        self._id_fin_etapa: str | None = None
         self._id_carga: str | None = None
         self._animacion: dict[str, Any] | None = None
         self._reproduciendo = False
@@ -1679,6 +1680,28 @@ class VistaMapa(ctk.CTkToplevel):
         """Cambia la etapa visible y actualiza el panel y la línea de tiempo."""
         if self._datos is None:
             return
+        self._cancelar_fin_etapa()
+        etapa, afectados = self._preparar_etapa(indice)
+
+        self._actualizar_detalle()
+        self._reconstruir_lugares_etapa()
+        self._detener_animacion()
+        hover = self._limpiar_hover()
+        if hover is not None:
+            afectados.add(hover)
+        self._dibujar_fondo()
+        self._actualizar_ruta()
+        self._actualizar_marcadores(afectados)
+        if animar:
+            self._animar_ruta(etapa)
+
+    def _preparar_etapa(self, indice: int) -> tuple[Etapa, set[str]]:
+        """Fija la etapa y actualiza solo la línea de tiempo y la selección.
+
+        Returns:
+            La etapa activa y el conjunto de marcadores cuyo estilo cambia.
+        """
+        assert self._datos is not None
         total = len(self._datos.etapas)
         indice = max(0, min(total - 1, int(indice)))
         etapa_anterior = self._etapa_actual
@@ -1710,18 +1733,32 @@ class VistaMapa(ctk.CTkToplevel):
         for lugar_id in (seleccion_anterior, self._lugar_seleccionado):
             if lugar_id is not None:
                 afectados.add(lugar_id)
+        return etapa, afectados
 
-        self._actualizar_detalle()
-        self._reconstruir_lugares_etapa()
+    @_medir("_cambiar_etapa_reproduccion")
+    def _cambiar_etapa_reproduccion(self, indice: int) -> None:
+        """Cambia de etapa durante la reproducción sin redibujar el fondo.
+
+        Solo actualiza la línea de tiempo, la ruta y los marcadores afectados
+        mediante ``coords``/``itemconfigure``. El panel de detalle y la lista
+        de lugares se actualizan al terminar la animación de la etapa.
+        """
+        if self._datos is None:
+            return
+        self._cancelar_fin_etapa()
+        etapa, afectados = self._preparar_etapa(indice)
+
         self._detener_animacion()
         hover = self._limpiar_hover()
         if hover is not None:
             afectados.add(hover)
-        self._dibujar_fondo()
+        # El fondo no depende de la etapa: se reutiliza el ya generado.
         self._actualizar_ruta()
         self._actualizar_marcadores(afectados)
-        if animar:
-            self._animar_ruta(etapa)
+        self._animar_ruta(etapa)
+        if self._animacion is None:
+            # Etapas sin recorrido: no habrá fin de animación que esperar.
+            self._programar_fin_etapa()
 
     @_medir("_reconstruir_lugares_etapa")
     def _reconstruir_lugares_etapa(self) -> None:
@@ -1816,6 +1853,9 @@ class VistaMapa(ctk.CTkToplevel):
         if indice >= len(puntos):
             self._animacion = None
             self._lienzo.delete("ruta_cabeza")
+            if self._reproduciendo:
+                # El panel de detalle se actualiza al final de la etapa.
+                self._programar_fin_etapa()
             return
 
         inicio = puntos[indice - 1]
@@ -1903,6 +1943,36 @@ class VistaMapa(ctk.CTkToplevel):
             # La ventana o el widget ya no está disponible.
             pass
 
+    def _cancelar_fin_etapa(self) -> None:
+        """Cancela la actualización diferida del panel de una etapa."""
+        if self._id_fin_etapa is None:
+            return
+        try:
+            self.after_cancel(self._id_fin_etapa)
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+        self._id_fin_etapa = None
+
+    def _programar_fin_etapa(self) -> None:
+        """Actualiza el panel al terminar la animación, fuera del paso."""
+        self._cancelar_fin_etapa()
+        self._id_fin_etapa = self.after(
+            0, self._finalizar_etapa_reproduccion
+        )
+
+    def _finalizar_etapa_reproduccion(self) -> None:
+        """Actualiza detalle y botones al cerrar la etapa reproducida."""
+        self._id_fin_etapa = None
+        if self._cerrada or self._datos is None:
+            return
+        try:
+            self._actualizar_detalle()
+            self._reconstruir_lugares_etapa()
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
+
     def _ir_a_etapa(self, indice: int) -> None:
         """Salta a otra etapa y detiene la reproducción automática."""
         self._detener_reproduccion()
@@ -1918,6 +1988,7 @@ class VistaMapa(ctk.CTkToplevel):
         self._detener_reproduccion()
         self._actualizar_etapa(indice)
 
+    @_medir("_alternar_reproduccion")
     def _alternar_reproduccion(self) -> None:
         """Inicia o pausa el recorrido cronológico de todas las etapas."""
         if self._datos is None:
@@ -1927,6 +1998,7 @@ class VistaMapa(ctk.CTkToplevel):
         else:
             self._iniciar_reproduccion()
 
+    @_medir("_iniciar_reproduccion")
     def _iniciar_reproduccion(self) -> None:
         """Comienza la reproducción desde la etapa actual."""
         if self._datos is None:
@@ -1941,6 +2013,7 @@ class VistaMapa(ctk.CTkToplevel):
             INTERVALO_REPRODUCCION_MS, self._avanzar_reproduccion
         )
 
+    @_medir("_avanzar_reproduccion")
     def _avanzar_reproduccion(self) -> None:
         """Avanza a la siguiente etapa mientras la reproducción está activa."""
         self._id_reproduccion = None
@@ -1949,7 +2022,8 @@ class VistaMapa(ctk.CTkToplevel):
         if self._indice_etapa >= len(self._datos.etapas) - 1:
             self._detener_reproduccion()
             return
-        self._actualizar_etapa(self._indice_etapa + 1)
+        # Paso ligero: sin fondo ni reconstrucción completa por etapa.
+        self._cambiar_etapa_reproduccion(self._indice_etapa + 1)
         self._id_reproduccion = self.after(
             INTERVALO_REPRODUCCION_MS, self._avanzar_reproduccion
         )
@@ -1964,6 +2038,12 @@ class VistaMapa(ctk.CTkToplevel):
                 # La ventana o el widget ya no está disponible.
                 pass
             self._id_reproduccion = None
+        if self._id_fin_etapa is not None and not self._cerrada:
+            # Al pausar se muestra el detalle de la etapa que estaba sonando.
+            self._cancelar_fin_etapa()
+            self._finalizar_etapa_reproduccion()
+        else:
+            self._cancelar_fin_etapa()
         try:
             self._boton_reproducir.configure(text="▶  Reproducir")
         except tk.TclError:
