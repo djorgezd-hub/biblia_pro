@@ -434,3 +434,61 @@ def test_paso_de_reproduccion_no_redibuja_ni_regenera_fondo(
     programador.ejecutar(fin[0])
     assert len(detalles) == 1
 
+
+def test_hover_solo_cambia_el_marcador_sin_redibujar(
+    datos: DatosMapa, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Pasar el ratón no redibuja ni reconstruye: solo usa itemconfigure."""
+    vista = _vista_falsa(datos)
+    vista._actualizar_etapa(0, animar=False)
+
+    redibujos: list[int] = []
+    fondos: list[int] = []
+    reconstrucciones: list[int] = []
+    monkeypatch.setattr(vista, "_redibujar", lambda: redibujos.append(1))
+    monkeypatch.setattr(
+        VistaMapa, "_dibujar_fondo_generado", lambda self: fondos.append(1)
+    )
+    monkeypatch.setattr(
+        vista,
+        "_actualizar_marcadores",
+        lambda ids=None: reconstrucciones.append(1),
+    )
+
+    configuraciones: list[tuple[int, dict[str, Any]]] = []
+    itemconfigure_original = vista._lienzo.itemconfigure
+
+    def itemconfigure_contado(item: int, **opciones: Any) -> None:
+        configuraciones.append((item, opciones))
+        itemconfigure_original(item, **opciones)
+
+    monkeypatch.setattr(
+        vista._lienzo, "itemconfigure", itemconfigure_contado
+    )
+
+    creados = vista._lienzo.total_creados()
+    oval, _texto = vista._items_lugar["nazaret"]
+    relleno_original = vista._lienzo._config[oval]["fill"]
+
+    # Varios eventos repetidos sobre el mismo marcador.
+    for _ in range(6):
+        vista._al_entrar("nazaret")
+
+    assert vista._hover_id == "nazaret"
+    assert vista._lienzo._config[oval]["fill"] == vista_mapa.TEMA.dorado_claro
+
+    # Al entrar en otro lugar se restaura el anterior con itemconfigure.
+    vista._al_entrar("belen")
+    assert vista._hover_id == "belen"
+    assert vista._lienzo._config[oval]["fill"] == relleno_original
+
+    vista._al_salir("belen")
+    assert vista._hover_id is None
+
+    assert redibujos == []
+    assert fondos == []
+    assert reconstrucciones == []
+    assert vista._lienzo.total_creados() == creados
+    # 2 itemconfigure por resaltado/restauración efectivos, no por evento.
+    assert len(configuraciones) == 8
+

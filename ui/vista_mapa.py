@@ -58,6 +58,7 @@ INTERVALO_ANIMACION_MS: Final[int] = 55
 INTERVALO_REPRODUCCION_MS: Final[int] = 3400
 
 UMBRAL_LENTO_MS: Final[float] = 100.0
+UMBRAL_RATON_MS: Final[float] = 20.0
 MAX_BOTONES_LUGARES: Final[int] = 12
 
 RADIO_ETAPA: Final[int] = 7
@@ -118,11 +119,11 @@ CAUCE_JORDAN: Final[tuple[tuple[float, float], ...]] = (
 )
 
 
-def _medir(nombre: str) -> Any:
+def _medir(nombre: str, *, umbral_ms: float = UMBRAL_LENTO_MS) -> Any:
     """Registra el tiempo de una función y avisa si supera el umbral.
 
     El registro normal se hace en ``DEBUG`` para no llenar el log durante el
-    zoom o la reproducción. Si una llamada tarda más de ``UMBRAL_LENTO_MS`` se
+    zoom o la reproducción. Si una llamada tarda más de ``umbral_ms`` se
     registra en ``WARNING``, que es visible con la configuración habitual.
     """
 
@@ -134,12 +135,12 @@ def _medir(nombre: str) -> Any:
                 return funcion(*args, **kwargs)
             finally:
                 transcurrido = (time.perf_counter() - inicio) * 1000.0
-                if transcurrido > UMBRAL_LENTO_MS:
+                if transcurrido > umbral_ms:
                     logger.warning(
                         "Mapa: %s tardó %.1f ms (umbral %.0f ms)",
                         nombre,
                         transcurrido,
-                        UMBRAL_LENTO_MS,
+                        umbral_ms,
                     )
                 else:
                     logger.debug("Mapa: %s tardó %.1f ms", nombre, transcurrido)
@@ -1571,58 +1572,75 @@ class VistaMapa(ctk.CTkToplevel):
         )
         self._lienzo.itemconfigure(self._item_seleccion, state="normal")
         self._lienzo.tag_raise("seleccion")
-        if self._hover_id is not None:
-            self._lienzo.tag_raise("hover")
+
+    def _resaltar_marcador(self, lugar_id: str) -> None:
+        """Resalta un marcador cambiando solo su aspecto, sin recrearlo."""
+        items = self._items_lugar.get(lugar_id)
+        if items is None:
+            return
+        oval, texto = items
+        self._lienzo.itemconfigure(
+            oval,
+            fill=TEMA.dorado_claro,
+            outline=TEMA.dorado_claro,
+            width=2,
+        )
+        self._lienzo.itemconfigure(
+            texto,
+            fill=TEMA.texto,
+            font=(TEMA.fuente_cuerpo, 9, "bold"),
+        )
+        # Fuerza a recalcular el estilo si luego cambia la etapa o la selección.
+        self._estilos_lugar[lugar_id] = None
+
+    def _restaurar_marcador(self, lugar_id: str) -> None:
+        """Devuelve un marcador a su estilo normal con ``itemconfigure``."""
+        if self._datos is None:
+            return
+        lugar = self._datos.lugares.get(lugar_id)
+        items = self._items_lugar.get(lugar_id)
+        if lugar is None or items is None:
+            return
+        radio, relleno, borde, grosor, color_texto, fuente = (
+            self._estilo_lugar(lugar)
+        )
+        oval, texto = items
+        self._lienzo.itemconfigure(
+            oval, fill=relleno, outline=borde, width=grosor
+        )
+        self._lienzo.itemconfigure(texto, fill=color_texto, font=fuente)
+        self._estilos_lugar[lugar_id] = (
+            relleno,
+            borde,
+            grosor,
+            color_texto,
+            fuente,
+            lugar.nombre,
+        )
 
     def _limpiar_hover(self) -> str | None:
         """Quita el resaltado del cursor y devuelve el lugar afectado."""
         anterior = self._hover_id
         self._hover_id = None
-        try:
-            self._lienzo.delete("hover")
-        except tk.TclError:
-            # La ventana o el widget ya no está disponible.
-            pass
         if anterior is not None:
-            self._estilos_lugar[anterior] = None
+            self._restaurar_marcador(anterior)
         return anterior
 
+    @_medir("_al_entrar", umbral_ms=UMBRAL_RATON_MS)
     def _al_entrar(self, lugar_id: str) -> None:
         """Resalta un marcador cuando el cursor pasa por encima."""
+        # Ignora los eventos repetidos mientras el cursor siga en el mismo
+        # marcador (el óvalo y la etiqueta comparten el mismo ``tag``).
         if self._datos is None or lugar_id == self._hover_id:
             return
-        self._al_salir(self._hover_id or "")
+        if self._hover_id is not None:
+            self._restaurar_marcador(self._hover_id)
         self._hover_id = lugar_id
         lugar = self._datos.lugares.get(lugar_id)
-        items = self._items_lugar.get(lugar_id)
-        if lugar is None or items is None:
+        if lugar is None or self._items_lugar.get(lugar_id) is None:
             return
-        oval, texto = items
         try:
-            coords = self._coords_lugar.get(lugar_id)
-            if coords is None:
-                x1, y1, x2, y2 = self._lienzo.coords(oval)
-            else:
-                x1, y1, x2, y2 = coords[0]
-            centro_x = (x1 + x2) / 2
-            centro_y = (y1 + y2) / 2
-            self._lienzo.create_oval(
-                centro_x - 12,
-                centro_y - 12,
-                centro_x + 12,
-                centro_y + 12,
-                outline=TEMA.dorado_claro,
-                width=2,
-                tags=("mapa", "hover", "movible"),
-            )
-            self._lienzo.itemconfigure(oval, fill=TEMA.dorado_claro)
-            self._lienzo.itemconfigure(
-                texto,
-                fill=TEMA.texto,
-                font=(TEMA.fuente_cuerpo, 9, "bold"),
-            )
-            self._estilos_lugar[lugar_id] = None
-            self._lienzo.tag_raise("hover")
+            self._resaltar_marcador(lugar_id)
             self._lienzo.configure(cursor="hand2")
             self._estado.configure(
                 text=f"{lugar.nombre} · {lugar.pasaje}"
@@ -1631,20 +1649,25 @@ class VistaMapa(ctk.CTkToplevel):
             # La ventana o el widget ya no está disponible.
             pass
 
+    @_medir("_al_salir", umbral_ms=UMBRAL_RATON_MS)
     def _al_salir(self, lugar_id: str) -> None:
         """Restaura el marcador al quitar el cursor."""
-        if self._datos is None:
+        if self._datos is None or not lugar_id:
             return
-        if lugar_id and lugar_id == self._hover_id:
-            self._hover_id = None
-            self._lienzo.delete("hover")
-            self._estilos_lugar[lugar_id] = None
-            self._actualizar_marcadores({lugar_id})
+        if lugar_id != self._hover_id:
+            return
+        self._hover_id = None
+        try:
+            self._restaurar_marcador(lugar_id)
             self._lienzo.configure(cursor="fleur" if self._arrastrando else "")
             self._estado.configure(
                 text="Rueda del ratón: zoom · Arrastrar: mover · Clic: detalle"
             )
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
 
+    @_medir("_seleccionar_lugar", umbral_ms=UMBRAL_RATON_MS)
     def _seleccionar_lugar(self, lugar_id: str) -> None:
         """Muestra la descripción y el pasaje del lugar elegido."""
         if self._datos is None or lugar_id not in self._datos.lugares:
@@ -2068,6 +2091,7 @@ class VistaMapa(ctk.CTkToplevel):
         self._transformacion.redimensionar(ancho, alto)
         self._solicitar_redibujo()
 
+    @_medir("_al_rueda", umbral_ms=UMBRAL_RATON_MS)
     def _al_rueda(self, evento: tk.Event[Any]) -> str:
         """Acerca o aleja el mapa con la rueda del ratón."""
         delta = int(getattr(evento, "delta", 0))
@@ -2077,6 +2101,7 @@ class VistaMapa(ctk.CTkToplevel):
         self._zoom_en(evento.x, evento.y, factor)
         return "break"
 
+    @_medir("_al_rueda_linux", umbral_ms=UMBRAL_RATON_MS)
     def _al_rueda_linux(self, evento: tk.Event[Any]) -> str:
         """Gestiona los botones 4 y 5 de la rueda en Linux."""
         factor = FACTOR_RUEDA if evento.num == 4 else 1 / FACTOR_RUEDA
@@ -2091,6 +2116,7 @@ class VistaMapa(ctk.CTkToplevel):
             text=f"Zoom {self._transformacion.escala * 100:.0f} %"
         )
 
+    @_medir("_iniciar_arrastre", umbral_ms=UMBRAL_RATON_MS)
     def _iniciar_arrastre(self, evento: tk.Event[Any]) -> None:
         """Registra el inicio de un arrastre del mapa."""
         # Si hay un redibujo pendiente, se vuelca antes de mover los elementos.
@@ -2107,6 +2133,7 @@ class VistaMapa(ctk.CTkToplevel):
         self._movido = False
         self._lienzo.configure(cursor="fleur")
 
+    @_medir("_mover_arrastre", umbral_ms=UMBRAL_RATON_MS)
     def _mover_arrastre(self, evento: tk.Event[Any]) -> None:
         """Desplaza los elementos del mapa sin recalcularlos en cada evento."""
         if not self._arrastrando:
@@ -2137,6 +2164,7 @@ class VistaMapa(ctk.CTkToplevel):
             )
             self._grilla_desplazada = True
 
+    @_medir("_terminar_arrastre", umbral_ms=UMBRAL_RATON_MS)
     def _terminar_arrastre(self, _evento: tk.Event[Any]) -> None:
         """Finaliza el arrastre, redibuja una vez y restaura el cursor."""
         self._arrastrando = False
