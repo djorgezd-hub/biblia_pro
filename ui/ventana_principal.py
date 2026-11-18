@@ -469,6 +469,23 @@ class VentanaPrincipal(ctk.CTk):
         self._desplazamiento.grid(row=0, column=1, sticky="ns", padx=(4, 0))
         self._texto.configure(yscrollcommand=self._desplazamiento.set)
 
+        self._configurar_tags_texto()
+
+        self._texto.bind("<Button-1>", self._al_clic_versiculo)
+        self._texto.bind("<MouseWheel>", self._rueda_raton)
+        self._texto.bind("<Button-4>", self._rueda_raton)
+        self._texto.bind("<Button-5>", self._rueda_raton)
+        self._texto.bind("<Left>", self._tecla_anterior)
+        self._texto.bind("<Right>", self._tecla_siguiente)
+
+    def _configurar_tags_texto(self) -> None:
+        """Define las capas de color: marcas guardadas y selección activa.
+
+        Las marcas pintan el fondo del versículo. La selección es una capa
+        independiente: usa fondo solo cuando el versículo no tiene marca y,
+        cuando la tiene, se dibuja con borde y subrayado para no tapar el
+        color guardado.
+        """
         self._texto.tag_configure(
             "texto",
             font=self._fuente_lectura,
@@ -494,20 +511,20 @@ class VentanaPrincipal(ctk.CTk):
             foreground=TEMA.texto,
         )
         self._texto.tag_configure(
+            "resaltado_marca",
+            relief="solid",
+            borderwidth=1,
+            underline=True,
+        )
+        self._texto.tag_configure(
             "aviso",
             font=(TEMA.fuente_cuerpo, 14, "italic"),
             foreground=TEMA.texto_secundario,
             spacing1=12,
         )
-        # La selección debe seguir viéndose por encima del color de la marca.
+        # Las dos capas de selección quedan por encima de las marcas.
         self._texto.tag_raise("resaltado")
-
-        self._texto.bind("<Button-1>", self._al_clic_versiculo)
-        self._texto.bind("<MouseWheel>", self._rueda_raton)
-        self._texto.bind("<Button-4>", self._rueda_raton)
-        self._texto.bind("<Button-5>", self._rueda_raton)
-        self._texto.bind("<Left>", self._tecla_anterior)
-        self._texto.bind("<Right>", self._tecla_siguiente)
+        self._texto.tag_raise("resaltado_marca")
 
     def _construir_barra_estado(self) -> None:
         """Crea la barra inferior con libro, capítulo y cantidad de versículos."""
@@ -630,6 +647,7 @@ class VentanaPrincipal(ctk.CTk):
         self._texto.configure(state="normal")
         self._texto.delete("1.0", "end")
         self._texto.tag_remove("resaltado", "1.0", "end")
+        self._texto.tag_remove("resaltado_marca", "1.0", "end")
 
         if not filas:
             self._texto.insert(
@@ -689,8 +707,7 @@ class VentanaPrincipal(ctk.CTk):
             etiqueta = f"versiculo_{int(fila['id'])}"
             rangos = self._texto.tag_ranges(etiqueta)
             if len(rangos) == 2:
-                self._texto.tag_remove("resaltado", "1.0", "end")
-                self._texto.tag_add("resaltado", rangos[0], rangos[1])
+                self._aplicar_seleccion(rangos)
                 self._texto.see(rangos[0])
             return
         logger.info(
@@ -703,6 +720,29 @@ class VentanaPrincipal(ctk.CTk):
     def _etiqueta_marca(self, color: str) -> str | None:
         """Devuelve la etiqueta de color asociada a un valor hexadecimal."""
         return self._tags_marca.get(color.strip().lower())
+
+    def _tiene_marca(self, indice: str) -> bool:
+        """Indica si el índice indicado pertenece a un versículo marcado."""
+        etiquetas = set(self._texto.tag_names(indice))
+        return any(tag in etiquetas for tag in self._tags_marca.values())
+
+    def _quitar_seleccion(self) -> None:
+        """Elimina las dos capas de selección sin tocar las marcas."""
+        for etiqueta in ("resaltado", "resaltado_marca"):
+            self._texto.tag_remove(etiqueta, "1.0", "end")
+
+    def _aplicar_seleccion(self, rangos: tuple[Any, ...]) -> None:
+        """Marca el versículo activo sin ocultar el color de su marca."""
+        if len(rangos) != 2:
+            return
+        inicio, fin = str(rangos[0]), str(rangos[1])
+        self._quitar_seleccion()
+        etiqueta = (
+            "resaltado_marca" if self._tiene_marca(inicio) else "resaltado"
+        )
+        self._texto.tag_add(etiqueta, inicio, fin)
+        self._texto.tag_raise("resaltado")
+        self._texto.tag_raise("resaltado_marca")
 
     def _actualizar_marca_lectura(
         self, versiculo_id: int, color: str | None
@@ -718,7 +758,13 @@ class VentanaPrincipal(ctk.CTk):
             etiqueta_marca = self._etiqueta_marca(color)
             if etiqueta_marca is not None:
                 self._texto.tag_add(etiqueta_marca, rangos[0], rangos[1])
-        self._texto.tag_raise("resaltado")
+        # Si el versículo está seleccionado, cambia la capa de selección para
+        # que el color recién aplicado (o retirado) se vea de inmediato.
+        for etiqueta_seleccion in ("resaltado", "resaltado_marca"):
+            seleccion = self._texto.tag_ranges(etiqueta_seleccion)
+            if len(seleccion) == 2:
+                self._aplicar_seleccion(seleccion)
+                break
 
     def _mostrar_error_carga(self, mensaje: str) -> None:
         """Muestra un aviso cuando falla la consulta del capítulo."""
@@ -845,8 +891,7 @@ class VentanaPrincipal(ctk.CTk):
                 continue
             rangos = self._texto.tag_ranges(etiqueta)
             if len(rangos) == 2:
-                self._texto.tag_remove("resaltado", "1.0", "end")
-                self._texto.tag_add("resaltado", rangos[0], rangos[1])
+                self._aplicar_seleccion(rangos)
             try:
                 versiculo_id = int(etiqueta.split("_", 1)[1])
             except (IndexError, ValueError):
@@ -861,7 +906,9 @@ class VentanaPrincipal(ctk.CTk):
             )
             if fila is not None:
                 self._mostrar_panel_estudio(fila)
-            break
+            return "break"
+        # Un clic fuera de cualquier versículo quita la selección.
+        self._quitar_seleccion()
         return "break"
 
     def _mostrar_panel_estudio(self, fila: sqlite3.Row) -> None:
