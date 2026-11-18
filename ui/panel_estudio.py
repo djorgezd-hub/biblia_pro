@@ -45,6 +45,7 @@ class PanelEstudio(ctk.CTkFrame):
         base_datos: Database,
         *,
         al_abrir_referencia: Callable[[int, int, int], None],
+        al_cambiar_marcador: Callable[[int, str | None], None] | None = None,
     ) -> None:
         super().__init__(
             maestro,
@@ -55,6 +56,7 @@ class PanelEstudio(ctk.CTkFrame):
         self._base_datos = base_datos
         self._servicio = ServicioEstudio(base_datos)
         self._al_abrir_referencia = al_abrir_referencia
+        self._al_cambiar_marcador = al_cambiar_marcador
         self._fila: sqlite3.Row | None = None
         self._nota_actual: int | None = None
         self._notas_versiculo: list[Nota] = []
@@ -647,7 +649,20 @@ class PanelEstudio(ctk.CTkFrame):
             self._mostrar_aviso(str(exc), error=True)
             return
         self._refrescar_marcadores()
+        self._notificar_marca(
+            int(self._fila["id"]), COLORES_MARCADOR[color]
+        )
         self._mostrar_aviso(f"Marcador {ETIQUETAS_COLOR[color].lower()} guardado")
+
+    def _notificar_marca(self, versiculo_id: int, color: str | None) -> None:
+        """Avisa a la lectura para que aplique el color sin recargar."""
+        if self._al_cambiar_marcador is None:
+            return
+        try:
+            self._al_cambiar_marcador(versiculo_id, color)
+        except tk.TclError:
+            # La ventana o el widget ya no está disponible.
+            pass
 
     def _quitar_marcador(self) -> None:
         """Elimina el marcador del versículo actual."""
@@ -660,6 +675,8 @@ class PanelEstudio(ctk.CTkFrame):
             self._mostrar_aviso(str(exc), error=True)
             return
         self._refrescar_marcadores()
+        if eliminado:
+            self._notificar_marca(int(self._fila["id"]), None)
         self._mostrar_aviso(
             "Marcador eliminado" if eliminado else "El versículo no tenía marcador"
         )

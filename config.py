@@ -117,6 +117,15 @@ COLORES: Final[dict[str, str]] = {
     "error": "#E05C5C",
 }
 
+# Colores disponibles en la pestaña «Marcas» del panel de estudio. Se usan
+# tanto en los botones como en el resaltado del texto del capítulo.
+COLORES_MARCADOR: Final[dict[str, str]] = {
+    "dorado": COLORES["dorado"],
+    "azul": "#4A90D9",
+    "verde": COLORES["exito"],
+    "rojo": COLORES["error"],
+}
+
 # ---------------------------------------------------------------------------
 # Panel de estudio
 # ---------------------------------------------------------------------------

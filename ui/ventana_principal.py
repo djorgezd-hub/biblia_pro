@@ -15,6 +15,7 @@ from typing import Any, Final
 import customtkinter as ctk
 
 from config import (
+    COLORES_MARCADOR,
     NOMBRE_APP,
     TAMANO_MINIMO_VENTANA,
     TAMANO_VENTANA,
@@ -54,6 +55,7 @@ class _ResultadoCarga:
 
     generacion: int
     filas: tuple[sqlite3.Row, ...] | None
+    marcadores: dict[int, str]
     error: str | None
 
 
@@ -477,9 +479,19 @@ class VentanaPrincipal(ctk.CTk):
             font=self._fuente_numero,
             foreground=TEMA.dorado,
         )
+        self._tags_marca: dict[str, str] = {}
+        for nombre, color in COLORES_MARCADOR.items():
+            etiqueta = f"marca_{nombre}"
+            self._texto.tag_configure(
+                etiqueta,
+                background=color,
+                foreground=TEMA.texto_sobre_dorado,
+            )
+            self._tags_marca[color.lower()] = etiqueta
         self._texto.tag_configure(
             "resaltado",
             background=TEMA.fondo_terciario,
+            foreground=TEMA.texto,
         )
         self._texto.tag_configure(
             "aviso",
@@ -487,6 +499,8 @@ class VentanaPrincipal(ctk.CTk):
             foreground=TEMA.texto_secundario,
             spacing1=12,
         )
+        # La selección debe seguir viéndose por encima del color de la marca.
+        self._texto.tag_raise("resaltado")
 
         self._texto.bind("<Button-1>", self._al_clic_versiculo)
         self._texto.bind("<MouseWheel>", self._rueda_raton)
@@ -572,15 +586,16 @@ class VentanaPrincipal(ctk.CTk):
         try:
             with Database(self._ruta_bd, inicializar=False) as base:
                 filas = base.obtener_capitulo(libro_id, capitulo)
+                marcadores = base.obtener_marcadores_capitulo(libro_id, capitulo)
             self._cola_resultados.put(
-                _ResultadoCarga(generacion, tuple(filas), None)
+                _ResultadoCarga(generacion, tuple(filas), marcadores, None)
             )
         except Exception as exc:  # noqa: BLE001 - se informa en la interfaz
             logger.exception(
                 "Error al cargar %s:%s en segundo plano", libro_id, capitulo
             )
             self._cola_resultados.put(
-                _ResultadoCarga(generacion, None, str(exc))
+                _ResultadoCarga(generacion, None, {}, str(exc))
             )
 
     def _procesar_resultados(self) -> None:
@@ -593,7 +608,9 @@ class VentanaPrincipal(ctk.CTk):
                 if resultado.error is not None:
                     self._mostrar_error_carga(resultado.error)
                 elif resultado.filas is not None:
-                    self._mostrar_capitulo(resultado.filas)
+                    self._mostrar_capitulo(
+                        resultado.filas, resultado.marcadores
+                    )
         except queue.Empty:
             # No hay mensajes nuevos en este ciclo.
             pass
@@ -602,9 +619,14 @@ class VentanaPrincipal(ctk.CTk):
                 INTERVALO_COLA_MS, self._procesar_resultados
             )
 
-    def _mostrar_capitulo(self, filas: tuple[sqlite3.Row, ...]) -> None:
+    def _mostrar_capitulo(
+        self,
+        filas: tuple[sqlite3.Row, ...],
+        marcadores: dict[int, str] | None = None,
+    ) -> None:
         """Pinta los versículos y actualiza la barra de estado."""
         self._versiculos_actuales = list(filas)
+        mapa_marcadores = marcadores or {}
         self._texto.configure(state="normal")
         self._texto.delete("1.0", "end")
         self._texto.tag_remove("resaltado", "1.0", "end")
@@ -630,6 +652,15 @@ class VentanaPrincipal(ctk.CTk):
                 self._texto.tag_add(
                     "numero", inicio, f"{inicio}+{len(str(numero))}c"
                 )
+                color = mapa_marcadores.get(int(fila["id"]))
+                if color is not None:
+                    etiqueta_marca = self._etiqueta_marca(color)
+                    if etiqueta_marca is not None:
+                        rangos = self._texto.tag_ranges(etiqueta)
+                        if len(rangos) == 2:
+                            self._texto.tag_add(
+                                etiqueta_marca, rangos[0], rangos[1]
+                            )
             self._etiqueta_versiculos.configure(
                 text=f"{len(filas)} versículos"
             )
@@ -668,6 +699,26 @@ class VentanaPrincipal(ctk.CTk):
             self._libro_actual,
             self._capitulo_actual,
         )
+
+    def _etiqueta_marca(self, color: str) -> str | None:
+        """Devuelve la etiqueta de color asociada a un valor hexadecimal."""
+        return self._tags_marca.get(color.strip().lower())
+
+    def _actualizar_marca_lectura(
+        self, versiculo_id: int, color: str | None
+    ) -> None:
+        """Aplica o quita el color de un marcador sin recargar el capítulo."""
+        etiqueta = f"versiculo_{int(versiculo_id)}"
+        rangos = self._texto.tag_ranges(etiqueta)
+        if len(rangos) != 2:
+            return
+        for tag in self._tags_marca.values():
+            self._texto.tag_remove(tag, rangos[0], rangos[1])
+        if color:
+            etiqueta_marca = self._etiqueta_marca(color)
+            if etiqueta_marca is not None:
+                self._texto.tag_add(etiqueta_marca, rangos[0], rangos[1])
+        self._texto.tag_raise("resaltado")
 
     def _mostrar_error_carga(self, mensaje: str) -> None:
         """Muestra un aviso cuando falla la consulta del capítulo."""
@@ -824,6 +875,7 @@ class VentanaPrincipal(ctk.CTk):
                 self,
                 self._base_datos,
                 al_abrir_referencia=self.abrir_referencia,
+                al_cambiar_marcador=self._actualizar_marca_lectura,
             )
         self._panel_estudio.grid(
             row=0, column=2, rowspan=3, sticky="nsew"

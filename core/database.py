@@ -374,6 +374,32 @@ class Database:
             parametros,
         )
 
+    def obtener_marcadores_capitulo(
+        self, libro: str | int, capitulo: int
+    ) -> dict[int, str]:
+        """Devuelve los marcadores de un capítulo como ``{versiculo_id: color}``."""
+        if isinstance(libro, int):
+            condicion = "v.libro_id = ?"
+            parametros: tuple[Any, ...] = (libro, capitulo)
+        else:
+            condicion = "(l.nombre = ? COLLATE NOCASE OR l.abreviatura = ? COLLATE NOCASE)"
+            valor = libro.strip()
+            parametros = (valor, valor, capitulo)
+
+        filas = self.consultar(
+            f"""
+            SELECT m.versiculo_id, m.color
+            FROM marcadores AS m
+            JOIN versiculos AS v ON v.id = m.versiculo_id
+            JOIN libros AS l ON l.id = v.libro_id
+            WHERE {condicion} AND v.capitulo = ?
+            """,
+            parametros,
+        )
+        return {
+            int(fila["versiculo_id"]): str(fila["color"]) for fila in filas
+        }
+
     def buscar(
         self,
         consulta: str,

@@ -19,7 +19,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Final, Sequence
 
-from config import RUTA_CONCORDANCIA, RUTA_REFERENCIAS_CRUZADAS
+from config import (
+    COLORES_MARCADOR,
+    RUTA_CONCORDANCIA,
+    RUTA_REFERENCIAS_CRUZADAS,
+)
 from core.database import Database, ErrorBaseDatos
 
 logger = logging.getLogger(__name__)
@@ -28,12 +32,6 @@ logger = logging.getLogger(__name__)
 # Colores y constantes
 # ---------------------------------------------------------------------------
 
-COLORES_MARCADOR: Final[dict[str, str]] = {
-    "dorado": "#D4AF37",
-    "azul": "#4A90D9",
-    "verde": "#4CAF7D",
-    "rojo": "#E05C5C",
-}
 COLOR_PREDETERMINADO: Final[str] = COLORES_MARCADOR["dorado"]
 ETIQUETAS_COLOR: Final[dict[str, str]] = {
     "dorado": "Dorado",

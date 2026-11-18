@@ -144,6 +144,43 @@ def test_color_de_marcador_invalido(
         servicio.marcar(int(juan_3_16["id"]), "morado")
 
 
+def test_marcadores_de_capitulo_conservan_los_cuatro_colores(
+    servicio: ServicioEstudio, base_datos: Database
+) -> None:
+    """Los colores se guardan por versículo y sobreviven al cambio de capítulo."""
+    filas = base_datos.obtener_capitulo("Juan", 3)[:4]
+    assert len(filas) == 4
+    esperado: dict[int, str] = {}
+    for fila, (nombre, color) in zip(filas, COLORES_MARCADOR.items()):
+        servicio.marcar(int(fila["id"]), nombre)
+        marcador = servicio.marcador_de(int(fila["id"]))
+        assert marcador is not None
+        assert marcador.color == color
+        esperado[int(fila["id"])] = color
+
+    mapa = base_datos.obtener_marcadores_capitulo("Juan", 3)
+    assert mapa == esperado
+
+    # Cambiar de capítulo y volver: la base conserva los marcadores.
+    assert base_datos.obtener_capitulo("Génesis", 1)
+    assert base_datos.obtener_marcadores_capitulo("Juan", 3) == esperado
+
+    # Elegir otro color reemplaza el anterior en el mismo marcador.
+    primero = filas[0]
+    servicio.marcar(int(primero["id"]), "rojo")
+    assert servicio.marcador_de(int(primero["id"])).color == COLORES_MARCADOR["rojo"]
+    assert (
+        base_datos.obtener_marcadores_capitulo("Juan", 3)[int(primero["id"])]
+        == COLORES_MARCADOR["rojo"]
+    )
+
+    # Quitar la marca la elimina del mapa del capítulo.
+    assert servicio.desmarcar(int(primero["id"])) is True
+    restantes = base_datos.obtener_marcadores_capitulo("Juan", 3)
+    assert int(primero["id"]) not in restantes
+    assert len(restantes) == 3
+
+
 def test_referencias_cruzadas_minimas_y_bidireccionales(
     servicio: ServicioEstudio,
 ) -> None:
