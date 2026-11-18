@@ -118,6 +118,16 @@ COLORES: Final[dict[str, str]] = {
 }
 
 # ---------------------------------------------------------------------------
+# Panel de estudio
+# ---------------------------------------------------------------------------
+
+# Pestañas opcionales del panel. El código de referencias cruzadas y de
+# comparación de traducciones sigue en ui/panel_estudio.py; basta poner la
+# bandera en True para volver a mostrarlas.
+MOSTRAR_REFERENCIAS: Final[bool] = False
+MOSTRAR_TRADUCCIONES: Final[bool] = False
+
+# ---------------------------------------------------------------------------
 # Modelo de embeddings
 # ---------------------------------------------------------------------------
 

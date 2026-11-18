@@ -14,6 +14,7 @@ from typing import Callable
 
 import customtkinter as ctk
 
+from config import MOSTRAR_REFERENCIAS, MOSTRAR_TRADUCCIONES
 from core.database import Database
 from core.estudio import (
     COLORES_MARCADOR,
@@ -142,15 +143,20 @@ class PanelEstudio(ctk.CTkFrame):
 
         self._tab_notas = self._tabs.add("Notas")
         self._tab_marcas = self._tabs.add("Marcas")
-        self._tab_refs = self._tabs.add("Refs")
+        if MOSTRAR_REFERENCIAS:
+            self._tab_refs = self._tabs.add("Refs")
         self._tab_original = self._tabs.add("Original")
-        self._tab_traducciones = self._tabs.add("Trad.")
+        if MOSTRAR_TRADUCCIONES:
+            self._tab_traducciones = self._tabs.add("Trad.")
 
         self._construir_notas()
         self._construir_marcadores()
-        self._construir_referencias()
+        if MOSTRAR_REFERENCIAS:
+            self._construir_referencias()
         self._construir_originales()
-        self._construir_traducciones()
+        if MOSTRAR_TRADUCCIONES:
+            self._construir_traducciones()
+        self._asegurar_pestana_visible()
 
         self._aviso = ctk.CTkLabel(
             self,
@@ -160,6 +166,21 @@ class PanelEstudio(ctk.CTkFrame):
             anchor="w",
         )
         self._aviso.grid(row=4, column=0, sticky="ew", padx=16, pady=(0, 8))
+
+    def _asegurar_pestana_visible(self) -> None:
+        """Abre Notas si la pestaña activa quedó oculta por configuración."""
+        ocultas: set[str] = set()
+        if not MOSTRAR_REFERENCIAS:
+            ocultas.add("Refs")
+        if not MOSTRAR_TRADUCCIONES:
+            ocultas.add("Trad.")
+        try:
+            actual = self._tabs.get()
+        except (ValueError, IndexError):
+            actual = ""
+        visibles = {"Notas", "Marcas", "Original"}
+        if actual in ocultas or actual not in visibles:
+            self._tabs.set("Notas")
 
     def _construir_notas(self) -> None:
         """Crea la lista y el editor de notas."""
@@ -405,9 +426,11 @@ class PanelEstudio(ctk.CTkFrame):
 
         self._refrescar_notas()
         self._refrescar_marcadores()
-        self._refrescar_referencias()
+        if MOSTRAR_REFERENCIAS:
+            self._refrescar_referencias()
         self._refrescar_originales()
-        self._refrescar_traducciones()
+        if MOSTRAR_TRADUCCIONES:
+            self._refrescar_traducciones()
 
     def ocultar(self) -> None:
         """Oculta el panel sin destruirlo."""
@@ -653,6 +676,8 @@ class PanelEstudio(ctk.CTkFrame):
 
     def _refrescar_referencias(self) -> None:
         """Carga las relaciones del versículo actual."""
+        if not MOSTRAR_REFERENCIAS:
+            return
         for hijo in self._lista_refs.winfo_children():
             hijo.destroy()
 
@@ -794,6 +819,8 @@ class PanelEstudio(ctk.CTkFrame):
 
     def _refrescar_traducciones(self) -> None:
         """Actualiza la comparación de traducciones."""
+        if not MOSTRAR_TRADUCCIONES:
+            return
         if self._fila is None:
             return
         referencia = (
